@@ -8,6 +8,7 @@ export const shellPtBr = {
     album: 'Álbum',
     community: 'Comunidade',
     ai: 'IA',
+    simulado: 'Simulado',
     profile: 'Perfil',
     home: 'Nortly, início',
   },
@@ -24,10 +25,10 @@ export const shellPtBr = {
   },
   planCard: {
     freeTitle: 'Plano gratuito',
-    freeBody: '{{count}} uso grátis de IA por mês',
+    freeBody: 'Trilhas, simulado e Writing Lab liberados',
     freeCta: 'Ver plano pago',
     paidTitle: 'Plano pago',
-    paidBody: '{{count}} usos de IA por mês',
+    paidBody: 'Todos os recursos liberados',
     paidCta: 'Ver meu plano',
   },
   header: {
@@ -85,11 +86,19 @@ export const shellPtBr = {
       },
       communityNav: {
         title: 'Comunidade',
-        body: 'Tire dúvidas, entre em salas de estudo com timer em grupo e encontre mentores.',
+        body: 'Tire dúvidas, entre em salas de estudo com timer em grupo e converse com estudantes do Inteli que topam ajudar.',
       },
-      aiNav: {
-        title: 'IA',
-        body: 'Análise de currículo com IA, e simulação de entrevista em breve. O uso do mês fica sempre visível.',
+      writingNav: {
+        title: 'Redação',
+        body: 'O Writing Lab do Eixo Perfil: escreva as duas redações de 450 a 600 palavras e receba perguntas que apontam trechos do seu texto. A IA nunca escreve por você.',
+      },
+      simuladoNav: {
+        title: 'Simulado',
+        body: 'O Eixo Prova em formato real: 4 blocos de 8, 6, 6 e 4 questões, 1 descarte por bloco e 120 minutos.',
+      },
+      editalNav: {
+        title: 'Documentos',
+        body: 'Checklist do que você precisa em cada etapa e as datas do processo seletivo.',
       },
       account: {
         title: 'Sua conta',
@@ -109,7 +118,7 @@ export const shellPtBr = {
       },
       albumProgress: {
         title: 'Seu álbum',
-        body: 'Figurinhas marcam conquistas: hábito, estudo, comunidade e IA. Elas não dão XP, são só registro.',
+        body: 'Figurinhas marcam conquistas: hábito, estudo, redação e comunidade. Elas não dão XP, são só registro.',
       },
       albumStickers: {
         title: 'Figurinhas',
@@ -117,27 +126,19 @@ export const shellPtBr = {
       },
       communityTabs: {
         title: 'Três jeitos de participar',
-        body: 'Conversas para dúvidas, Salas para estudar junto com timer e Mentores para pedir ajuda de quem já trabalha na área.',
+        body: 'Conversas para dúvidas, Salas para estudar junto com timer e Mentores para pedir ajuda de quem já passou pelo processo seletivo.',
       },
       communityContent: {
         title: 'Tudo sem áudio nem vídeo',
         body: 'Aqui aparece o conteúdo da aba escolhida. Você pode denunciar ou bloquear qualquer pessoa.',
       },
-      aiTools: {
-        title: 'Ferramentas de IA',
-        body: 'Envie o currículo para receber uma nota com sugestões. A simulação de entrevista chega em breve.',
-      },
-      aiPrivacy: {
-        title: 'Seus dados',
-        body: 'O arquivo e o áudio são apagados depois da análise. Só o resultado fica salvo, e você pode apagar quando quiser.',
-      },
       profilePhoto: {
         title: 'Sua foto e conquistas',
-        body: 'Use o botão da câmera para colocar sua foto. Aqui também ficam sua carreira e as figurinhas liberadas.',
+        body: 'Use o botão da câmera para colocar sua foto. Aqui também ficam o seu eixo principal e as figurinhas liberadas.',
       },
       profileAbout: {
         title: 'Sobre você',
-        body: 'Conte o que você faz hoje para ordenar a trilha, e conecte LinkedIn ou GitHub se quiser.',
+        body: 'Conte em que ponto da preparação você está para ordenar a trilha, e conecte LinkedIn ou GitHub se quiser.',
       },
       profileSettings: {
         title: 'Configurações',

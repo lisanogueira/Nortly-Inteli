@@ -18,9 +18,10 @@ export const completedPtBr = {
   },
   next: {
     title: 'Próximos passos',
-    resume: 'Analisar seu currículo',
-    usage_one: '{{count}} uso grátis este mês',
-    usage_other: '{{count}} usos este mês',
+    writing: 'Treinar as redações do Eixo Perfil',
+    writingBody: 'Duas redações de 450 a 600 palavras, com revisão por trechos no Writing Lab.',
+    edital: 'Conferir documentos e prazos',
+    editalBody: 'O que você precisa ter em mãos em cada etapa do processo seletivo.',
   },
   back: 'Voltar para a trilha',
   error: {

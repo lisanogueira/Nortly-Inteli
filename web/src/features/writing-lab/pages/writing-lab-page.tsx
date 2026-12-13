@@ -4,6 +4,7 @@ import { Skeleton } from '@/shared/ui/skeleton';
 import { StatePanel } from '@/shared/ui/state-panel';
 import { EssayList } from '../components/essay-list';
 import { PromptCard } from '../components/prompt-card';
+import { PromptGeneratorCard } from '../components/prompt-generator-card';
 import { useWritingLabPage } from '../hooks/use-writing-lab-page';
 
 export function WritingLabPage() {
@@ -41,6 +42,7 @@ export function WritingLabPage() {
       <section className="mt-10 flex flex-col gap-4">
         <h2 className="m-0 text-t2 font-extrabold">{t('prompts.title')}</h2>
         <p className="m-0 text-lead text-ink-2">{t('prompts.lead')}</p>
+        <PromptGeneratorCard loading={state.generating} onGenerate={state.generate} />
         <div className="grid gap-6 md:grid-cols-2">
           {state.prompts.map((prompt) => (
             <PromptCard

@@ -5,6 +5,7 @@ import { LandingFooter } from '../components/landing-footer';
 import { LandingHero } from '../components/landing-hero';
 import { LandingHow } from '../components/landing-how';
 import { LandingNav } from '../components/landing-nav';
+import { LandingRoadmap } from '../components/landing-roadmap';
 
 export function LandingPage() {
   return (
@@ -14,6 +15,7 @@ export function LandingPage() {
         <LandingHero />
         <LandingHow />
         <LandingFeatures />
+        <LandingRoadmap />
         <LandingFaq />
         <LandingCta />
       </main>

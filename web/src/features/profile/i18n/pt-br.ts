@@ -39,13 +39,13 @@ export const profilePtBr = {
         description: 'Quero entender se tecnologia é para mim',
       },
     },
-    jobTitle: 'Cargo atual',
-    jobTitlePlaceholder: 'Ex.: Analista administrativa',
-    jobTitleHint: 'Escreva você mesma. O LinkedIn não compartilha o cargo com o Nortly.',
+    jobTitle: 'Escola ou ocupação',
+    jobTitlePlaceholder: 'Ex.: 3º ano do ensino médio',
+    jobTitleHint: 'Escreva do seu jeito. Aparece no seu perfil se você quiser.',
     save: 'Salvar',
     saved: 'Perfil atualizado.',
     saveError: 'Não deu para salvar. Tente de novo.',
-    career: 'Carreira: {{career}}',
+    career: 'Trilha: {{career}}',
     edit: 'Editar',
     cancel: 'Cancelar',
     empty: 'Não informado',
@@ -69,7 +69,7 @@ export const profilePtBr = {
       'Elas aparecem no seu perfil só se você ligar em Privacidade e dados. Nada é publicado em seu nome.',
     linkedin: {
       title: 'LinkedIn',
-      body: 'Confirma o link do seu perfil e é o primeiro passo para ser mentor. Não traz o seu cargo.',
+      body: 'Confirma o link do seu perfil e é o primeiro passo para ser mentor. Não traz outros dados seus.',
     },
     github: {
       title: 'GitHub',
@@ -105,8 +105,11 @@ export const profilePtBr = {
         title: 'Foto e perfil público',
         body: 'Foto nas conversas e perfil visível para outras pessoas',
       },
-      showCareer: { title: 'Carreira', body: 'Ex.: {{career}}' },
-      showJobTitle: { title: 'Cargo atual', body: 'O que você faz hoje, como você escreveu' },
+      showCareer: { title: 'Trilha principal', body: 'Ex.: {{career}}' },
+      showJobTitle: {
+        title: 'Escola ou ocupação',
+        body: 'O que você faz hoje, como você escreveu',
+      },
       showLevelStreak: {
         title: 'Nível e streak',
         body_one: 'Nível {{level}} · {{count}} dia',
@@ -122,16 +125,15 @@ export const profilePtBr = {
     },
     saved: {
       title: 'O que guardamos de você',
-      intro:
-        'Currículos e entrevistas já são apagados após a análise. Aqui você controla só o que fica: notas e sugestões.',
+      intro: 'Aqui você vê e controla o que guardamos das suas análises.',
       resume: {
-        title: 'Notas e sugestões do currículo',
+        title: 'Análises antigas salvas',
         body_zero: 'Nenhuma análise salva',
         body_one: '{{count}} análise salva',
         body_other: '{{count}} análises salvas',
       },
       interview: {
-        title: 'Notas da entrevista',
+        title: 'Análises antigas de treino',
         body_zero: 'Nenhum resultado salvo',
         body_one: '{{count}} resultado salvo',
         body_other: '{{count}} resultados salvos',

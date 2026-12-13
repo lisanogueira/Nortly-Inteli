@@ -12,9 +12,19 @@ export const writingLabPtBr = {
   },
   prompts: {
     title: 'Banco de propostas',
-    lead: 'Temas autorais inspirados nas reflexões que o processo do Inteli pede. Não são as propostas oficiais.',
+    lead: 'Enunciados autorais com a mesma estrutura dos enunciados do Eixo Perfil: uma reflexão do Inteli, uma experiência sua e perguntas que ligam a sua história à tecnologia e ao Inteli. Não são as propostas oficiais.',
     start: 'Começar esta redação',
+    authored: 'Autoral',
+    generated: 'Gerado para você',
     tips: 'Dicas',
+  },
+  generator: {
+    title: 'Treine com um enunciado inédito',
+    body: 'O gerador cria um enunciado novo na estrutura do Eixo Perfil, sem copiar as propostas oficiais. Até 5 por dia.',
+    action: 'Gerar novo enunciado',
+    done: 'Enunciado novo no topo do banco de propostas',
+    limit: 'Você já gerou 5 enunciados hoje. Volte amanhã.',
+    error: 'Não foi possível gerar o enunciado agora. Tente de novo.',
   },
   editor: {
     back: 'Voltar ao Writing Lab',

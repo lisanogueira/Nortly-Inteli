@@ -42,6 +42,8 @@ import { Route as AppPlanoPagamentoRouteImport } from './../routes/_app/plano.pa
 import { Route as AppRedacaoIndexRouteImport } from './../routes/_app/redacao.index'
 import { Route as AppRedacaoEssayIdRouteImport } from './../routes/_app/redacao.$essayId'
 import { Route as AppSalasRoomIdRouteImport } from './../routes/_app/salas.$roomId'
+import { Route as AppSimuladoIndexRouteImport } from './../routes/_app/simulado.index'
+import { Route as AppSimuladoAttemptIdRouteImport } from './../routes/_app/simulado.$attemptId'
 import { Route as AppTrilhaConcluidaRouteImport } from './../routes/_app/trilha.concluida'
 import { Route as AppTrilhaTrocarRouteImport } from './../routes/_app/trilha.trocar'
 import { Route as AppIaCurriculoIndexRouteImport } from './../routes/_app/ia.curriculo.index'
@@ -211,6 +213,16 @@ const AppSalasRoomIdRoute = AppSalasRoomIdRouteImport.update({
   path: '/salas/$roomId',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSimuladoIndexRoute = AppSimuladoIndexRouteImport.update({
+  id: '/simulado/',
+  path: '/simulado/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSimuladoAttemptIdRoute = AppSimuladoAttemptIdRouteImport.update({
+  id: '/simulado/$attemptId',
+  path: '/simulado/$attemptId',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTrilhaConcluidaRoute = AppTrilhaConcluidaRouteImport.update({
   id: '/trilha/concluida',
   path: '/trilha/concluida',
@@ -260,6 +272,7 @@ export interface FileRoutesByFullPath {
   '/plano/pagamento': typeof AppPlanoPagamentoRoute
   '/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/salas/$roomId': typeof AppSalasRoomIdRoute
+  '/simulado/$attemptId': typeof AppSimuladoAttemptIdRoute
   '/trilha/concluida': typeof AppTrilhaConcluidaRoute
   '/trilha/trocar': typeof AppTrilhaTrocarRoute
   '/comunidade/': typeof AppComunidadeIndexRoute
@@ -267,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/perfil/': typeof AppPerfilIndexRoute
   '/plano/': typeof AppPlanoIndexRoute
   '/redacao/': typeof AppRedacaoIndexRoute
+  '/simulado/': typeof AppSimuladoIndexRoute
   '/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
   '/ia/curriculo/': typeof AppIaCurriculoIndexRoute
 }
@@ -298,6 +312,7 @@ export interface FileRoutesByTo {
   '/plano/pagamento': typeof AppPlanoPagamentoRoute
   '/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/salas/$roomId': typeof AppSalasRoomIdRoute
+  '/simulado/$attemptId': typeof AppSimuladoAttemptIdRoute
   '/trilha/concluida': typeof AppTrilhaConcluidaRoute
   '/trilha/trocar': typeof AppTrilhaTrocarRoute
   '/comunidade': typeof AppComunidadeIndexRoute
@@ -305,6 +320,7 @@ export interface FileRoutesByTo {
   '/perfil': typeof AppPerfilIndexRoute
   '/plano': typeof AppPlanoIndexRoute
   '/redacao': typeof AppRedacaoIndexRoute
+  '/simulado': typeof AppSimuladoIndexRoute
   '/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
   '/ia/curriculo': typeof AppIaCurriculoIndexRoute
 }
@@ -338,6 +354,7 @@ export interface FileRoutesById {
   '/_app/plano/pagamento': typeof AppPlanoPagamentoRoute
   '/_app/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/_app/salas/$roomId': typeof AppSalasRoomIdRoute
+  '/_app/simulado/$attemptId': typeof AppSimuladoAttemptIdRoute
   '/_app/trilha/concluida': typeof AppTrilhaConcluidaRoute
   '/_app/trilha/trocar': typeof AppTrilhaTrocarRoute
   '/_app/comunidade/': typeof AppComunidadeIndexRoute
@@ -345,6 +362,7 @@ export interface FileRoutesById {
   '/_app/perfil/': typeof AppPerfilIndexRoute
   '/_app/plano/': typeof AppPlanoIndexRoute
   '/_app/redacao/': typeof AppRedacaoIndexRoute
+  '/_app/simulado/': typeof AppSimuladoIndexRoute
   '/_app/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
   '/_app/ia/curriculo/': typeof AppIaCurriculoIndexRoute
 }
@@ -378,6 +396,7 @@ export interface FileRouteTypes {
     | '/plano/pagamento'
     | '/redacao/$essayId'
     | '/salas/$roomId'
+    | '/simulado/$attemptId'
     | '/trilha/concluida'
     | '/trilha/trocar'
     | '/comunidade/'
@@ -385,6 +404,7 @@ export interface FileRouteTypes {
     | '/perfil/'
     | '/plano/'
     | '/redacao/'
+    | '/simulado/'
     | '/ia/curriculo/resultado'
     | '/ia/curriculo/'
   fileRoutesByTo: FileRoutesByTo
@@ -416,6 +436,7 @@ export interface FileRouteTypes {
     | '/plano/pagamento'
     | '/redacao/$essayId'
     | '/salas/$roomId'
+    | '/simulado/$attemptId'
     | '/trilha/concluida'
     | '/trilha/trocar'
     | '/comunidade'
@@ -423,6 +444,7 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/plano'
     | '/redacao'
+    | '/simulado'
     | '/ia/curriculo/resultado'
     | '/ia/curriculo'
   id:
@@ -455,6 +477,7 @@ export interface FileRouteTypes {
     | '/_app/plano/pagamento'
     | '/_app/redacao/$essayId'
     | '/_app/salas/$roomId'
+    | '/_app/simulado/$attemptId'
     | '/_app/trilha/concluida'
     | '/_app/trilha/trocar'
     | '/_app/comunidade/'
@@ -462,6 +485,7 @@ export interface FileRouteTypes {
     | '/_app/perfil/'
     | '/_app/plano/'
     | '/_app/redacao/'
+    | '/_app/simulado/'
     | '/_app/ia/curriculo/resultado'
     | '/_app/ia/curriculo/'
   fileRoutesById: FileRoutesById
@@ -712,6 +736,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSalasRoomIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/simulado/': {
+      id: '/_app/simulado/'
+      path: '/simulado'
+      fullPath: '/simulado/'
+      preLoaderRoute: typeof AppSimuladoIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/simulado/$attemptId': {
+      id: '/_app/simulado/$attemptId'
+      path: '/simulado/$attemptId'
+      fullPath: '/simulado/$attemptId'
+      preLoaderRoute: typeof AppSimuladoAttemptIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/trilha/concluida': {
       id: '/_app/trilha/concluida'
       path: '/trilha/concluida'
@@ -762,6 +800,7 @@ interface AppRouteChildren {
   AppPlanoPagamentoRoute: typeof AppPlanoPagamentoRoute
   AppRedacaoEssayIdRoute: typeof AppRedacaoEssayIdRoute
   AppSalasRoomIdRoute: typeof AppSalasRoomIdRoute
+  AppSimuladoAttemptIdRoute: typeof AppSimuladoAttemptIdRoute
   AppTrilhaConcluidaRoute: typeof AppTrilhaConcluidaRoute
   AppTrilhaTrocarRoute: typeof AppTrilhaTrocarRoute
   AppComunidadeIndexRoute: typeof AppComunidadeIndexRoute
@@ -769,6 +808,7 @@ interface AppRouteChildren {
   AppPerfilIndexRoute: typeof AppPerfilIndexRoute
   AppPlanoIndexRoute: typeof AppPlanoIndexRoute
   AppRedacaoIndexRoute: typeof AppRedacaoIndexRoute
+  AppSimuladoIndexRoute: typeof AppSimuladoIndexRoute
   AppIaCurriculoResultadoRoute: typeof AppIaCurriculoResultadoRoute
   AppIaCurriculoIndexRoute: typeof AppIaCurriculoIndexRoute
 }
@@ -792,6 +832,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPlanoPagamentoRoute: AppPlanoPagamentoRoute,
   AppRedacaoEssayIdRoute: AppRedacaoEssayIdRoute,
   AppSalasRoomIdRoute: AppSalasRoomIdRoute,
+  AppSimuladoAttemptIdRoute: AppSimuladoAttemptIdRoute,
   AppTrilhaConcluidaRoute: AppTrilhaConcluidaRoute,
   AppTrilhaTrocarRoute: AppTrilhaTrocarRoute,
   AppComunidadeIndexRoute: AppComunidadeIndexRoute,
@@ -799,6 +840,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPerfilIndexRoute: AppPerfilIndexRoute,
   AppPlanoIndexRoute: AppPlanoIndexRoute,
   AppRedacaoIndexRoute: AppRedacaoIndexRoute,
+  AppSimuladoIndexRoute: AppSimuladoIndexRoute,
   AppIaCurriculoResultadoRoute: AppIaCurriculoResultadoRoute,
   AppIaCurriculoIndexRoute: AppIaCurriculoIndexRoute,
 }

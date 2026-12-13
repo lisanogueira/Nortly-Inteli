@@ -23,6 +23,6 @@ export const switchPtBr = {
     action: 'Trocar de trilha',
     cancel: 'Cancelar',
   },
-  notFound: 'Essa carreira não está mais disponível. Atualizamos a lista.',
+  notFound: 'Essa trilha não está mais disponível. Atualizamos a lista.',
   failed: 'Não deu para trocar de trilha. Tente de novo.',
 } as const;

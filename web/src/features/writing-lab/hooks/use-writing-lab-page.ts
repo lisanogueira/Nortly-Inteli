@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { toApiError } from '@/shared/lib/api-error';
 import { useToast } from '@/shared/ui/toast-context';
 import type { EssayPrompt, EssaySummary } from '../interfaces/writing-lab.interface';
 import {
@@ -20,6 +21,8 @@ export type WritingLabPageState =
       promptTitle: (promptId: string) => string;
       start: (promptId: string) => void;
       startingId: string | null;
+      generate: () => void;
+      generating: boolean;
     };
 
 export function useWritingLabPage(): WritingLabPageState {
@@ -38,6 +41,17 @@ export function useWritingLabPage(): WritingLabPageState {
     },
     onError: () => {
       toast.error(t('errors.create'));
+    },
+  });
+  const generate = useMutation({
+    mutationFn: () => writingLabService.generatePrompt(),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: writingLabKeys.prompts() });
+      toast.success(t('generator.done'));
+    },
+    onError: (error) => {
+      const code = toApiError(error).code;
+      toast.error(t(code === 'prompt_limit_reached' ? 'generator.limit' : 'generator.error'));
     },
   });
   if (prompts.isPending || essays.isPending) return { status: 'loading' };
@@ -60,5 +74,9 @@ export function useWritingLabPage(): WritingLabPageState {
       create.mutate(promptId);
     },
     startingId: create.isPending ? create.variables : null,
+    generate: () => {
+      generate.mutate();
+    },
+    generating: generate.isPending,
   };
 }

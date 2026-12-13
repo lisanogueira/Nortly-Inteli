@@ -43,7 +43,7 @@ export function TrailCompletedPage() {
     <AppPage kicker={kicker} title={title}>
       <CompletedHero completion={page.completion} />
       <CompletedStickerCard />
-      <CompletedNextSteps aiMonthlyLimit={page.aiMonthlyLimit} />
+      <CompletedNextSteps />
       <div>
         <Link to="/" className={buttonVariants()}>
           {t('completed.back')}

@@ -5,8 +5,11 @@ export type CriterionLevel = 'forte' | 'em_desenvolvimento' | 'atencao';
 
 export type StructureMove = 'gancho' | 'conflito' | 'acao' | 'virada';
 
+export type PromptKind = 'autoral' | 'gerado';
+
 export interface EssayPrompt {
   id: string;
+  kind: PromptKind;
   title: string;
   text: string;
   focus: string;

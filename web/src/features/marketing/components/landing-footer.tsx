@@ -5,6 +5,7 @@ import { Logo } from '@/shared/ui/logo';
 const links = [
   { id: 'como-funciona', key: 'how' },
   { id: 'recursos', key: 'features' },
+  { id: 'roadmap', key: 'roadmap' },
   { id: 'perguntas', key: 'faq' },
 ] as const;
 
@@ -16,6 +17,7 @@ export function LandingFooter() {
         <div className="flex max-w-[320px] flex-col gap-3">
           <Logo />
           <p className="text-body text-ink-2">{t('footer.tagline')}</p>
+          <p className="text-sm text-muted">{t('footer.disclaimer')}</p>
         </div>
         <nav className="flex flex-col gap-3" aria-label={t('footer.sectionLabel')}>
           <span className="text-kick font-bold text-muted">{t('footer.sectionLabel')}</span>

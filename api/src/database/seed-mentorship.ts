@@ -27,7 +27,7 @@ const profiles: Record<string, MentorProfile> = {
   },
   'Rafael Lima': {
     title: 'Aluno do Inteli, Ciência da Computação',
-    bio: 'Fui monitor de matemática na Wave. Gosto de explicar a resolução passo a passo.',
+    bio: 'Fui monitor de matemática no ensino médio. Gosto de explicar a resolução passo a passo.',
     github: false,
   },
   'Júlia Prado': {

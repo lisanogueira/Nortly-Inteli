@@ -2,7 +2,6 @@ import { Inject, Injectable } from '@nestjs/common';
 import { NotFoundError, PaymentRequiredError } from '../../common/app-error';
 import { CLOCK, type Clock } from '../../common/clock';
 import { DatabaseService } from '../../database/database.service';
-import { findPrompt } from '../domain/essay-prompts';
 import type { EssayView } from '../domain/essay-view';
 import { groundReview } from '../domain/ground-review';
 import { ESSAY_REVIEWER, type EssayReviewer } from '../interfaces/essay-reviewer';
@@ -24,7 +23,7 @@ export class ReviewVersionUseCase {
 
   async execute(userId: string, essayId: string, number: number): Promise<EssayView> {
     const at = this.clock.now();
-    const { version, promptId } = await this.database.transaction(async (tx) => {
+    const { version, prompt } = await this.database.transaction(async (tx) => {
       const essay = await this.essaysUseCase.owned(tx, userId, essayId);
       const used = await this.essays.reviewsSince(
         tx,
@@ -37,9 +36,11 @@ export class ReviewVersionUseCase {
       const versions = await this.essays.versions(tx, essay.id);
       const found = versions.find((candidate) => candidate.number === number);
       if (!found) throw new NotFoundError('Version not found', 'version_not_found');
-      return { version: found, promptId: essay.promptId };
+      return {
+        version: found,
+        prompt: await this.essaysUseCase.promptFor(tx, userId, essay.promptId),
+      };
     });
-    const prompt = findPrompt(promptId);
     const review = await this.reviewer.review({
       promptTitle: prompt?.title ?? '',
       promptText: prompt?.text ?? '',

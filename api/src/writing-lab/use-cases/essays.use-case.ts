@@ -4,15 +4,20 @@ import { CLOCK, type Clock } from '../../common/clock';
 import { newId } from '../../common/ids';
 import { DatabaseService } from '../../database/database.service';
 import type { Tx } from '../../database/tx';
-import { essayPrompts, findPrompt, type EssayPrompt } from '../domain/essay-prompts';
+import { essayPrompts, findAuthoredPrompt, type EssayPrompt } from '../domain/essay-prompts';
 import { words } from '../domain/essay-stats';
 import { essayView, type EssayView } from '../domain/essay-view';
+import { generatedPromptView } from '../domain/prompt-draft';
 import type { CreateEssayBody } from '../dtos/writing-lab.dto';
 import {
   ESSAY_REPOSITORY,
   type EssayRecord,
   type EssayRepository,
 } from '../interfaces/essay.repository';
+import {
+  GENERATED_PROMPT_REPOSITORY,
+  type GeneratedPromptRepository,
+} from '../interfaces/generated-prompt.repository';
 
 export interface PromptsResponse {
   prompts: EssayPrompt[];
@@ -30,22 +35,28 @@ export interface EssaySummaryView {
 export interface EssayListResponse {
   essays: EssaySummaryView[];
 }
-function promptOf(promptId: string): EssayPrompt {
-  const prompt = findPrompt(promptId);
-  if (!prompt) throw new NotFoundError('Prompt not found', 'prompt_not_found');
-  return prompt;
-}
 
 @Injectable()
 export class EssaysUseCase {
   constructor(
     @Inject(DatabaseService) private readonly database: Pick<DatabaseService, 'transaction'>,
     @Inject(ESSAY_REPOSITORY) private readonly essays: EssayRepository,
+    @Inject(GENERATED_PROMPT_REPOSITORY) private readonly generated: GeneratedPromptRepository,
     @Inject(CLOCK) private readonly clock: Clock,
   ) {}
 
-  prompts(): PromptsResponse {
-    return { prompts: essayPrompts };
+  prompts(userId: string): Promise<PromptsResponse> {
+    return this.database.transaction(async (tx) => {
+      const own = await this.generated.listByUser(tx, userId);
+      return { prompts: [...own.map(generatedPromptView), ...essayPrompts] };
+    });
+  }
+
+  async promptFor(tx: Tx, userId: string, promptId: string): Promise<EssayPrompt | null> {
+    const authored = findAuthoredPrompt(promptId);
+    if (authored) return authored;
+    const row = await this.generated.findOwned(tx, userId, promptId);
+    return row ? generatedPromptView(row) : null;
   }
 
   list(userId: string): Promise<EssayListResponse> {
@@ -65,20 +76,20 @@ export class EssaysUseCase {
   }
 
   create(userId: string, body: CreateEssayBody): Promise<EssayView> {
-    const prompt = findPrompt(body.promptId);
-    if (!prompt) {
-      throw new UnprocessableError('prompt_not_found', 'Unknown essay prompt');
-    }
     const at = this.clock.now();
-    const essay: EssayRecord = {
-      id: newId(),
-      userId,
-      promptId: prompt.id,
-      title: body.title ?? prompt.title,
-      createdAt: at,
-      updatedAt: at,
-    };
     return this.database.transaction(async (tx) => {
+      const prompt = await this.promptFor(tx, userId, body.promptId);
+      if (!prompt) {
+        throw new UnprocessableError('prompt_not_found', 'Unknown essay prompt');
+      }
+      const essay: EssayRecord = {
+        id: newId(),
+        userId,
+        promptId: prompt.id,
+        title: body.title ?? prompt.title,
+        createdAt: at,
+        updatedAt: at,
+      };
       await this.essays.create(tx, essay);
       return essayView(essay, prompt, []);
     });
@@ -111,6 +122,8 @@ export class EssaysUseCase {
   async view(tx: Tx, userId: string, essayId: string): Promise<EssayView> {
     const essay = await this.owned(tx, userId, essayId);
     const versions = await this.essays.versions(tx, essay.id);
-    return essayView(essay, promptOf(essay.promptId), versions);
+    const prompt = await this.promptFor(tx, userId, essay.promptId);
+    if (!prompt) throw new NotFoundError('Prompt not found', 'prompt_not_found');
+    return essayView(essay, prompt, versions);
   }
 }

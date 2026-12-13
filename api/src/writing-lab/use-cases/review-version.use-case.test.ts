@@ -1,6 +1,7 @@
 import { FakeClock } from '../../../test/fakes/clock';
 import { fakeDatabase } from '../../../test/fakes/database';
 import { FakeEssayRepository } from '../../../test/fakes/essay-repository';
+import { FakeGeneratedPromptRepository } from '../../../test/fakes/generated-prompt-repository';
 import type { EssayReview, EssayReviewer } from '../interfaces/essay-reviewer';
 import { EssaysUseCase } from './essays.use-case';
 import { dailyReviewLimit, ReviewVersionUseCase } from './review-version.use-case';
@@ -25,7 +26,12 @@ function setup() {
   const repository = new FakeEssayRepository();
   const clock = new FakeClock(new Date('2026-12-13T10:00:00Z'));
   const database = fakeDatabase();
-  const essays = new EssaysUseCase(database, repository, clock);
+  const essays = new EssaysUseCase(
+    database,
+    repository,
+    new FakeGeneratedPromptRepository(),
+    clock,
+  );
   const reviewer: EssayReviewer = { modelId: 'fake', review: () => Promise.resolve(invented) };
   const useCase = new ReviewVersionUseCase(database, repository, reviewer, essays, clock);
   return { essays, useCase };

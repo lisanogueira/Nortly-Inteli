@@ -1,7 +1,7 @@
 import type { TourPlacement } from '@/shared/ui/tour-geometry';
 import type { shellPtBr } from '../i18n/pt-br';
 
-export type TourScreen = 'trail' | 'progress' | 'album' | 'community' | 'ai' | 'profile';
+export type TourScreen = 'trail' | 'progress' | 'album' | 'community' | 'profile';
 
 export type TourStepKey = keyof typeof shellPtBr.tours.steps;
 
@@ -16,7 +16,6 @@ const screenByPath: Record<string, TourScreen> = {
   '/progresso': 'progress',
   '/album': 'album',
   '/comunidade': 'community',
-  '/ia': 'ai',
   '/perfil': 'profile',
 };
 
@@ -37,7 +36,9 @@ export const tourSteps: Record<TourScreen, TourStepDefinition[]> = {
     { key: 'stats', target: '[data-tour="stats"]', placement: 'bottom' },
     { key: 'progressNav', target: '[data-nav="progress"]', placement: 'right' },
     { key: 'communityNav', target: '[data-nav="community"]', placement: 'right' },
-    { key: 'aiNav', target: '[data-nav="ai"]', placement: 'right' },
+    { key: 'writingNav', target: '[data-nav="writing"]', placement: 'right' },
+    { key: 'simuladoNav', target: '[data-nav="simulado"]', placement: 'right' },
+    { key: 'editalNav', target: '[data-nav="edital"]', placement: 'right' },
     { key: 'account', target: '[data-tour="account"]', placement: 'right' },
   ],
   progress: [
@@ -52,10 +53,6 @@ export const tourSteps: Record<TourScreen, TourStepDefinition[]> = {
   community: [
     { key: 'communityTabs', target: '[data-tour="community-tabs"]', placement: 'bottom' },
     { key: 'communityContent', target: '[data-tour="community-content"]', placement: 'top' },
-  ],
-  ai: [
-    { key: 'aiTools', target: '[data-tour="ai-tools"]', placement: 'bottom' },
-    { key: 'aiPrivacy', target: '[data-tour="ai-privacy"]', placement: 'top' },
   ],
   profile: [
     { key: 'profilePhoto', target: '[data-tour="profile-photo"]', placement: 'bottom' },

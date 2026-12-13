@@ -25,13 +25,13 @@ export function StickerCtaLink({ cta }: StickerCtaLinkProps) {
       );
     case 'resume':
       return (
-        <Link to="/ia/curriculo" className={className}>
+        <Link to="/redacao" className={className}>
           {t('dialog.goResume')}
         </Link>
       );
     case 'interview':
       return (
-        <Link to="/ia" className={className}>
+        <Link to="/" className={className}>
           {t('dialog.goInterview')}
         </Link>
       );

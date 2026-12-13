@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { buttonVariants } from '@/shared/ui/button-variants';
 import { Icon } from '@/shared/ui/icon';
 
-const roles = ['frontend', 'backend', 'data', 'mobile', 'devops', 'ux'] as const;
+const roles = ['adm', 'cc', 'ec', 'es', 'si'] as const;
 
 export function LandingHero() {
   const { t } = useTranslation('marketing');
@@ -11,7 +11,7 @@ export function LandingHero() {
     <section id="topo" className="relative overflow-hidden">
       <div className="mx-auto flex w-full max-w-[880px] flex-col items-center gap-6 px-5 pt-14 pb-14 text-center sm:px-8 sm:pt-24 sm:pb-20">
         <span className="inline-flex items-center gap-2 rounded-full bg-teal-tint px-4 py-1.5 text-kick font-bold text-teal-deep">
-          <Icon name="sparkle" size={16} />
+          <Icon name="book" size={16} />
           {t('hero.kicker')}
         </span>
         <h1 className="font-display text-t1 font-extrabold text-balance text-ink sm:text-score lg:text-hero">

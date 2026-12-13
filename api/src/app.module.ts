@@ -28,6 +28,7 @@ import { RankingModule } from './ranking';
 import { RoomsModule } from './rooms';
 import { SettingsModule } from './settings';
 import { ShellModule } from './shell';
+import { SimuladoModule } from './simulado';
 import { StaffGuard, StaffModule } from './staff';
 import { StorageModule } from './storage';
 import { TrailModule } from './trail';
@@ -50,6 +51,7 @@ import { WritingLabModule } from './writing-lab';
     BillingModule,
     AiToolsModule,
     WritingLabModule,
+    SimuladoModule,
     AuthModule,
     ContentModule,
     ProgressModule,

@@ -1,6 +1,7 @@
 import { FakeClock } from '../../../test/fakes/clock';
 import { fakeDatabase } from '../../../test/fakes/database';
 import { FakeEssayRepository } from '../../../test/fakes/essay-repository';
+import { FakeGeneratedPromptRepository } from '../../../test/fakes/generated-prompt-repository';
 import { EssaysUseCase } from './essays.use-case';
 
 function setup() {
@@ -8,14 +9,15 @@ function setup() {
   const useCase = new EssaysUseCase(
     fakeDatabase(),
     repository,
+    new FakeGeneratedPromptRepository(),
     new FakeClock(new Date('2026-12-13T10:00:00Z')),
   );
   return { repository, useCase };
 }
 
-it('lists the six authored prompts', () => {
+it('lists the six authored prompts', async () => {
   const { useCase } = setup();
-  expect(useCase.prompts().prompts).toHaveLength(6);
+  expect((await useCase.prompts('ana')).prompts).toHaveLength(6);
 });
 
 it('creates an essay with the prompt title and saves numbered versions', async () => {
@@ -33,7 +35,9 @@ it('creates an essay with the prompt title and saves numbered versions', async (
 
 it('rejects unknown prompts and essays owned by someone else', async () => {
   const { useCase } = setup();
-  expect(() => useCase.create('ana', { promptId: 'nao-existe' })).toThrow('Unknown essay prompt');
+  await expect(useCase.create('ana', { promptId: 'nao-existe' })).rejects.toThrow(
+    'Unknown essay prompt',
+  );
   const created = await useCase.create('ana', {
     promptId: 'um-nao-que-mudou-tudo',
     title: 'Meu texto',

@@ -3,17 +3,17 @@ import { Icon } from '@/shared/ui/icon';
 import type { IconName } from '@/shared/ui/icon-registry';
 
 const items: {
-  id: 'trilhas' | 'xp' | 'mentoria' | 'ia' | 'ranking' | 'comunidade';
+  id: 'trilhas' | 'simulado' | 'redacao' | 'documentos' | 'comunidade' | 'ranking';
   icon: IconName;
   tint: string;
   ink: string;
 }[] = [
   { id: 'trilhas', icon: 'trail', tint: 'bg-teal-tint', ink: 'text-teal-deep' },
-  { id: 'xp', icon: 'bolt', tint: 'bg-brasa-tint', ink: 'text-brasa-deep' },
-  { id: 'mentoria', icon: 'users', tint: 'bg-violet-tint', ink: 'text-violet-deep' },
-  { id: 'ia', icon: 'sparkle', tint: 'bg-azul-tint', ink: 'text-azul-deep' },
-  { id: 'ranking', icon: 'trophy', tint: 'bg-ouro-tint', ink: 'text-ouro-deep' },
+  { id: 'simulado', icon: 'timer', tint: 'bg-brasa-tint', ink: 'text-brasa-deep' },
+  { id: 'redacao', icon: 'edit', tint: 'bg-violet-tint', ink: 'text-violet-deep' },
+  { id: 'documentos', icon: 'calendar', tint: 'bg-azul-tint', ink: 'text-azul-deep' },
   { id: 'comunidade', icon: 'chat', tint: 'bg-rosa-tint', ink: 'text-rosa-deep' },
+  { id: 'ranking', icon: 'trophy', tint: 'bg-ouro-tint', ink: 'text-ouro-deep' },
 ];
 
 export function LandingFeatures() {

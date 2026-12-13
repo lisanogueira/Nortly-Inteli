@@ -20,6 +20,7 @@ const criterionLevel = z.enum(['forte', 'em_desenvolvimento', 'atencao']);
 
 export const essayPromptSchema = z.object({
   id: z.string(),
+  kind: z.enum(['autoral', 'gerado']),
   title: z.string(),
   text: z.string(),
   focus: z.string(),

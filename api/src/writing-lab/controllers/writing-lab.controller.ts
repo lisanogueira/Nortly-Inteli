@@ -16,9 +16,11 @@ import {
   type EssayListResponse,
   type PromptsResponse,
 } from '../use-cases/essays.use-case';
+import { GeneratePromptUseCase } from '../use-cases/generate-prompt.use-case';
 import { ReviewVersionUseCase } from '../use-cases/review-version.use-case';
 
 type EssayView = Awaited<ReturnType<EssaysUseCase['get']>>;
+type GeneratedPromptView = Awaited<ReturnType<GeneratePromptUseCase['execute']>>;
 
 @Controller('writing-lab')
 export class WritingLabController {
@@ -26,11 +28,19 @@ export class WritingLabController {
     @Inject(ClsService) private readonly cls: ClsService,
     @Inject(EssaysUseCase) private readonly essays: EssaysUseCase,
     @Inject(ReviewVersionUseCase) private readonly reviewVersion: ReviewVersionUseCase,
+    @Inject(GeneratePromptUseCase) private readonly generatePrompt: GeneratePromptUseCase,
   ) {}
 
   @Get('prompts')
-  prompts(): PromptsResponse {
-    return this.essays.prompts();
+  prompts(): Promise<PromptsResponse> {
+    return this.essays.prompts(getPrincipal(this.cls).userId);
+  }
+
+  @RateLimit(rateLimits.analyzeResume)
+  @Post('prompts/generate')
+  @HttpCode(HttpStatus.CREATED)
+  generate(): Promise<GeneratedPromptView> {
+    return this.generatePrompt.execute(getPrincipal(this.cls).userId);
   }
 
   @Get('essays')

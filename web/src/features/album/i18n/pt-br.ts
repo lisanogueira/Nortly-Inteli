@@ -11,14 +11,14 @@ export const albumPtBr = {
     habit: 'Hábito',
     study: 'Estudo',
     community: 'Comunidade',
-    ai: 'Ferramentas de IA',
+    ai: 'Grandes marcos',
   },
   stickers: {
     welcome: {
       title: 'Boas-vindas',
       rule: 'Montar sua trilha',
       detail:
-        'Você montou sua trilha e deu o primeiro passo na carreira tech. A jornada começa aqui.',
+        'Você montou sua trilha e deu o primeiro passo rumo ao Inteli. A preparação começa aqui.',
     },
     'first-day': {
       title: 'Primeiro dia',
@@ -64,17 +64,17 @@ export const albumPtBr = {
     'with-mentor': {
       title: 'Com mentor',
       rule: 'Tarefa de mentor',
-      detail: 'Conclua uma tarefa recomendada por um mentor verificado.',
+      detail: 'Conclua uma tarefa recomendada por um mentor verificado, estudante do Inteli.',
     },
     resume: {
-      title: 'Currículo',
-      rule: 'Analisar o currículo',
-      detail: 'Envie seu currículo para a análise com IA e veja o que melhorar.',
+      title: 'Primeira revisão',
+      rule: 'Figurinha aposentada',
+      detail: 'Esta figurinha não faz mais parte do álbum.',
     },
     interview: {
-      title: 'Entrevista',
-      rule: 'Fazer uma entrevista',
-      detail: 'Analise seu currículo com IA. A simulação de entrevista chega em breve.',
+      title: 'Simulado',
+      rule: 'Figurinha aposentada',
+      detail: 'Esta figurinha não faz mais parte do álbum.',
     },
     'trail-complete': {
       title: 'Trilha completa',
@@ -128,8 +128,8 @@ export const albumPtBr = {
     goTrail: 'Ir para a trilha',
     goCommunity: 'Ir para a comunidade',
     goRooms: 'Ver salas de estudo',
-    goResume: 'Analisar currículo',
-    goInterview: 'Ver ferramentas de IA',
+    goResume: 'Ir para o Writing Lab',
+    goInterview: 'Ir para a trilha',
   },
   empty: {
     title: 'Álbum ainda vazio',

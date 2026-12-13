@@ -1,11 +1,20 @@
 import { http } from '@/shared/lib/http';
 import type { Essay, EssayPrompt, EssaySummary } from '../interfaces/writing-lab.interface';
-import { essayListSchema, essaySchema, promptsResponseSchema } from '../schemas/writing-lab.schema';
+import {
+  essayListSchema,
+  essayPromptSchema,
+  essaySchema,
+  promptsResponseSchema,
+} from '../schemas/writing-lab.schema';
 
 export const writingLabService = {
   async prompts(): Promise<EssayPrompt[]> {
     const { data } = await http.get<unknown>('/writing-lab/prompts');
     return promptsResponseSchema.parse(data).prompts;
+  },
+  async generatePrompt(): Promise<EssayPrompt> {
+    const { data } = await http.post<unknown>('/writing-lab/prompts/generate');
+    return essayPromptSchema.parse(data);
   },
   async essays(): Promise<EssaySummary[]> {
     const { data } = await http.get<unknown>('/writing-lab/essays');

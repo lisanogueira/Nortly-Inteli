@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { ResumeUploadPage } from '@/features/ai-tools';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/ia/curriculo/')({
-  component: ResumeUploadPage,
+  beforeLoad: () => {
+    throw redirect({ to: '/redacao' });
+  },
 });

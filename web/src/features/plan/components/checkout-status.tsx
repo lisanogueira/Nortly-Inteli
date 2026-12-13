@@ -31,7 +31,7 @@ export function CheckoutSuccess({ paidLimit }: CheckoutSuccessProps) {
         {t('checkout.successBody', { count: paidLimit })}
       </span>
       <div className="flex flex-wrap gap-3">
-        <Link to="/ia" className={buttonVariants()}>
+        <Link to="/" className={buttonVariants()}>
           {t('checkout.successCta')}
         </Link>
         <Link to="/plano" className={buttonVariants({ variant: 'secondary' })}>

@@ -83,6 +83,8 @@ model User {
   resumeAnalyses         ResumeAnalysis[]
   interviewSessions      InterviewSession[]
   essays                 Essay[]
+  generatedPrompts       GeneratedPrompt[]
+  simuladoAttempts       SimuladoAttempt[]
   sanctions              AccountSanction[]
 
   @@map("users")
@@ -1293,4 +1295,35 @@ model EssayVersion {
   @@unique([essayId, number])
   @@index([reviewedAt])
   @@map("essay_versions")
+}
+
+model GeneratedPrompt {
+  id        String   @id
+  userId    String   @map("user_id")
+  title     String
+  text      String
+  focus     String
+  tips      Json
+  modelId   String   @map("model_id")
+  createdAt DateTime @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("generated_prompts")
+}
+
+model SimuladoAttempt {
+  id         String    @id
+  userId     String    @map("user_id")
+  startedAt  DateTime  @map("started_at") @db.Timestamptz(3)
+  deadlineAt DateTime  @map("deadline_at") @db.Timestamptz(3)
+  finishedAt DateTime? @map("finished_at") @db.Timestamptz(3)
+  score      Float?
+  state      Json
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
+  @@map("simulado_attempts")
 }

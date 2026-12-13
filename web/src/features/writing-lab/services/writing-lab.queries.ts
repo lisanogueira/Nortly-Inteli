@@ -12,7 +12,6 @@ export function promptsQueryOptions() {
   return queryOptions({
     queryKey: writingLabKeys.prompts(),
     queryFn: () => writingLabService.prompts(),
-    staleTime: Infinity,
   });
 }
 

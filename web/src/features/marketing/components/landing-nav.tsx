@@ -6,6 +6,7 @@ import { Logo } from '@/shared/ui/logo';
 const sections = [
   { id: 'como-funciona', key: 'how' },
   { id: 'recursos', key: 'features' },
+  { id: 'roadmap', key: 'roadmap' },
   { id: 'perguntas', key: 'faq' },
 ] as const;
 
