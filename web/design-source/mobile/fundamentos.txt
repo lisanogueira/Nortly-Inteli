@@ -1,0 +1,297 @@
+Claro · Fundamentos v0.3
+
+DESIGN SYSTEM · v0.3 · nome provisório "Nortly" · claro como padrão
+Cor chapada, forma simples, um próximo passo.
+
+A v0.3 tira o gradiente do fundo e a borda dos cartões. A cor sai dos chips pequenos e passa a ocupar blocos inteiros, cada um com a mesma função de antes. A lógica de código continua: mapa de commits, trilha em zigue-zague, números em DM Mono.
+
+O que mudou da v0.2
+01
+Fundo sem degradê
+
+Antes: Três manchas radiais (violeta, teal e laranja) sobre o fundo de toda tela.
+
+Agora: Fundo liso #F5F6FA. A cor vem de blocos, não de atmosfera.
+
+02
+Tema claro como padrão
+
+Antes: Escuro em tudo; claro só previsto para a fase 2.
+
+Agora: Claro é o padrão. O escuro vira alternativa futura e herda os mesmos nomes de token.
+
+03
+Cartão sem borda e sem degrau
+
+Antes: Borda de 2 px mais degrau sólido em cada cartão.
+
+Agora: Cartão branco com canto de 28 px. O degrau fica só no botão principal.
+
+04
+Cores mais vivas, mesma função
+
+Antes: Teal #2DD4BF, brasa #FF7A45 e violeta #8B7CF6 em chips pequenos.
+
+Agora: Teal #1FD1BA, brasa #FF7440 e violeta #9A8AFF em blocos grandes, com texto escuro por cima. Azul e rosa entram só como categoria.
+
+05
+Barra flutuante clara
+
+Antes: Barra escura colada na base, vidro com brilho em degradê.
+
+Agora: Pílula flutuante branca e fosca, no mesmo tom do resto do app. A aba ativa é teal sólido. No web vira menu lateral claro.
+
+Cor: uma cor, uma função
+
+Teal age, brasa premia, violeta é gente. Azul e rosa só separam grupos e entram na ilustração, nunca carregam significado de estado. Cada cor tem três versões: o bloco (preenchimento, com texto escuro por cima), o tom profundo (texto e ícone sobre claro) e o tom suave (fundo de chip).
+
+#F5F6FA
+bg
+Fundo do app
+#FFFFFF
+surface
+Cartões e listas
+#EDEFF5
+sunken
+Trilhos, campos, bloqueado
+#E3E6EE
+line
+Divisória decorativa
+#7C839A
+control
+Borda de controle
+#141722
+ink
+Texto e barra inferior
+#454B61
+ink-2
+Texto de apoio
+#5A6178
+muted
+Legendas
+#1FD1BA
+teal
+Ação e progresso (bloco)
+#0A7569
+teal-deep
+Texto e ícone teal
+#D8F8F2
+teal-tint
+Fundo suave
+#0E8F80
+teal-ledge
+Degrau do botão
+#FF7440
+brasa
+XP, streak, nível (bloco)
+#B93A07
+brasa-deep
+Texto de recompensa
+#FFE4D8
+brasa-tint
+Fundo suave
+#9A8AFF
+violeta
+Mentores e gente (bloco)
+#5543D1
+violeta-deep
+Texto de comunidade e foco
+#E7E3FF
+violeta-tint
+Fundo suave
+#6AA8FF
+azul
+Categoria: ferramentas de IA
+#1C5CC9
+azul-deep
+Texto de categoria
+#DDEBFF
+azul-tint
+Fundo suave
+#FF93CD
+rosa
+Categoria e ilustração
+#B01F6A
+rosa-deep
+Texto de categoria
+#FFE1F1
+rosa-tint
+Fundo suave
+#FF6B8A
+erro
+Erro e denúncia (bloco)
+#C01E43
+erro-deep
+Texto de erro
+#FFE1E8
+erro-tint
+Fundo suave
+Contraste medido (mínimo 4,5:1 para texto, 3:1 para controle)
+
+Calculado pela fórmula WCAG com os hexadecimais exatos desta página, arredondado para baixo. Os blocos de cor nunca são texto sobre branco: sozinhos ficam entre 1,9:1 e 2,8:1.
+
+PAR
+RAZÃO
+RESULTADO
+NOTA
+Texto principal sobre fundo
+16,5:1
+Passa
+#141722 sobre #F5F6FA
+Texto de apoio sobre cartão branco
+8,6:1
+Passa
+#454B61 sobre #FFFFFF
+Legenda sobre fundo
+5,6:1
+Passa
+#5A6178 sobre #F5F6FA
+Legenda sobre trilho e bloqueado
+5,3:1
+Passa
+#5A6178 sobre #EDEFF5
+Texto escuro sobre teal
+9,2:1
+Passa
+Botão principal e bloco de etapa
+Texto escuro sobre brasa
+6,6:1
+Passa
+Bloco de nível e tile de XP
+Texto escuro sobre violeta
+6,3:1
+Passa
+Bloco do álbum e figurinhas de comunidade
+Texto escuro sobre azul
+7,3:1
+Passa
+Figurinhas de ferramentas de IA
+teal-deep sobre cartão branco
+5,5:1
+Passa
+#0A7569 sobre #FFFFFF. Sobre teal-tint: 4,9:1
+brasa-deep sobre brasa-tint
+4,7:1
+Passa
+Margem pequena: evitar abaixo de 14 px
+violeta-deep sobre violeta-tint
+5,4:1
+Passa
+Chip "Carla recomendou"
+erro-deep sobre erro-tint
+4,9:1
+Passa
+Feedback de resposta errada
+Borda de controle sobre fundo
+3,4:1
+Passa
+#7C839A. Mínimo de 3:1 para controle
+Texto da barra sobre a barra
+11,4:1
+Passa
+#C9CFDF sobre #141722
+teal como texto sobre branco
+1,9:1
+Reprovado
+Por isso existe teal-deep. Os blocos nunca são texto.
+brasa como texto sobre branco
+2,6:1
+Reprovado
+Mesma regra: texto de recompensa usa brasa-deep.
+Tipografia
+
+Sem mudança de famílias: Gabarito nos títulos, Instrument Sans no texto e DM Mono em horário, XP e contadores. Os títulos sobem de tamanho porque agora têm fundo limpo para respirar.
+
+display
+Tarefa concluída.
+42/44 · 800
+title
+Fundamentos
+34/36 · 800
+heading
+Bancos de dados e APIs
+22/26 · 800
+body
+Entenda o que é uma sub-rede e quando usar cada uma.
+17/26 · 400
+body-strong
+Continuar de onde parou
+16/24 · 700
+mono
+BACK-END · ETAPA 1 · +60 XP
+14/20 · 500
+Forma e ilustração
+
+Cantos grandes e cor chapada. Os blocos levam uma composição de formas geométricas originais (círculo, quadrado arredondado, meio disco), sem rosto e sem personagem. A mesma família de formas aparece em todo bloco, com a cor da função dele.
+
+Back-end · etapa 1
+Fundamentos
+ação e progresso
+Seu nível
+Nível 6
+recompensa
+Seu progresso
+Seu álbum
+gente e conquista
+Ferramentas
+Currículo
+categoria de IA
+r-sm · 12 px
+Marcadores e cantos de trilho
+r-md · 20 px
+Botão, opção de quiz
+r-lg · 28 px
+Cartão e bloco de cor
+r-node · 28 px
+Nó atual da trilha (84 px)
+r-pill · 34 px
+Chip, barra inferior, aba ativa
+Componentes que mudaram
+Botão principal
+Ir para o quiz
+Pressionado: desce 3 px
+Escolha uma resposta
+
+Único elemento com degrau sólido. Um por tela, teal com texto escuro (9,2:1). Desabilitado perde cor e degrau.
+
+Chips
+7 dias seguidos
+Carla recomendou
+Concluída
+IA
+Plano
+Erro
+Perfil privado
+
+Sem borda. Tom suave de fundo com o tom profundo do texto, sempre com palavra. Estado nunca depende só da cor.
+
+Opção de quiz
+Página não encontrada
+Selecionada
+Correta
+Errada
+Nós da trilha
+
+Concluída (suave), atual (teal cheio com degrau e pulso) e bloqueada (pontilhada com cadeado). Só o nó atual tem cor cheia.
+
+Barra inferior flutuante
+Trilha
+Álbum
+IA
+Perfil
+
+Cinco destinos de largura igual, com o logo no meio e sem rótulo (tem aria-label). Vidro branco fosco, sem degradê, com uma sombra suave que a separa do conteúdo. A aba ativa é uma pílula teal com texto escuro. O logo agora é chapado: perdeu o degradê interno.
+
+Regras
+Sem gradiente de fundo
+Fundo e blocos são cor chapada. Único brilho permitido: a linha de 1 px no topo da barra inferior.
+Um bloco de cor grande por tela
+Etapa, nível ou álbum. O resto fica branco, para o bloco ser o ponto de entrada do olhar.
+Um botão com degrau por tela
+Só o botão principal em teal. Os demais são texto ou cartão.
+Bloco é fundo, deep é texto
+Texto escuro sobre o bloco; texto colorido sempre no tom profundo. Nunca teal ou brasa direto sobre branco.
+Nunca só cor, nunca só ícone
+Todo estado leva ícone e palavra. Concluído = check + "Concluída"; erro = X + texto.
+Vidro só na barra, sheets e toasts
+Branco e fosco, sem degradê. Cartão e botão nunca usam vidro.

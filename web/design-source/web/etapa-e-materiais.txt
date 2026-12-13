@@ -1,0 +1,61 @@
+Claro · Web · Etapa e materiais
+
+nortly.
+Trilha
+Álbum
+Comunidade
+IA
+Perfil
+A
+Ana
+Nível 6
+Back-end
+Etapa 1
+7 dias seguidos
+1.240 XP
+Back-end · Etapa 1
+Fundamentos
+
+Faltam 2 tarefas para fechar a etapa.
+
+3 de 5 tarefas
++120 XP até aqui
+Tarefas
+Como a web funciona
++30 XP
+Lógica de programação
++40 XP
+Seu primeiro servidor
++50 XP
+Prática rápida
++60 XP · 10 min
+Atual
+Revisão da etapa
+Libera ao concluir a anterior
+Materiais
+Certificações
+Como a internet funciona
+Vídeo · 14 min · MDN
+Grátis
+HTTP na prática
+Curso · 6 h · Alura
+Pago
+Parceria
+Primeiro servidor com Node
+Artigo · 20 min · Documentação
+Grátis
+Node.js do zero
+Curso · 8 h · Udemy
+Pago
+Parceria
+Itens com Parceria têm link de afiliado: o Nortly pode receber uma comissão, sem custo extra para você.
+C
+Carla Menezes
+Recomendado por mentora · Como a internet funciona
+Verificada
+
+“Leia o código de status antes do quiz. É onde quase todo mundo erra.”
+
+Ajudou
+Denunciar
+42 marcaram “ajudou”

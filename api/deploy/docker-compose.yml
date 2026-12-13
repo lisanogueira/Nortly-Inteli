@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: ..
+    image: nortly-api:latest
+    restart: unless-stopped
+    env_file: /opt/nortly/api.env
+    expose:
+      - '3333'
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

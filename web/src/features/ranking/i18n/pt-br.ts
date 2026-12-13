@@ -1,0 +1,41 @@
+export const rankingPtBr = {
+  kicker: 'Esta semana',
+  title: 'Ranking semanal',
+  backToProgress: 'Progresso',
+  list: {
+    label: 'Ranking da semana',
+    you: 'Você',
+    openDetail: 'Sua posição: {{position}}º, {{xp}}. Ver detalhes',
+  },
+  tabs: { label: 'Período', current: 'Esta semana', last: 'Semana passada' },
+  resetChip: 'Reinicia segunda, 00:00',
+  privacy: 'Mostramos só o apelido e o XP da semana. Você aparece no ranking só se quiser.',
+  podium: { label: 'Pódio da semana', place: '{{position}}º lugar' },
+  actions: {
+    expand: 'Ver top {{count}}',
+    collapse: 'Mostrar menos',
+  },
+  detail: {
+    title: 'Sua posição: {{position}}º',
+    weekly: '{{xp}} nesta semana',
+    weeklyHint: 'Tarefas concluídas, etapas e bônus contam. O timer não dá XP.',
+    target: '{{xp}} para o {{position}}º lugar',
+    targetNextTask: 'Sua próxima tarefa, de {{xp}} XP, já passa',
+    targetTasks: 'Cada tarefa dá de 30 a 60 XP',
+    leader: 'Você lidera a semana',
+    leaderHint: 'Continue concluindo tarefas para manter o 1º lugar',
+    body: 'O ranking é por XP e reinicia toda segunda às 00:00. Seu perfil começa público, e você escolhe o que mostrar em Privacidade.',
+    resetsIn_one: 'Reinicia em {{count}} dia. Todo mundo começa a semana do zero.',
+    resetsIn_other: 'Reinicia em {{count}} dias. Todo mundo começa a semana do zero.',
+    close: 'Entendi',
+  },
+  empty: {
+    title: 'Ranking ainda vazio',
+    body: 'Ninguém somou XP nesta semana. Conclua uma tarefa e seja a primeira pessoa da lista.',
+  },
+  error: {
+    title: 'Sem conexão',
+    body: 'Não conseguimos carregar o ranking. Seu XP está salvo.',
+    retry: 'Tentar de novo',
+  },
+} as const;

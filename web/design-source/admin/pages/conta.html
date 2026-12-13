@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <title>Painel · Conta</title>
+  <script src="../assets/0a870750-eecb-4bcf-9968-1027a51079c1"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <style>/* latin-ext */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzEY2tbYf-Vlh3uA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/5a0eded0-ea54-4a5f-8e86-ee625d4c8450") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/gabarito/v9/QGYtz_0dZAGKJJ4t3HtmW4XGnfBI2fk.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/3d363673-dba7-49f1-96d4-0409ef7b9edd") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/gabarito/v9/QGYtz_0dZAGKJJ4t3HtmW4XGnfBI2fk.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/3d363673-dba7-49f1-96d4-0409ef7b9edd") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/gabarito/v9/QGYtz_0dZAGKJJ4t3HtmW4XGnfBI2fk.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/3d363673-dba7-49f1-96d4-0409ef7b9edd") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0She1ZuWi3hKpA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/255eb8df-3eef-4e4f-8dc3-40fc2b2b7cc9") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0She1ZuWi3hKpA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/255eb8df-3eef-4e4f-8dc3-40fc2b2b7cc9") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0She1ZuWi3hKpA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/255eb8df-3eef-4e4f-8dc3-40fc2b2b7cc9") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0She1ZuWi3hKpA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/255eb8df-3eef-4e4f-8dc3-40fc2b2b7cc9") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+  <style>
+    :root {
+      --nl-bg: #F5F6FA; --nl-surface: #FFFFFF; --nl-sunken: #EDEFF5; --nl-line: #E3E6EE; --nl-control: #7C839A;
+      --nl-ink: #141722; --nl-ink-2: #454B61; --nl-muted: #5A6178;
+      --nl-teal: #1FD1BA; --nl-teal-ledge: #0E8F80; --nl-teal-deep: #0A7569; --nl-teal-tint: #D8F8F2; --nl-heat-1: #A9EEE4; --nl-heat-2: #62DFCF;
+      --nl-brasa: #FF7440; --nl-brasa-deep: #B93A07; --nl-brasa-tint: #FFE4D8;
+      --nl-violet: #9A8AFF; --nl-violet-deep: #5543D1; --nl-violet-tint: #E7E3FF;
+      --nl-azul: #6AA8FF; --nl-azul-deep: #1C5CC9; --nl-azul-tint: #DDEBFF;
+      --nl-rosa: #FF93CD; --nl-rosa-deep: #B01F6A; --nl-rosa-tint: #FFE1F1;
+      --nl-erro: #FF6B8A; --nl-erro-deep: #C01E43; --nl-erro-tint: #FFE1E8;
+      --nl-nav: rgba(255, 255, 255, 0.88); --nl-nav-text: #454B61; --nl-focus: #5543D1;
+    }
+    body { margin: 0; background: var(--nl-bg); color: var(--nl-ink); font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 26px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3, .disp { font-family: 'Gabarito', 'Instrument Sans', system-ui, sans-serif; }
+    .mono { font-family: 'DM Mono', ui-monospace, monospace; font-size: 15px; line-height: 20px; font-weight: 500; }
+    button, a, input, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--nl-focus); outline-offset: 3px; }
+    svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .web { width: 1440px; display: flex; position: relative; overflow: hidden; background: var(--nl-bg); }
+    .side { width: 264px; flex: none; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 6px; background: var(--nl-surface); border-right: 1px solid var(--nl-line); }
+    .nv { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 16px; border-radius: 26px; color: var(--nl-ink-2); font-weight: 700; font-size: 17px; transition: background .15s; }
+    .nv:hover { background: var(--nl-sunken); }
+    .nv.on { background: var(--nl-teal); color: var(--nl-ink); }
+    .lg1 { fill: var(--nl-teal-deep); } .lg1i { fill: var(--nl-ink); } .lg2 { fill: var(--nl-brasa); }
+    .main { flex: 1; min-width: 0; padding: 36px 48px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; overflow: hidden; }
+    .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex: none; }
+    .kick { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--nl-muted); }
+    .h1w { font-size: 44px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em; }
+    .h2w { font-size: 28px; line-height: 32px; font-weight: 800; }
+    .h3w { font-size: 22px; line-height: 26px; font-weight: 800; }
+    .lead { font-size: 18px; line-height: 28px; color: var(--nl-ink-2); }
+    .smt { font-size: 15px; line-height: 22px; color: var(--nl-muted); }
+    .lab { font-weight: 700; font-size: 17px; line-height: 24px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; box-sizing: border-box; }
+    .chip.xp { background: var(--nl-brasa-tint); color: var(--nl-brasa-deep); }
+    .chip.gen { background: var(--nl-sunken); color: var(--nl-ink-2); }
+    .chip.vio { background: var(--nl-violet-tint); color: var(--nl-violet-deep); }
+    .chip.teal { background: var(--nl-teal-tint); color: var(--nl-teal-deep); }
+    .chip.azul { background: var(--nl-azul-tint); color: var(--nl-azul-deep); }
+    .chip.erro { background: var(--nl-erro-tint); color: var(--nl-erro-deep); }
+    .card { background: var(--nl-surface); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; flex: none; }
+    .block { position: relative; overflow: hidden; border-radius: 28px; padding: 32px; box-sizing: border-box; color: var(--nl-ink); }
+    .btn { min-height: 56px; padding: 0 28px; border-radius: 20px; border: 0; font-size: 18px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-sizing: border-box; flex: none; transition: transform .12s ease-out, box-shadow .12s ease-out; }
+    .btn.p { background: var(--nl-teal); color: var(--nl-ink); box-shadow: 0 5px 0 var(--nl-teal-ledge); }
+    .btn.p:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--nl-teal-ledge); }
+    .btn.p[disabled] { background: var(--nl-sunken); color: var(--nl-muted); box-shadow: none; cursor: not-allowed; }
+    .btn.s { background: var(--nl-sunken); color: var(--nl-ink); }
+    .btn.s:hover { background: var(--nl-line); }
+    .btn.w { background: var(--nl-surface); color: var(--nl-ink); }
+    .btn.sm { min-height: 44px; font-size: 16px; padding: 0 18px; border-radius: 16px; }
+    .ico { width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .av { width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; flex: none; color: var(--nl-ink); font-family: 'Gabarito', sans-serif; }
+    .bar { height: 12px; border-radius: 6px; background: var(--nl-sunken); flex: none; }
+    .bar > i { display: block; height: 12px; border-radius: 6px; }
+    .row { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+    .row + .row { border-top: 1px solid var(--nl-line); }
+    .grow { flex: 1; min-width: 0; }
+    .field { min-height: 56px; border-radius: 16px; border: 2px solid var(--nl-control); background: var(--nl-surface); padding: 0 16px; display: flex; align-items: center; box-sizing: border-box; }
+    .field input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--nl-ink); font: inherit; padding: 0; }
+    .field input::placeholder { color: var(--nl-muted); }
+    .field:focus-within { border-color: var(--nl-focus); }
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 22px; background: var(--nl-surface); align-self: flex-start; flex: none; }
+    .tabs button { min-height: 44px; padding: 0 22px; border-radius: 18px; border: 0; background: none; font-size: 16px; font-weight: 700; color: var(--nl-ink-2); cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--nl-ink); color: var(--nl-surface); }
+    .hm { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 6px; }
+    .hm i { aspect-ratio: 1; border-radius: 6px; background: var(--nl-sunken); display: block; }
+    .hm i.a { background: var(--nl-heat-1); } .hm i.b { background: var(--nl-heat-2); } .hm i.c { background: var(--nl-teal); }
+    .sw { width: 60px; height: 36px; border-radius: 18px; border: 0; background: var(--nl-control); position: relative; cursor: pointer; flex: none; padding: 0; transition: background .15s; }
+    .sw::after { content: ''; position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 14px; background: var(--nl-surface); transition: left .15s; }
+    .sw[aria-checked="true"] { background: var(--nl-teal-deep); }
+    .sw[aria-checked="true"]::after { left: 28px; }
+    .sw::before { content: ''; position: absolute; inset: -8px -4px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+    .tr { display: grid; gap: 16px; align-items: center; min-height: 72px; padding: 0 24px; box-sizing: border-box; border-top: 1px solid var(--nl-line); color: var(--nl-ink); }
+    a.tr:hover { background: var(--nl-sunken); }
+    .th { min-height: 44px; border-top: 0; font-size: 14px; font-weight: 700; color: var(--nl-muted); }
+    .tbl { background: var(--nl-surface); border-radius: 28px; overflow: hidden; flex: none; }
+    .sp { width: 40px; height: 40px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; flex: none; font-family: 'Gabarito', sans-serif; }
+    .ck { width: 28px; height: 28px; accent-color: var(--nl-teal-deep); flex: none; }
+    .rad { width: 100%; min-height: 64px; padding: 10px 18px; border-radius: 20px; display: flex; align-items: center; gap: 14px; cursor: pointer; box-sizing: border-box; background: var(--nl-surface); border: 3px solid var(--nl-line); text-align: left; color: var(--nl-ink); font-size: 17px; }
+    .rad[aria-checked="true"] { border-color: var(--nl-ink); }
+    .dot { width: 26px; height: 26px; border-radius: 13px; border: 3px solid var(--nl-control); flex: none; box-sizing: border-box; }
+    .rad[aria-checked="true"] .dot { border-color: var(--nl-teal-deep); background: var(--nl-teal-deep); box-shadow: inset 0 0 0 4px var(--nl-surface); }
+    textarea.ta { width: 100%; min-height: 96px; border-radius: 16px; border: 2px solid var(--nl-control); padding: 12px 16px; font: inherit; color: var(--nl-ink); box-sizing: border-box; resize: vertical; background: var(--nl-surface); }
+    textarea.ta:focus { border-color: var(--nl-focus); outline: none; }
+  </style>
+</helmet>
+<div class="web" style="height:1200px"><aside class="side"><a href="Claro-Admin-Geral.dc.html" aria-label="Nortly admin, visão geral" style="display:flex; flex-direction:column; gap:8px; padding:0 10px 22px"><span style="display:flex; align-items:center; gap:10px"><svg sc-camel-view-box="12 4 26 34" width="34" height="45" aria-hidden="true" style="display:block"><path class="lg1" fill-rule="evenodd" d="M24.2 8.6Q24.9 7.9 25.6 8.6L33.4 25.6Q33.8 26.6 32.8 26.4L24.9 23.4L17.8 26.5Q16.7 26.7 17.1 25.7ZM24.9 15.8L23.1 20.4L26.7 20.4Z"></path><path class="lg1" d="M17.4 34Q17.6 31.8 21.4 30.8L24.9 26L28 30.2Q31.2 30.8 31.6 34Z"></path><path class="lg2" d="M32.6 8.2L33.4 10L35.2 10.8L33.4 11.6L32.6 13.4L31.8 11.6L30 10.8L31.8 10Z"></path></svg><span class="disp" style="font-size:32px; font-weight:800; letter-spacing:-0.02em">nortly<span style="color:var(--nl-teal-deep)">.</span></span></span><span class="chip vio" style="align-self:flex-start">Painel de administração</span></a><nav aria-label="Administração" style="display:flex; flex-direction:column; gap:6px"><a class="nv" href="Claro-Admin-Geral.dc.html"><svg class="i" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="width:24px; height:24px; stroke-width:2.4;"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg>Visão geral</a><a class="nv" href="Claro-Admin-Mentores.dc.html"><svg class="i" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="width:24px; height:24px; stroke-width:2.4;"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"></path></svg>Mentores<span class="chip xp" style="margin-left:auto; min-height:26px; padding:0 10px">6</span></a><a class="nv" href="Claro-Admin-Trilhas.dc.html"><svg class="i" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="width:24px; height:24px; stroke-width:2.4;"><path d="M4 20l5-9 4 5 3-5 4 9z"></path></svg>Trilhas<span class="chip xp" style="margin-left:auto; min-height:26px; padding:0 10px">3</span></a><a class="nv" href="Claro-Admin-Denuncias.dc.html"><svg class="i" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="width:24px; height:24px; stroke-width:2.4;"><path d="M6 21V4M6 5h11l-2 4 2 4H6"></path></svg>Denúncias<span class="chip xp" style="margin-left:auto; min-height:26px; padding:0 10px">4</span></a><a class="nv on" href="Claro-Admin-Usuarios.dc.html" aria-current="page"><svg class="i" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="width:24px; height:24px; stroke-width:2.4;"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M17 5a3.5 3.5 0 0 1 0 6M18.5 14.8c1.7.7 2.7 2.3 3 5.2"></path></svg>Usuários</a><a class="nv" href="Claro-Admin-Parcerias.dc.html"><svg class="i" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="width:24px; height:24px; stroke-width:2.4;"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg>Parcerias e avisos</a><a class="nv" href="Claro-Admin-Auditoria.dc.html"><svg class="i" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="width:24px; height:24px; stroke-width:2.4;"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h6M10 16h6"></path></svg>Auditoria e equipe</a></nav><div style="flex:1"></div><a href="Claro-Admin-Login.dc.html" style="display:flex; align-items:center; gap:12px; padding:12px; border-radius:22px; background:var(--nl-sunken)"><span class="av" style="background:var(--nl-violet)">F</span><span style="display:flex; flex-direction:column"><span style="font-weight:800">Fundador(a)</span><span class="smt">Sair da sessão</span></span></a></aside><main class="main"><nav aria-label="Você está em" style="display:flex; gap:8px; align-items:center; font-weight:600; color:var(--nl-muted); font-size:15px; flex:none"><a href="Claro-Admin-Usuarios.dc.html" style="text-decoration:underline; text-underline-offset:4px">Usuários</a><span aria-hidden="true">/</span><a href="Claro-Admin-UsuarioDetalhe.dc.html" style="text-decoration:underline; text-underline-offset:4px">Léo T.</a></nav><header class="top"><div style="display:flex; flex-direction:column; gap:4px"><span class="kick">Conta</span><h1 class="h1w">Léo T.</h1></div><span class="chip teal"><svg class="i" sc-camel-view-box="0 0 24 24" aria-hidden="true" style="width:16px; height:16px; stroke-width:2.6;"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"></path></svg>Segundo fator ativo</span></header><section class="card" style="flex-direction:row; align-items:center; gap:20px"><span class="av" style="width:80px; height:80px; border-radius:26px; font-size:34px; background:var(--nl-brasa)">L</span><div class="grow"><h2 class="h2w">Léo T.</h2><span class="smt">leo.t@exemplo.com · conta criada há 12 dias · perfil privado</span></div><sc-if value="{{active}}" hint-placeholder-val="{{true}}"><span class="chip xp">Com 1 aviso</span></sc-if><sc-if value="{{sus}}" hint-placeholder-val="{{false}}"><span class="chip erro">Suspenso por 7 dias</span></sc-if></section><div style="display:flex; gap:20px; align-items:flex-start; flex:none"><section class="card" style="flex:1; gap:4px"><h2 class="h3w" style="margin-bottom:6px">O que você vê</h2><div class="row"><span class="grow smt" style="color:var(--nl-ink-2)">Plano</span><span class="lab">Grátis</span></div><div class="row"><span class="grow smt" style="color:var(--nl-ink-2)">Nível e XP</span><span class="lab">3 · 410 XP</span></div><div class="row"><span class="grow smt" style="color:var(--nl-ink-2)">Carreira</span><span class="lab">Nenhuma ainda</span></div><div class="row"><span class="grow smt" style="color:var(--nl-ink-2)">Currículos neste mês</span><span class="lab">0 de 1</span></div><div class="row"><span class="grow smt" style="color:var(--nl-ink-2)">Entrevistas neste mês</span><span class="lab">0 de 1</span></div><div class="row"><span class="grow smt" style="color:var(--nl-ink-2)">Denúncias recebidas</span><span class="lab">2 abertas · 0 resolvidas</span></div><div class="row"><span class="grow smt" style="color:var(--nl-ink-2)">Mentor</span><span class="lab">Não</span></div><div class="row"><span class="grow smt" style="color:var(--nl-ink-2)">Último acesso</span><span class="lab">hoje, 08:51</span></div></section><section class="card" style="flex:1; gap:12px"><h2 class="h3w">O que você não vê</h2><p class="lead">Currículos e áudios são apagados depois da análise. Conversas privadas e o conteúdo de perfis privados também não aparecem aqui.</p><div style="display:flex; gap:8px; flex-wrap:wrap"><span class="chip gen">Currículos</span><span class="chip gen">Áudios</span><span class="chip gen">Conversas privadas</span></div><div class="card" style="background:var(--nl-sunken); padding:18px 22px; gap:4px"><span class="lab">Exclusão de conta</span><span class="smt">Se a pessoa pedir, o acesso some na hora e os dados são apagados em até 30 dias. Só um Fundador executa.</span></div></section></div><section class="card" style="flex-direction:row; align-items:center; gap:12px; padding:22px 28px"><span class="grow"><span class="lab">Ações</span><span class="smt" style="display:block">Todas ficam no registro de auditoria.</span></span><a class="btn s" href="Claro-Admin-DenunciaDetalhe.dc.html">Ver denúncias</a><button type="button" class="btn s" sc-camel-on-click="{{openD}}">Excluir conta</button><sc-if value="{{active}}" hint-placeholder-val="{{true}}"><button type="button" class="btn p" sc-camel-on-click="{{openS}}">Suspender</button></sc-if><sc-if value="{{sus}}" hint-placeholder-val="{{false}}"><button type="button" class="btn w" sc-camel-on-click="{{undo}}">Reativar conta</button></sc-if></section></main><sc-if value="{{mS}}" hint-placeholder-val="{{false}}"><div style="position:absolute; inset:0; background:rgba(20,23,34,0.5); display:flex; align-items:center; justify-content:center; z-index:10"><div role="dialog" aria-modal="true" aria-label="Suspender conta" style="width:560px; background:var(--nl-surface); border-radius:28px; padding:32px; display:flex; flex-direction:column; gap:14px; box-sizing:border-box"><h2 class="h2w">Suspender por 7 dias?</h2><p class="smt">Léo não consegue entrar nem postar. Ele vê o motivo.</p><div role="radiogroup" aria-label="Motivo" style="display:flex; flex-direction:column; gap:10px"><sc-for list="{{reasons}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="rad" aria-checked="{{o.on}}" sc-camel-on-click="{{o.pick}}"><span class="dot"></span><span>{{o.t}}</span></button></sc-for></div><div style="display:flex; gap:12px; margin-top:8px"><button type="button" class="btn s" sc-camel-on-click="{{close}}" style="flex:1">Voltar</button><button type="button" class="btn p" sc-camel-on-click="{{doS}}" style="flex:1">Suspender e avisar</button></div></div></div></sc-if><sc-if value="{{mD}}" hint-placeholder-val="{{false}}"><div style="position:absolute; inset:0; background:rgba(20,23,34,0.5); display:flex; align-items:center; justify-content:center; z-index:10"><div role="dialog" aria-modal="true" aria-label="Excluir conta" style="width:520px; background:var(--nl-surface); border-radius:28px; padding:32px; display:flex; flex-direction:column; gap:14px; box-sizing:border-box"><h2 class="h2w">Excluir esta conta?</h2><p class="lead">O acesso termina agora e os dados são apagados em até 30 dias. Esta ação exige um Fundador e não tem desfazer.</p><div style="display:flex; gap:12px; margin-top:8px"><button type="button" class="btn s" sc-camel-on-click="{{close}}" style="flex:1">Voltar</button><button type="button" class="btn s" sc-camel-on-click="{{close}}" style="flex:1; background:var(--nl-erro-tint); color:var(--nl-erro-deep)">Excluir conta</button></div></div></div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1200}}">
+class Component extends DCLogic {
+  state = { m: '', s: false, r: 0 };
+  renderVals() {
+    const S = this.state;
+    const reasons = ['Spam ou propaganda repetida', 'Assédio ou ofensas', 'Conta falsa', 'Outro motivo'];
+    return {
+      reasons: reasons.map((t, i) => ({ t, on: S.r === i, pick: () => this.setState({ r: i }) })),
+      openS: () => this.setState({ m: 's' }), openD: () => this.setState({ m: 'd' }), close: () => this.setState({ m: '' }),
+      mS: S.m === 's', mD: S.m === 'd',
+      doS: () => this.setState({ s: true, m: '' }), undo: () => this.setState({ s: false }),
+      sus: S.s, active: !S.s, reasonShown: reasons[S.r]
+    };
+  }
+}
+</script>
+
+
+</body></html>

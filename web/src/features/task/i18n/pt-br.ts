@@ -1,0 +1,67 @@
+export const taskPtBr = {
+  shell: {
+    exit: 'Sair sem salvar',
+    close: 'Fechar',
+    xp: '+{{xp}} XP ao concluir',
+    progress: 'Progresso da tarefa',
+  },
+  reading: {
+    xp: '+{{xp}} XP',
+    kicker: 'Tarefa {{position}} · {{career}}',
+    mentor: '{{name}} recomendou',
+    time: 'Leia em {{count}} minutos',
+    quizInfo:
+      'Depois da leitura: mini quiz de {{total}} perguntas. Você precisa de {{passing}} acertos.',
+    start: 'Ir para o quiz',
+    reviewInfo: 'Tarefa já concluída. Refazer o quiz é só revisão: não dá XP de novo.',
+  },
+  quiz: {
+    options: 'Opções de resposta',
+    kicker: '{{title}} · pergunta {{index}} de {{total}}',
+    hint: 'Escolha uma resposta e confirme.',
+    hintChecked: 'Confira a explicação e siga em frente.',
+    verify: 'Verificar',
+    next: 'Próxima pergunta',
+    finish: 'Ver resultado',
+    correct: 'Isso mesmo!',
+    wrong: 'Não foi dessa vez.',
+    checkFailed: 'Não deu para verificar. Tente de novo.',
+  },
+  result: {
+    passedTitle: 'Tarefa concluída.',
+    passedBody: 'Você acertou {{correct}} de {{total}}. O nó virou check na sua trilha.',
+    reviewTitle: 'Revisão concluída.',
+    reviewBody:
+      'Você acertou {{correct}} de {{total}}. Como a tarefa já estava feita, não há XP novo.',
+    failedTitle: 'Quase lá.',
+    failedBody:
+      'Você acertou {{correct}} de {{total}} e precisa de {{passing}}. Releia o conteúdo e tente de novo: nada foi perdido.',
+    xp: '+{{xp}} XP',
+    bonus: '+{{xp}} XP de bônus',
+    streak: 'Streak: {{count}} dias',
+    streakKept: 'Dia contado no streak',
+    level: 'Nível {{level}} alcançado',
+    backToTrail: 'Voltar para a trilha',
+    nextTask: 'Próxima tarefa',
+    trailDone: 'Ver trilha concluída',
+    retry: 'Refazer quiz',
+    reread: 'Reler o conteúdo',
+  },
+  submitError: {
+    title: 'Não deu para salvar',
+    body: 'Sua resposta ainda não foi enviada. Tente de novo: o quiz continua de onde parou.',
+    resend: 'Enviar de novo',
+    sending: 'Enviando suas respostas',
+  },
+  locked: {
+    title: 'Tarefa bloqueada',
+    body: 'Ela libera quando você concluir a tarefa anterior da trilha.',
+    back: 'Voltar para a trilha',
+  },
+  outdated: 'Esta tarefa mudou. Voltamos para a sua trilha atualizada.',
+  error: {
+    title: 'Sem conexão',
+    body: 'Não conseguimos carregar a tarefa. Seu progresso está salvo.',
+    retry: 'Tentar de novo',
+  },
+} as const;

@@ -1,0 +1,43 @@
+Claro · Web · Conversa e denúncia
+
+nortly.
+Trilha
+Álbum
+Comunidade
+IA
+Perfil
+A
+Ana
+Nível 6
+Comunidade de Back-end
+Conversa
+7 dias seguidos
+1.240 XP
+Voltar às conversas
+M
+Marina
+há 3 h · Dúvida
+Denunciar
+Qual a diferença entre servidor e API? Eu sempre confundo.
+Ajudou ·
+14
+3 respostas
+C
+Carla
+Resposta de mentora · há 2 h
+Mentora verificada
+
+Servidor é a máquina que roda o programa. API é o “cardápio” de pedidos que ele aceita.
+
+11 curtidas
+R
+Rafael
+há 1 h
+Bloquear Rafael
+
+Ajudou a mim também. Agora entendi o 404.
+
+2 curtidas
+Escreva uma resposta
+Seja gentil. Denúncias são analisadas em até 48 h.
+Responder

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-admin/
+.env
+coverage/
+src/database/generated/

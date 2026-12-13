@@ -1,0 +1,189 @@
+@import '../shared/styles/theme.css';
+
+@utility bg-skeleton {
+  background: linear-gradient(90deg, var(--color-sunken), var(--color-line), var(--color-sunken));
+  background-size: 200% 100%;
+}
+
+@utility glass {
+  background-color: var(--color-nav);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 26px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0f1117;
+  --color-surface: #181b24;
+  --color-sunken: #232735;
+  --color-line: #2e3344;
+  --color-control: #5d647a;
+  --color-ink: #f2f4f8;
+  --color-ink-2: #c3c8d6;
+  --color-muted: #9aa1b5;
+  --color-teal-deep: #5fe6d3;
+  --color-teal-tint: #12332f;
+  --color-teal-soft: #17463f;
+  --color-heat-1: #155247;
+  --color-heat-2: #1f9483;
+  --color-brasa-deep: #ff9a72;
+  --color-brasa-tint: #3a2117;
+  --color-violet-deep: #b8adff;
+  --color-violet-tint: #26224a;
+  --color-azul-deep: #93bfff;
+  --color-azul-tint: #16274a;
+  --color-rosa-deep: #ffa6d6;
+  --color-rosa-tint: #3d1a2e;
+  --color-erro-deep: #ff8ea6;
+  --color-erro-tint: #3d1621;
+  --color-ouro-deep: #ffd36b;
+  --color-ouro-tint: #3a2e10;
+  --color-focus: #b8adff;
+  --color-nav: rgb(24 27 36 / 0.88);
+  --color-scrim: rgb(0 0 0 / 0.6);
+}
+
+:root[data-theme='dark']
+  :is(.bg-teal, .bg-brasa, .bg-violet, .bg-azul, .bg-rosa, .bg-erro, .bg-ouro) {
+  --color-ink: #141722;
+  --color-ink-2: #2b3040;
+  --color-muted: #2b3040;
+}
+
+:root[data-theme='dark'] :is(.bg-surface, .bg-sunken) {
+  --color-ink: #f2f4f8;
+  --color-ink-2: #c3c8d6;
+  --color-muted: #9aa1b5;
+}
+
+@utility tcg-3d {
+  transform-style: preserve-3d;
+}
+
+@utility tcg-backface-hidden {
+  backface-visibility: hidden;
+}
+
+@utility tcg-tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--tilt-scale, 1));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@utility tcg-foil {
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      hsl(2 100% 73%) 0%,
+      hsl(53 100% 69%) 9%,
+      hsl(93 100% 69%) 18%,
+      hsl(176 100% 76%) 27%,
+      hsl(228 100% 74%) 36%,
+      hsl(283 100% 73%) 45%,
+      hsl(2 100% 73%) 54%
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgb(14 21 46 / 0.5) 0%,
+      rgb(143 163 163 / 0.5) 4%,
+      rgb(143 193 193 / 0.5) 5%,
+      rgb(143 163 163 / 0.5) 6%,
+      rgb(14 21 46 / 0.5) 10%
+    );
+  background-size:
+    400% 400%,
+    300% 300%;
+  background-position:
+    var(--foil-x, 50%) var(--foil-y, 50%),
+    var(--foil-y, 50%) var(--foil-x, 50%);
+  background-blend-mode: overlay;
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.75) contrast(1.6) saturate(1.3);
+  opacity: calc(0.18 + var(--hover, 0) * 0.5);
+  transition: opacity 0.3s ease-out;
+}
+
+@utility tcg-sparkle {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgb(255 255 255 / 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.8) 0 1px, transparent 2px);
+  background-size: 38px 38px;
+  background-position: var(--foil-x, 50%) var(--foil-y, 50%);
+  mix-blend-mode: screen;
+  opacity: calc(0.25 + var(--hover, 0) * 0.6);
+}
+
+@utility tcg-glare {
+  background-image: radial-gradient(
+    farthest-corner circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.75) 8%,
+    rgb(255 255 255 / 0.25) 30%,
+    rgb(0 0 0 / 0.35) 95%
+  );
+  mix-blend-mode: overlay;
+  opacity: calc(var(--hover, 0) * 0.85);
+  transition: opacity 0.3s ease-out;
+}
+
+@utility tcg-rays {
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    var(--ray-color, var(--color-teal)) 0deg 9deg,
+    transparent 9deg 24deg
+  );
+  mask-image: radial-gradient(circle, black 20%, transparent 68%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-flip,
+  .animate-rays,
+  .animate-burst {
+    animation: none;
+  }
+}

@@ -1,0 +1,57 @@
+export const authPtBr = {
+  hero: {
+    title: 'Aprenda tecnologia um passo por dia.',
+    lead: 'Trilhas curtas, um quiz rápido ao fim de cada tarefa e uma comunidade que estuda junto. Grátis para começar.',
+    footnote: 'Funciona no navegador e no app.',
+  },
+  oauth: {
+    google: 'Continuar com Google',
+    github: 'Continuar com GitHub',
+    email: 'Entrar com e-mail',
+  },
+  fields: {
+    email: 'E-mail',
+    accountEmail: 'E-mail da conta',
+    emailPlaceholder: 'voce@email.com',
+    password: 'Senha',
+    passwordPlaceholder: 'Sua senha',
+  },
+  login: {
+    title: 'Que bom te ver de volta.',
+    emailTitle: 'Entrar',
+    submit: 'Entrar',
+    forgot: 'Esqueci minha senha',
+    signupPrompt: 'Ainda não tem conta?',
+    signup: 'Criar conta',
+    back: 'Voltar',
+    passwordReset: 'Senha redefinida. Entre com a senha nova.',
+  },
+  forgot: {
+    title: 'Recuperar senha',
+    lead: 'Digite o e-mail da sua conta. Enviamos um link para você criar uma senha nova.',
+    submit: 'Enviar link',
+    sentTitle: 'Confira seu e-mail.',
+    sentBody:
+      'Se existir uma conta com {{email}}, o link chega em poucos minutos. Veja também a caixa de spam.',
+    resend: 'Reenviar link',
+    back: 'Voltar para entrar',
+  },
+  reset: {
+    title: 'Criar senha nova',
+    lead: 'Escolha uma senha com pelo menos 8 caracteres.',
+    password: 'Senha nova',
+    confirm: 'Repita a senha nova',
+    submit: 'Salvar senha',
+    invalidTitle: 'Este link não vale mais',
+    invalidBody: 'O link expirou ou já foi usado. Peça um novo para criar sua senha.',
+    requestNew: 'Pedir link novo',
+    back: 'Voltar para entrar',
+  },
+  terms: 'Ao continuar, você aceita os Termos de uso e a Política de privacidade.',
+  errors: {
+    invalidCredentials: 'E-mail ou senha não conferem. Tente de novo ou recupere a senha.',
+    oauth: 'Não deu para entrar agora. Tente de novo.',
+    rateLimited: 'Muitas tentativas. Tente de novo em alguns minutos.',
+    generic: 'Algo deu errado. Tente de novo.',
+  },
+} as const;

@@ -1,0 +1,240 @@
+Cobertura do MVP
+
+Cobertura do MVP
+
+Cada requisito do briefing relacionado às telas que o cumprem. Todas as regras que o briefing deixou abertas foram decididas abaixo. Os valores são configuráveis e podem mudar sem refazer telas.
+
+Decisão de navegação: a trilha é a home. A barra tem Trilha, Álbum, Nortly (logo, comunidade), IA e Perfil.
+Decisão visual: vidro só na barra de baixo e nas folhas que abrem sobre o conteúdo.
+A · Autenticação e onboarding
+Boas-vindas
+Tela · Onboarding
+Coberto
+Login e cadastro (Google, Apple, e-mail)
+Tela · Onboarding
+Coberto
+Recuperação de senha
+Tela · Onboarding
+Coberto
+Nível atual, ponto de partida e objetivo
+Tela · Onboarding
+Coberto
+Quiz de descoberta (6 perguntas) e 2 a 3 sugestões
+Tela · Onboarding
+Coberto
+Detalhes e escolha de carreira
+A · Carreira
+Coberto
+Horário do lembrete e resumo da trilha
+Tela · Onboarding
+Coberto
+Sem idade mínima: nenhuma tela pede idade
+Tela · Onboarding (decisão de produto)
+Coberto
+B · Home e trilha
+Home personalizada
+Tela · Trilha (a trilha é a home: commits, XP e próxima tarefa)
+Coberto
+Mapa de etapas
+Tela · Trilha
+Coberto
+Detalhes da etapa
+B · Etapa
+Coberto
+Materiais, cursos e certificações, com grátis, pago e afiliado
+B · Etapa
+Coberto
+Recomendação de mentor dentro da etapa
+B · Etapa; F · Recomendações
+Coberto
+Tarefa, mini quiz, resultado, aprovação e refazer
+Tela · Tarefa
+Coberto
+Trilha concluída e próximos passos
+B · Etapa
+Coberto
+Carregamento, erro e ausência de conteúdo
+B · Estados
+Coberto
+C · Gamificação e progresso
+XP e nível, streak e calendário, bônus de 7 dias, histórico
+C · Progresso
+Coberto
+Ranking semanal, detalhe e reinício
+C · Ranking
+Coberto
+Celebração de conclusão
+Tela · Tarefa; C · Progresso
+Coberto
+Timer de 15 minutos: início, andamento, conclusão
+C · Timer
+Coberto
+Valor do bônus e tabela de XP
+—
+Pendência
+D · Comunidade
+Feed, publicar, comentários e curtidas
+D · Comunidade; Tela · Nortly
+Coberto
+Perfil de usuário (privado por padrão)
+D · Comunidade; H · Conta
+Coberto
+Denunciar, bloquear e feedback
+D · Moderação
+Coberto
+Estados vazios e conteúdo removido
+D · Moderação
+Coberto
+Notificações da comunidade
+H · Notificações
+Coberto
+E · Pair Study
+Lista de salas com filtros por trilha e horário
+E · Salas
+Coberto
+Detalhes, criar sala e confirmar
+E · Salas
+Coberto
+Timer coletivo e participantes
+E · Sessão; Tela · Estudar junto
+Coberto
+Entrada, saída e sessão concluída
+E · Sessão
+Coberto
+Denúncia e bloqueio na sala
+E · Sessão
+Coberto
+Lotada, indisponível e vazia
+E · Estados
+Parcial
+Sem áudio e sem vídeo
+E · Salas (aviso explícito)
+Coberto
+F · Mentores e recomendações
+Conectar LinkedIn, solicitação, pendente, aprovado e reprovado
+F · Verificação
+Coberto
+Selo de mentor verificado
+F · Verificação; F · Recomendações
+Coberto
+Recomendação na etapa, “ajudou” e denúncia
+F · Recomendações
+Coberto
+Resposta de mentor na comunidade
+F · Recomendações
+Coberto
+Trilha criada por mentor: revisão e publicação
+F · Trilha-Mentor
+Coberto
+Regra final de publicação de trilhas de mentor
+—
+Pendência
+G · Ferramentas com IA
+Apresentação, entrada, processamento, nota e sugestões do currículo
+G · Currículo; G · Resultado
+Coberto
+Erros de arquivo e de análise
+G · Resultado
+Coberto
+Limite grátis disponível e usado, e plano pago
+G · Currículo; G · Resultado; I · Plano
+Coberto
+Entrevista: preparação, microfone, pergunta, resultado
+G · Entrevista-1; G · Entrevista-2
+Coberto
+Descarte dos dados e sem áudio no histórico
+G · Entrevista-2
+Coberto
+Duração máxima, fornecedor e custo da entrevista
+—
+Pendência
+H · Notificações e configurações
+Central, preferências, lembrete e streak em risco
+H · Notificações
+Coberto
+Permissão de notificação negada
+H · Notificações
+Coberto
+Conta, privacidade, dados, exclusão e segurança
+H · Conta
+Coberto
+Informações sobre o plano
+I · Pagamento
+Coberto
+I · Monetização
+Comparação grátis e pago, benefícios e uso mensal
+I · Plano
+Coberto
+Oferta, confirmação, processamento e falha
+I · Plano; I · Pagamento
+Coberto
+Preço marcado como configurável
+I · Plano
+Coberto
+Fluxos prototipáveis
+1 · Cadastro até trilha
+Tela · Onboarding (boas-vindas, login, nível, ponto de partida, quiz, resultado)
+→
+A · Carreira
+→
+Tela · Onboarding (resumo, lembrete)
+→
+Tela · Trilha
+2 · Home até XP e streak
+Tela · Trilha
+→
+B · Etapa
+→
+Tela · Tarefa (leitura, quiz, aprovado)
+→
+C · Progresso
+3 · Mentor na trilha
+B · Etapa
+→
+F · Recomendações (perfil, “ajudou”, denúncia)
+4 · Comunidade
+Tela · Nortly
+→
+D · Comunidade
+→
+D · Moderação
+5 · IA
+G · Hub
+→
+G · Currículo
+→
+G · Resultado (limite usado)
+→
+I · Plano
+Pair Study
+E · Salas
+→
+E · Sessão
+→
+E · Estados
+Entrevista por voz
+G · Entrevista-1
+→
+G · Entrevista-2
+Decisões tomadas
+Sem idade mínima. Proteções valem para todos: perfil privado, salas sem áudio e vídeo, denúncia e bloqueio.
+XP: fixo por tarefa (30 a 60 conforme tipo e tempo), etapa +50, bônus de 7 dias +100, timer sem XP. Nível 2 com 100 XP, mais 50 a cada nível.
+Ranking reinicia segunda 00:00 (Brasília). Mostra apelido e XP da semana; top 20 e sua posição.
+Timer de 15 min: pausa mantém o tempo; 2 min fora do app ou sem conexão não zera; só conta tempo ativo.
+Salas: até 8 pessoas, foco de 25 ou 50 min com pausa de 5. Criador cancela até o início.
+Entrevista por voz: até 10 min, 5 perguntas, 90 s por resposta, silêncio de 8 s pergunta se quer repetir. Sem áudio guardado.
+Currículo: PDF ou texto até 5 MB. Falha de análise não consome o uso. Uso renova no dia 1 (grátis) ou no dia da assinatura (pago).
+Plano pago: R$ 19,90 configurável; 10 currículos e 10 entrevistas por mês; cobrança pela loja; cancela quando quiser; reembolso em 7 dias.
+Mentor: pedido e trilha revisados por um fundador em até 5 dias úteis; recusa mostra o motivo e permite novo pedido após 7 dias.
+Comunidade: posts de até 1.000 caracteres, só links; denúncias analisadas em até 48 h; perfil público só com o que a pessoa ligar.
+Notificações: streak em risco às 21:30, máximo de 2 por dia. Exclusão de conta: dados apagados em até 30 dias.
+Para validar fora do design: revisão jurídica (LGPD e dados de menores sem idade mínima, reembolso nas lojas).
+Para validar fora do design: fornecedor de voz e custo por entrevista, e regras das lojas para cobrança.
+Fora do MVP: mapa de evolução futura
+Job board com matching de vagas
+Análise completa de LinkedIn e dev.to
+Integrações adicionais de análise de perfil
+Internacionalização para espanhol
+Expansão para outros países
+
+Estas cinco linhas ficam fora da navegação principal e não têm tela funcional.

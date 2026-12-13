@@ -1,0 +1,31 @@
+export const publicationPtBr = {
+  preview: 'Pré-visualizar',
+  previewTitle: 'Prévia somente leitura',
+  previewLead:
+    'Mostra o rascunho salvo como a pessoa veria. Nada é gravado: sem tentativa, XP ou streak.',
+  previewDirty: 'Há alterações não salvas. Salve para ver a prévia atualizada.',
+  previewFailed: 'Não foi possível carregar a prévia.',
+  previewStage: 'Etapa {{number}}: {{title}}',
+  previewTask: 'Tarefa {{number}}: {{title}}',
+  close: 'Fechar',
+  publish: 'Publicar',
+  publishTitle: 'Publicar esta revisão?',
+  publishLead:
+    'Vira a revisão vigente para novas matrículas. Quem já estuda continua na revisão em que entrou, com tarefas, XP e streak intactos.',
+  publishDirty: 'Salve o rascunho antes de publicar.',
+  publishBlocked: 'Não dá para publicar ainda. Resolva as pendências:',
+  publishNote: 'Nota da revisão (opcional)',
+  publishNoteHint: 'Use até 500 caracteres.',
+  published: 'Revisão publicada. Novas matrículas já usam a revisão nova.',
+  unpublish: 'Despublicar',
+  unpublishTitle: 'Despublicar esta carreira?',
+  unpublishLead:
+    'Novas matrículas e a lista do onboarding param. Quem já está matriculado continua estudando.',
+  unpublishReason: 'Motivo',
+  unpublishReasonHint: 'Escreva de 8 a 500 caracteres.',
+  unpublished: 'Carreira despublicada. Quem já estuda continua normalmente.',
+  republish: 'Republicar',
+  republished: 'Carreira republicada na revisão vigente.',
+  restore: 'Restaurar em rascunho',
+  restoreLead: 'Cria um rascunho a partir desta revisão. As matrículas não mudam.',
+} as const;

@@ -1,0 +1,29 @@
+# ADR 0003: Privacidade social e fechamento de conta
+
+Data: 2026-10-21. Status: aceito.
+
+## Contexto
+
+O Plano 3 põe no ar comunidade, salas, mentoria, perfil, notificações e exclusão de conta. Nome, carreira e foto de uma pessoa aparecem em muitas respostas (posts, respostas, salas, ranking, notificações, mentores), bloqueio e denúncia precisam valer em todas elas, uma sala não pode passar da capacidade e a exclusão precisa deixar a conta inacessível na hora sem deixar dados para trás.
+
+## Decisões
+
+- **Identidade pública sai de um único helper.** `PublicProfiles` (módulo `profile`) devolve nome, carreira e foto de qualquer pessoa já com as flags de privacidade aplicadas; `Authors` (módulo `community`) acrescenta selo de mentor e `isMe`. Nenhum repositório social devolve `users.name` para exibição. Tudo é público por padrão (todas as flags começam ligadas).
+- **Perfil de outra pessoa tem três variantes.** `GET /community/people/:id` devolve `private` (`{ id, name }`), `mentor` (mentor verificado com perfil visível) ou `person` (qualquer outra pessoa com perfil visível), esta com cada campo atrás da sua flag (`careerId`, `title`, `level`, `streakDays`, `stickers`, `links`). As figurinhas vêm de `sticker_unlocks`, lidas pelo `community` sem depender do `album`; uma figurinha ganha e nunca vista pode faltar no perfil de outra pessoa.
+- **Nome sempre visível; perfil não.** O nome de exibição aparece em toda parte. `showAvatar` desligada esconde a foto (`avatarUrl: null`) e o perfil: `GET /community/people/:id` responde `private` com `{ id, name }`, mesmo para mentor verificado, que continua em `GET /community/mentors`. `showCareer` desligada vira `careerId: null`. O próprio usuário sempre vê os próprios dados. `showRanking` só tira a pessoa do ranking dos outros.
+- **Bloqueio de mão única, numa tabela só; denúncia esconde só para quem denunciou.** `Moderation` (módulo `community`) lê `blocks` e `reports` e toda leitura social a consulta: feed, detalhe, contagem de respostas, curtidas, salas, participantes, interessados, mentores, pessoas, sala do summary e centro de notificações. Denúncia de `member` é registrada e não esconde nada.
+- **Presença de sala é uma linha por usuário.** `room_presences` tem `user_id` como chave: entrar numa sala tira da anterior. A entrada trava a sala com `SELECT ... FOR UPDATE`, conta as presenças e só então grava; nove entradas paralelas numa sala de oito deixam oito presenças e um 409 `room_full`.
+- **Minutos de sala vêm do servidor.** O tempo é `min(agora, fim da sala) − joinedAt`; com 900 s ou mais a atividade de dia de estudo é gravada uma vez por presença (`UPDATE ... WHERE streak_counted = false`). Sair e entrar de novo zera `joinedAt`.
+- **Notificações só nascem de eventos reais.** O `Notifier` aplica a preferência, deduplica por `dedupeKey` e limita o push a 2 por dia no fuso `America/Sao_Paulo`; o envio acontece depois do commit e falha só vira log. Ler o centro nunca gera notificação. Notificações cujo autor o usuário bloqueou saem do centro e da contagem.
+- **Fechamento imediato da conta.** `DELETE /account` marca `users.closed_at`, troca o e-mail por `closed-<id>@closed.nortly.invalid`, zera o telefone (os dois voltam a ficar livres para novo cadastro), apaga as identidades OAuth, revoga todos os refresh tokens, esconde os posts (`removed_at`, texto apagado), apaga respostas, curtidas, denúncias, bloqueios, presença e lembretes, cancela as salas ainda abertas e apaga as notificações em que a pessoa é autora. O `AuthGuard` consulta o status da conta por um cache de 30 s (`AccessCache`), invalidado depois do commit no fechamento da conta e nas sanções, na mesma instância, e recusa access token de conta fechada. Com mais de uma instância, o efeito nas outras pode levar até 30 s.
+- **Expurgo em cascata depois de 30 dias.** `PurgeClosedAccountsUseCase` apaga os usuários fechados há 30 dias ou mais e as chaves estrangeiras com `ON DELETE CASCADE` levam o resto. Um teste varre o `information_schema` e exige zero linhas com chave para `users`. O Plano 4 agenda a rotina.
+- **`account` é um módulo próprio.** A conta lista bloqueios (`community`) e a comunidade depende da privacidade (`profile`); juntar conta e perfil criaria ciclo. Grafo: `profile` → `auth`, `trail`, `progress`; `mentorship` → `auth`, `profile`, `content`; `admin` → `mentorship`; `notifications` → `auth`; `community` → `auth`, `profile`, `mentorship`, `notifications`, `content`, `progress`; `rooms` → `auth`, `community`, `progress`, `content`; `album` → `community`, `rooms`; `shell` → `rooms`, `notifications`; `account` → `auth`, `profile`, `community`, `rooms`, `notifications`.
+- **Desvios de contrato que o Plano 4 leva ao web.** Mentor com privacidade tem `careerId`, `level` e `streakDays` nuláveis; tags de post e carreiras de sala vêm do conteúdo e não de listas fixas; o texto "privado por padrão" do `CLAUDE.md` do web vira "público por padrão".
+
+## Consequências
+
+- Trocar a regra de privacidade é mudar `publicIdentity` e o teste de varredura mostra o que vazou.
+- Toda leitura social nova precisa chamar `Moderation.hiddenFor` e usar `Authors`/`PublicProfiles`; as varreduras de privacidade e de bloqueio em `src/shell` cobrem os endpoints de hoje.
+- O status da conta fica em cache por até 30 s por instância; fechamento e sanção só valem na hora na instância que os aplicou.
+- O expurgo em cascata também leva o que outras pessoas ligaram à conta apagada: respostas de terceiros nos posts dela (`replies.post_id` em cascata), recomendações de catálogo do mentor (`stage_recommendations.mentor_id`) e o feedback sobre elas. Aceito: durante os 30 dias as respostas continuam visíveis sob o post removido; depois somem. Denúncias sobre a pessoa ou sobre posts dela ficam como ids órfãos em `reports`.
+- Denúncias são só registradas: não há fila de moderação (`docs/backlog.md`).

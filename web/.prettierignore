@@ -1,0 +1,9 @@
+dist
+node_modules
+public/mockServiceWorker.js
+design-source
+src/app/route-tree.gen.ts
+package-lock.json
+
+admin/src/app/route-tree.gen.ts
+dist-admin

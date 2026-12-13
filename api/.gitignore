@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+.vitest
+.env
+.superpowers
+src/database/generated
+eval/resume/results/

@@ -1,0 +1,10 @@
+export { TrailsPage } from './pages/trails-page';
+export { TrailReviewPage } from './pages/trail-review-page';
+export { CareerPage } from './pages/career-page';
+export { TrailEditorPage } from './pages/trail-editor-page';
+export { trailsPtBr } from './i18n/pt-br';
+export { draftDocumentSchema } from './schemas/draft.schema';
+export { publishIssues } from './domain/publish-issues';
+export type { ProposalListItem, ProposalDetail } from './interfaces/proposal.interface';
+export type { CareerItem, CareerDetail } from './interfaces/catalog.interface';
+export type { DraftDocument, DraftIssue } from './interfaces/draft.interface';

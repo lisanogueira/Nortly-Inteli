@@ -1,0 +1,37 @@
+import { aiToolsPtBr } from '@/features/ai-tools/i18n/pt-br';
+import { albumPtBr } from '@/features/album/i18n/pt-br';
+import { authPtBr } from '@/features/auth/i18n/pt-br';
+import { communityPtBr } from '@/features/community/i18n/pt-br';
+import { statesPtBr } from '@/features/general-states/i18n/pt-br';
+import { marketingPtBr } from '@/features/marketing/i18n/pt-br';
+import { mentorshipPtBr } from '@/features/mentorship/i18n/pt-br';
+import { onboardingPtBr } from '@/features/onboarding/i18n/pt-br';
+import { planPtBr } from '@/features/plan/i18n/pt-br';
+import { profilePtBr } from '@/features/profile/i18n/pt-br';
+import { progressPtBr } from '@/features/progress/i18n/pt-br';
+import { rankingPtBr } from '@/features/ranking/i18n/pt-br';
+import { shellPtBr } from '@/features/shell/i18n/pt-br';
+import { taskPtBr } from '@/features/task/i18n/pt-br';
+import { trailPtBr } from '@/features/trail/i18n/pt-br';
+import { commonPtBr } from '@/shared/i18n/locales/pt-br';
+
+export const appResources = {
+  'pt-BR': {
+    common: commonPtBr,
+    auth: authPtBr,
+    shell: shellPtBr,
+    trail: trailPtBr,
+    task: taskPtBr,
+    ranking: rankingPtBr,
+    progress: progressPtBr,
+    profile: profilePtBr,
+    plan: planPtBr,
+    aiTools: aiToolsPtBr,
+    album: albumPtBr,
+    community: communityPtBr,
+    onboarding: onboardingPtBr,
+    mentorship: mentorshipPtBr,
+    marketing: marketingPtBr,
+    states: statesPtBr,
+  },
+} as const;

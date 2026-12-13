@@ -1,0 +1,85 @@
+Claro · Web · Mapa dos fluxos
+
+nortly.
+Trilha
+Álbum
+Comunidade
+IA
+Perfil
+A
+Ana
+Nível 6
+Web · 28 telas
+Mapa dos fluxos
+
+Toque em qualquer tela para abrir a prancha. Telas com várias etapas são protótipos clicáveis: os estados ficam dentro da própria prancha.
+
+1 · Entrada
+Do primeiro acesso à primeira tarefa
+Entrar / cadastro
+Onboarding (10 passos)
+Primeira tarefa
+Trilha
+
+Entrar tem 6 estados: entrar, e-mail, cadastro, cadastro por e-mail, recuperar senha, link enviado. Perfil nasce privado. Não há tela de idade.
+
+2 · Jornada diária
+O que se repete todo dia
+Trilha horizontal
+Etapa e materiais
+Tarefa e quiz
+Timer de 15 min
+Trilha concluída
+
+Streak: 1 tarefa ou 15 min no timer. XP: tarefa 30 a 60, etapa +50, 7 dias +100. Timer não dá XP.
+
+3 · Comunidade
+Conversar e estudar junto
+Conversas
+Conversa e denúncia
+Perfil de outra pessoa
+Salas
+Dentro da sala
+
+Posts até 1.000 caracteres, só links. Salas de até 8 pessoas, sem áudio e sem vídeo. Denúncias analisadas em até 48 h.
+
+4 · Mentoria
+Do convite ao selo
+Perfil
+Seja mentor(a)
+Trilha de mentor
+Como aparece
+
+Sem selo, pendente, verificada, recusada. Revisão do fundador em até 5 dias úteis; recusada pode pedir de novo em 7 dias.
+
+5 · IA e plano
+Currículo, entrevista e assinatura
+Ferramentas
+Envio
+Resultado
+Entrevista por voz
+Plano
+Pagamento
+
+Arquivos apagados após a análise. 1 uso grátis por mês; pago R$ 19,90 com 10 + 10. Cobrança na web ainda sem decisão.
+
+6 · Conta
+Perfil, avisos e dados
+Perfil
+Notificações
+Privacidade e dados
+Estados gerais
+
+Push de streak às 21:30, no máximo 2 por dia. Exclusão de conta: dados apagados em até 30 dias.
+
+Pendências abertas
+Cobrança na web
+Loja ou gateway (Asaas está conectado). O desenho de Pagamento usa uma página segura só para mostrar os estados.
+Cargo atual pelo LinkedIn
+Não é possível puxar: o login do LinkedIn devolve nome, foto e e-mail. O cargo é informado pela pessoa e conferido na verificação de mentor.
+Entrevista por voz: fornecedor e custo
+Decisão de arquitetura, não aparece na tela. O limite de uso protege o custo.
+Sem idade mínima
+Mantido. Precisa de revisão jurídica (LGPD e regras das lojas) fora do design.
+Nome e logo
+A estrela lembra a ideia de “norte” do Bora na Tech. Segue em aberto.

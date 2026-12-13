@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.vitest
+.env
+.git
+.claude
+.superpowers
+docs
+test
+deploy
+src/database/generated
+**/*.test.ts
+**/.DS_Store

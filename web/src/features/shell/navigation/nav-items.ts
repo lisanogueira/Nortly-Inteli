@@ -1,0 +1,50 @@
+import type { IconName } from '@/shared/ui/icon-registry';
+
+export type NavKey = 'trail' | 'progress' | 'album' | 'community' | 'ai' | 'profile';
+
+export interface NavItem {
+  key: NavKey;
+  to: '/' | '/progresso' | '/album' | '/comunidade' | '/ia' | '/perfil';
+  icon: IconName;
+  matches: (pathname: string) => boolean;
+}
+
+const profilePaths = ['/perfil', '/plano', '/mentoria'];
+
+export const navItems: NavItem[] = [
+  {
+    key: 'trail',
+    to: '/',
+    icon: 'trail',
+    matches: (pathname) =>
+      pathname === '/' ||
+      ['/tarefas', '/etapas', '/trilha'].some((path) => pathname.startsWith(path)),
+  },
+  {
+    key: 'progress',
+    to: '/progresso',
+    icon: 'bolt',
+    matches: (pathname) =>
+      ['/progresso', '/ranking', '/timer'].some((path) => pathname.startsWith(path)),
+  },
+  {
+    key: 'album',
+    to: '/album',
+    icon: 'album',
+    matches: (pathname) => pathname.startsWith('/album'),
+  },
+  {
+    key: 'community',
+    to: '/comunidade',
+    icon: 'chat',
+    matches: (pathname) =>
+      ['/comunidade', '/salas', '/pessoas'].some((path) => pathname.startsWith(path)),
+  },
+  { key: 'ai', to: '/ia', icon: 'sparkle', matches: (pathname) => pathname.startsWith('/ia') },
+  {
+    key: 'profile',
+    to: '/perfil',
+    icon: 'user',
+    matches: (pathname) => profilePaths.some((path) => pathname.startsWith(path)),
+  },
+];

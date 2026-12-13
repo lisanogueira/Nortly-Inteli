@@ -1,0 +1,15 @@
+Claro · Tarefa e mini quiz
+
++60 XP
+Tarefa 4 · back-end
+Prática rápida
+Carla recomendou
+Leia em 3 minutos
+
+Quando você abre um site, o navegador manda um pedido para um servidor. O servidor processa e devolve uma resposta.
+
+Toda resposta traz um código de status. 200 quer dizer que deu certo, 404 que a página não foi encontrada e 500 que o servidor errou.
+
+Depois da leitura: mini quiz de 3 perguntas. Você precisa de 2 acertos.
+
+Ir para o quiz

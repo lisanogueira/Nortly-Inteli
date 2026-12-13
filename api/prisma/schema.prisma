@@ -1,0 +1,1262 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/database/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AuthProvider {
+  email
+  google
+  github
+
+  @@map("auth_provider")
+}
+
+enum OAuthProvider {
+  google
+  github
+
+  @@map("oauth_provider")
+}
+
+enum Role {
+  user
+  admin
+
+  @@map("role")
+}
+
+model User {
+  id                    String       @id
+  email                 String       @unique
+  name                  String
+  phone                 String?      @unique
+  passwordHash          String?      @map("password_hash")
+  provider              AuthProvider
+  role                  Role         @default(user)
+  onboardingCompletedAt DateTime?    @map("onboarding_completed_at") @db.Timestamptz(3)
+  closedAt              DateTime?    @map("closed_at") @db.Timestamptz(3)
+  passwordChangedAt     DateTime?    @map("password_changed_at") @db.Timestamptz(3)
+  adminVersion          Int          @default(1) @map("admin_version")
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt             DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  oauthIdentities        OAuthIdentity[]
+  refreshTokens          RefreshToken[]
+  passwordResetTokens    PasswordResetToken[]
+  mentoredTasks          Task[]
+  recommendations        StageRecommendation[]
+  xpEvents               XpEvent[]
+  studyActivities        StudyActivity[]
+  enrollment             TrailEnrollment?
+  taskAttempts           TaskAttempt[]
+  recommendationFeedback RecommendationFeedback[]
+  onboardingProfile      OnboardingProfile?
+  waitlistEntries        CareerWaitlistEntry[]
+  stickerUnlocks         StickerUnlock[]
+  profile                Profile?
+  mentorship             Mentorship?
+  mentorshipApplications MentorshipApplication[]
+  mentorshipDecisions    MentorshipDecision[]
+  mentorTrails           MentorTrail[]
+  notificationPreference NotificationPreference?
+  notifications          Notification[]           @relation("NotificationRecipient")
+  posts                  Post[]
+  roomsCreated           StudyRoom[]
+  roomReminders          RoomReminder[]
+  roomPresence           RoomPresence?
+  roomVisits             RoomVisit[]
+  reportsMade            Report[]
+  blocksMade             Block[]                  @relation("BlocksMade")
+  blocksReceived         Block[]                  @relation("BlocksReceived")
+  replies                Reply[]
+  postLikes              PostLike[]
+  replyLikes             ReplyLike[]
+  notificationsAsActor   Notification[]           @relation("NotificationActor")
+  subscriptions          Subscription[]
+  aiUsages               AiUsage[]
+  resumeAnalyses         ResumeAnalysis[]
+  interviewSessions      InterviewSession[]
+  sanctions              AccountSanction[]
+
+  @@map("users")
+}
+
+model OAuthIdentity {
+  id        String        @id
+  userId    String        @map("user_id")
+  provider  OAuthProvider
+  subject   String
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@unique([userId, provider])
+  @@map("oauth_identities")
+}
+
+model RefreshToken {
+  id         String    @id
+  userId     String    @map("user_id")
+  tokenHash  String    @unique @map("token_hash")
+  familyId   String    @map("family_id")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  replacedBy String?   @map("replaced_by")
+  rotatedAt  DateTime? @map("rotated_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+enum MaterialKind {
+  video
+  course
+  article
+
+  @@map("material_kind")
+}
+
+enum Price {
+  free
+  paid
+
+  @@map("price")
+}
+
+model Career {
+  id          String   @id
+  name        String
+  published   Boolean
+  summary     String
+  dayToDay    String[] @map("day_to_day")
+  totalStages Int      @map("total_stages")
+  position    Int      @unique
+
+  currentRevisionId String? @unique @map("current_revision_id")
+
+  currentRevision    CatalogRevision?      @relation("CurrentRevision", fields: [currentRevisionId], references: [id], onDelete: SetNull)
+  revisions          CatalogRevision[]     @relation("CareerRevisions")
+  drafts             CatalogDraft[]
+  stages             Stage[]
+  enrollments        TrailEnrollment[]
+  waitlist           CareerWaitlistEntry[]
+  mentorTrails       MentorTrail[]
+  studyRooms         StudyRoom[]
+  interviewQuestions InterviewQuestion[]
+
+  @@map("careers")
+}
+
+enum CatalogRevisionStatus {
+  published
+  superseded
+
+  @@map("catalog_revision_status")
+}
+
+model CatalogRevision {
+  id                  String                @id
+  careerId            String                @map("career_id")
+  number              Int
+  summary             String
+  dayToDay            String[]              @map("day_to_day")
+  totalStages         Int                   @map("total_stages")
+  status              CatalogRevisionStatus
+  basedOnRevisionId   String?               @map("based_on_revision_id")
+  sourceMentorTrailId String?               @map("source_mentor_trail_id")
+  publishedBy         String?               @map("published_by")
+  publishedAt         DateTime              @map("published_at") @db.Timestamptz(3)
+
+  career      Career            @relation("CareerRevisions", fields: [careerId], references: [id], onDelete: Cascade)
+  currentOf   Career?           @relation("CurrentRevision")
+  stages      Stage[]
+
+  @@unique([careerId, number])
+  @@map("catalog_revisions")
+}
+
+model CatalogDraft {
+  id                  String    @id
+  careerId            String    @map("career_id")
+  basedOnRevisionId   String?   @map("based_on_revision_id")
+  sourceMentorTrailId String?   @unique @map("source_mentor_trail_id")
+  content             Json
+  version             Int       @default(1)
+  createdBy           String    @map("created_by")
+  updatedBy           String    @map("updated_by")
+  createdAt           DateTime  @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime  @map("updated_at") @db.Timestamptz(3)
+  discardedAt         DateTime? @map("discarded_at") @db.Timestamptz(3)
+
+  career Career @relation(fields: [careerId], references: [id], onDelete: Cascade)
+
+  @@index([careerId])
+  @@map("catalog_drafts")
+}
+
+model Stage {
+  id          String @id
+  careerId    String @map("career_id")
+  revisionId  String @map("revision_id")
+  lineageId   String @map("lineage_id")
+  index       Int
+  title       String
+  description String
+
+  career         Career               @relation(fields: [careerId], references: [id], onDelete: Cascade)
+  revision       CatalogRevision      @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+  tasks          Task[]
+  materials      Material[]
+  certifications Certification[]
+  recommendation StageRecommendation?
+
+  @@unique([revisionId, index])
+  @@index([careerId, index])
+  @@index([lineageId])
+  @@map("stages")
+}
+
+model Task {
+  id             String   @id
+  stageId        String   @map("stage_id")
+  lineageId      String   @map("lineage_id")
+  position       Int
+  title          String
+  topic          String
+  headline       String
+  xp             Int
+  minutes        Int
+  readingMinutes Int      @map("reading_minutes")
+  reading        String[]
+  mentorId       String?  @map("mentor_id")
+
+  stage     Stage         @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  mentor    User?         @relation(fields: [mentorId], references: [id], onDelete: SetNull)
+  questions Question[]
+  attempts  TaskAttempt[]
+
+  @@unique([stageId, position])
+  @@index([mentorId])
+  @@index([lineageId])
+  @@map("tasks")
+}
+
+model Question {
+  id              String @id
+  taskId          String @map("task_id")
+  position        Int
+  prompt          String
+  correctOptionId String @map("correct_option_id")
+  explanation     String
+
+  task    Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  options QuestionOption[]
+
+  @@unique([taskId, position])
+  @@map("questions")
+}
+
+model QuestionOption {
+  id         String @id
+  questionId String @map("question_id")
+  position   Int
+  label      String
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, position])
+  @@map("question_options")
+}
+
+model Material {
+  id              String       @id
+  stageId         String       @map("stage_id")
+  position        Int
+  title           String
+  kind            MaterialKind
+  durationMinutes Int          @map("duration_minutes")
+  source          String
+  price           Price
+  affiliate       Boolean
+  url             String
+  partnerId       String?      @map("partner_id")
+
+  stage   Stage    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  partner Partner? @relation(fields: [partnerId], references: [id], onDelete: SetNull)
+
+  @@index([stageId])
+  @@index([partnerId])
+  @@map("materials")
+}
+
+model Certification {
+  id       String @id
+  stageId  String @map("stage_id")
+  position Int
+  name     String
+  issuer   String
+  price    Price
+  url      String
+
+  stage Stage @relation(fields: [stageId], references: [id], onDelete: Cascade)
+
+  @@index([stageId])
+  @@map("certifications")
+}
+
+model StageRecommendation {
+  id            String @id
+  stageId       String @unique @map("stage_id")
+  mentorId      String @map("mentor_id")
+  materialTitle String    @map("material_title")
+  quote         String
+  hiddenAt      DateTime? @map("hidden_at") @db.Timestamptz(3)
+
+  stage    Stage                    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  mentor   User                     @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  feedback RecommendationFeedback[]
+
+  @@index([mentorId])
+  @@map("stage_recommendations")
+}
+
+model DiscoveryQuestion {
+  id       String @id
+  position Int    @unique
+  prompt   String
+
+  options DiscoveryOption[]
+
+  @@map("discovery_questions")
+}
+
+model DiscoveryOption {
+  id         String @id
+  questionId String @map("question_id")
+  position   Int
+  label      String
+  weights    Json
+
+  question DiscoveryQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@map("discovery_options")
+}
+
+enum XpEventKind {
+  task
+  stage
+  bonus
+
+  @@map("xp_event_kind")
+}
+
+enum StudyActivityKind {
+  task
+  timer
+  room
+
+  @@map("study_activity_kind")
+}
+
+model XpEvent {
+  id         String      @id
+  userId     String      @map("user_id")
+  kind       XpEventKind
+  sourceId   String      @map("source_id")
+  title      String
+  detail     String
+  xp         Int
+  occurredAt DateTime    @map("occurred_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, sourceId])
+  @@index([occurredAt])
+  @@map("xp_events")
+}
+
+model StudyActivity {
+  id            String            @id
+  userId        String            @map("user_id")
+  kind          StudyActivityKind
+  day           DateTime          @db.Date
+  activeSeconds Int?              @map("active_seconds")
+  occurredAt    DateTime          @map("occurred_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, day])
+  @@map("study_activities")
+}
+
+model TrailEnrollment {
+  userId     String   @id @map("user_id")
+  careerId   String   @map("career_id")
+  enrolledAt DateTime @map("enrolled_at") @db.Timestamptz(3)
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  career Career @relation(fields: [careerId], references: [id])
+
+  @@index([careerId])
+  @@map("trail_enrollments")
+}
+
+model TaskAttempt {
+  id           String   @id
+  userId       String   @map("user_id")
+  taskId       String   @map("task_id")
+  correctCount Int      @map("correct_count")
+  total        Int
+  passed       Boolean
+  attemptedAt  DateTime @map("attempted_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([userId, taskId])
+  @@index([taskId])
+  @@map("task_attempts")
+}
+
+model RecommendationFeedback {
+  recommendationId String   @map("recommendation_id")
+  userId           String   @map("user_id")
+  helped           Boolean  @default(false)
+  reported         Boolean  @default(false)
+  updatedAt        DateTime @map("updated_at") @db.Timestamptz(3)
+
+  recommendation StageRecommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([recommendationId, userId])
+  @@index([userId])
+  @@map("recommendation_feedback")
+}
+
+model OnboardingProfile {
+  userId           String   @id @map("user_id")
+  level            String
+  startingPoint    String   @map("starting_point")
+  knowsGoal        Boolean  @map("knows_goal")
+  reminderTime     String?  @map("reminder_time")
+  discoveryAnswers Json     @map("discovery_answers")
+  completedAt      DateTime @map("completed_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("onboarding_profiles")
+}
+
+model CareerWaitlistEntry {
+  id        String   @id
+  careerId  String   @map("career_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @map("created_at") @db.Timestamptz(3)
+
+  career Career @relation(fields: [careerId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([careerId, userId])
+  @@index([userId])
+  @@map("career_waitlist")
+}
+
+model StickerUnlock {
+  userId     String    @map("user_id")
+  stickerId  String    @map("sticker_id")
+  unlockedAt DateTime  @map("unlocked_at") @db.Timestamptz(3)
+  seenAt     DateTime? @map("seen_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, stickerId])
+  @@map("sticker_unlocks")
+}
+
+model Profile {
+  userId          String   @id @map("user_id")
+  showAvatar      Boolean  @default(true) @map("show_avatar")
+  showCareer      Boolean  @default(true) @map("show_career")
+  showJobTitle    Boolean  @default(true) @map("show_job_title")
+  showLevelStreak Boolean  @default(true) @map("show_level_streak")
+  showStickers    Boolean  @default(true) @map("show_stickers")
+  showLinkedin    Boolean  @default(true) @map("show_linkedin")
+  showGithub      Boolean  @default(true) @map("show_github")
+  showRanking     Boolean  @default(true) @map("show_ranking")
+  situation       String?
+  jobTitle        String   @default("") @map("job_title")
+  linkedin        String?
+  github          String?
+  avatarKey       String?  @map("avatar_key")
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+enum MentorshipStatus {
+  pending
+  verified
+  refused
+
+  @@map("mentorship_status")
+}
+
+enum MentorTrailStatus {
+  review
+  approved
+  adjust
+  refused
+
+  @@map("mentor_trail_status")
+}
+
+model Mentorship {
+  userId               String           @id @map("user_id")
+  status               MentorshipStatus
+  jobTitle             String           @map("job_title")
+  reason               String
+  linkedinUrl          String           @map("linkedin_url")
+  bio                  String           @default("")
+  submittedAt          DateTime         @map("submitted_at") @db.Timestamptz(3)
+  decidedAt            DateTime?        @map("decided_at") @db.Timestamptz(3)
+  version              Int              @default(1)
+  currentApplicationId String?          @unique @map("current_application_id")
+
+  user               User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentApplication MentorshipApplication? @relation("CurrentApplication", fields: [currentApplicationId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@map("mentorships")
+}
+
+model MentorshipApplication {
+  id          String           @id
+  userId      String           @map("user_id")
+  jobTitle    String           @map("job_title")
+  reason      String
+  linkedinUrl String           @map("linkedin_url")
+  status      MentorshipStatus
+  submittedAt DateTime         @map("submitted_at") @db.Timestamptz(3)
+  decidedAt   DateTime?        @map("decided_at") @db.Timestamptz(3)
+
+  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  current   Mentorship?          @relation("CurrentApplication")
+  decisions MentorshipDecision[]
+
+  @@index([userId, submittedAt])
+  @@map("mentorship_applications")
+}
+
+enum MentorshipDecisionKind {
+  verified
+  refused
+  undo
+
+  @@map("mentorship_decision_kind")
+}
+
+model MentorshipDecision {
+  id               String                 @id
+  userId           String                 @map("user_id")
+  applicationId    String                 @map("application_id")
+  decision         MentorshipDecisionKind
+  reason           String?
+  checklist        Json?
+  actorId          String                 @map("actor_id")
+  resultingVersion Int                    @map("resulting_version")
+  compensatesId    String?                @unique @map("compensates_id")
+  decidedAt        DateTime               @map("decided_at") @db.Timestamptz(3)
+
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application  MentorshipApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  compensates  MentorshipDecision?   @relation("Compensation", fields: [compensatesId], references: [id], onDelete: Cascade)
+  compensation MentorshipDecision?   @relation("Compensation")
+
+  @@index([userId, decidedAt])
+  @@index([applicationId])
+  @@map("mentorship_decisions")
+}
+
+model MentorTrail {
+  id          String            @id
+  mentorId    String            @map("mentor_id")
+  name        String
+  careerId    String            @map("career_id")
+  steps       String[]
+  status      MentorTrailStatus
+  submittedAt DateTime          @map("submitted_at") @db.Timestamptz(3)
+  decidedAt   DateTime?         @map("decided_at") @db.Timestamptz(3)
+  version     Int               @default(1)
+
+  mentor    User                  @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  career    Career                @relation(fields: [careerId], references: [id])
+  decisions MentorTrailDecision[]
+
+  @@index([mentorId, submittedAt])
+  @@index([careerId])
+  @@map("mentor_trails")
+}
+
+enum MentorTrailDecisionKind {
+  approved
+  adjust
+  refused
+  undo
+
+  @@map("mentor_trail_decision_kind")
+}
+
+model MentorTrailDecision {
+  id               String                  @id
+  trailId          String                  @map("trail_id")
+  decision         MentorTrailDecisionKind
+  message          String?
+  actorId          String                  @map("actor_id")
+  resultingVersion Int                     @map("resulting_version")
+  compensatesId    String?                 @unique @map("compensates_id")
+  decidedAt        DateTime                @map("decided_at") @db.Timestamptz(3)
+
+  trail        MentorTrail          @relation(fields: [trailId], references: [id], onDelete: Cascade)
+  compensates  MentorTrailDecision? @relation("TrailCompensation", fields: [compensatesId], references: [id], onDelete: Cascade)
+  compensation MentorTrailDecision? @relation("TrailCompensation")
+
+  @@index([trailId, decidedAt])
+  @@map("mentor_trail_decisions")
+}
+
+enum NotificationKind {
+  streak
+  community
+  room
+  stage
+  mentorship
+
+  @@map("notification_kind")
+}
+
+model NotificationPreference {
+  userId           String   @id @map("user_id")
+  dailyReminder    Boolean  @default(true) @map("daily_reminder")
+  streakAtRisk     Boolean  @default(true) @map("streak_at_risk")
+  communityReplies Boolean  @default(true) @map("community_replies")
+  studyRooms       Boolean  @default(true) @map("study_rooms")
+  mentors          Boolean  @default(false)
+  reminderTime     String?  @map("reminder_time")
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
+}
+
+model Notification {
+  id        String           @id
+  userId    String           @map("user_id")
+  actorId   String?          @map("actor_id")
+  kind      NotificationKind
+  title     String
+  body      String
+  dedupeKey String           @map("dedupe_key")
+  createdAt DateTime         @map("created_at") @db.Timestamptz(3)
+  readAt    DateTime?        @map("read_at") @db.Timestamptz(3)
+  pushedAt  DateTime?        @map("pushed_at") @db.Timestamptz(3)
+
+  user  User  @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor User? @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, createdAt])
+  @@index([actorId])
+  @@map("notifications")
+}
+
+model Post {
+  id        String    @id
+  authorId  String    @map("author_id")
+  text      String
+  tag       String
+  stickerId String?   @map("sticker_id")
+  createdAt DateTime  @map("created_at") @db.Timestamptz(3)
+  removedAt DateTime? @map("removed_at") @db.Timestamptz(3)
+
+  author  User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  replies Reply[]
+  likes   PostLike[]
+
+  @@index([createdAt])
+  @@index([authorId])
+  @@map("posts")
+}
+
+model Reply {
+  id        String   @id
+  postId    String   @map("post_id")
+  authorId  String   @map("author_id")
+  text      String
+  createdAt DateTime @map("created_at") @db.Timestamptz(3)
+  removedAt DateTime? @map("removed_at") @db.Timestamptz(3)
+
+  post   Post        @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  likes  ReplyLike[]
+
+  @@index([postId, createdAt])
+  @@index([authorId])
+  @@map("replies")
+}
+
+model PostLike {
+  postId    String   @map("post_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId])
+  @@index([userId])
+  @@map("post_likes")
+}
+
+model ReplyLike {
+  replyId   String   @map("reply_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  reply Reply @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([replyId, userId])
+  @@index([userId])
+  @@map("reply_likes")
+}
+
+enum ReportTargetType {
+  post
+  reply
+  room
+  member
+
+  @@map("report_target_type")
+}
+
+enum ReportReason {
+  spam
+  offensive
+  misinformation
+  inappropriate
+  other
+
+  @@map("report_reason")
+}
+
+model Report {
+  id         String           @id
+  reporterId String           @map("reporter_id")
+  targetType ReportTargetType @map("target_type")
+  targetId   String           @map("target_id")
+  reason     ReportReason
+  createdAt  DateTime         @map("created_at") @db.Timestamptz(3)
+
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@unique([reporterId, targetType, targetId])
+  @@map("reports")
+}
+
+model Block {
+  blockerId String   @map("blocker_id")
+  blockedId String   @map("blocked_id")
+  createdAt DateTime @map("created_at") @db.Timestamptz(3)
+
+  blocker User @relation("BlocksMade", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("BlocksReceived", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("blocks")
+}
+
+model StudyRoom {
+  id           String    @id
+  name         String
+  careerId     String    @map("career_id")
+  creatorId    String    @map("creator_id")
+  startsAt     DateTime  @map("starts_at") @db.Timestamptz(3)
+  focusMinutes Int       @map("focus_minutes")
+  capacity     Int
+  cancelledAt  DateTime? @map("cancelled_at") @db.Timestamptz(3)
+  createdAt    DateTime  @map("created_at") @db.Timestamptz(3)
+  removedAt    DateTime? @map("removed_at") @db.Timestamptz(3)
+
+  career    Career         @relation(fields: [careerId], references: [id])
+  creator   User           @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  reminders RoomReminder[]
+  presences RoomPresence[]
+  visits    RoomVisit[]
+
+  @@index([startsAt])
+  @@index([careerId])
+  @@index([creatorId])
+  @@map("study_rooms")
+}
+
+model RoomReminder {
+  roomId    String   @map("room_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @map("created_at") @db.Timestamptz(3)
+
+  room StudyRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, userId])
+  @@index([userId])
+  @@map("room_reminders")
+}
+
+model RoomPresence {
+  userId        String   @id @map("user_id")
+  roomId        String   @map("room_id")
+  joinedAt      DateTime @map("joined_at") @db.Timestamptz(3)
+  streakCounted Boolean  @default(false) @map("streak_counted")
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room StudyRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId])
+  @@map("room_presences")
+}
+
+model RoomVisit {
+  roomId        String   @map("room_id")
+  userId        String   @map("user_id")
+  firstJoinedAt DateTime @map("first_joined_at") @db.Timestamptz(3)
+
+  room StudyRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, userId])
+  @@index([userId])
+  @@map("room_visits")
+}
+
+enum SubscriptionMethod {
+  card
+  pix
+}
+
+enum AiTool {
+  resume
+  interview
+}
+
+model Subscription {
+  id                String             @id
+  userId            String             @map("user_id")
+  method            SubscriptionMethod
+  cardLast4         String?            @map("card_last4")
+  priceCents        Int                @map("price_cents")
+  startedAt         DateTime           @map("started_at") @db.Timestamptz(3)
+  renewsAt          DateTime           @map("renews_at") @db.Timestamptz(3)
+  cancelAtPeriodEnd Boolean            @default(false) @map("cancel_at_period_end")
+  endedAt           DateTime?          @map("ended_at") @db.Timestamptz(3)
+  createdAt         DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, endedAt])
+  @@map("subscriptions")
+}
+
+model AiUsage {
+  id         String   @id
+  userId     String   @map("user_id")
+  tool       AiTool
+  occurredAt DateTime @map("occurred_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, tool, occurredAt])
+  @@map("ai_usages")
+}
+
+model ResumeAnalysis {
+  id                 String   @id
+  userId             String   @map("user_id")
+  score              Int
+  suggestions        Json
+  verdict            String?
+  gaps               Json?
+  jobMatch           Json?    @map("job_match")
+  atsChecks          Json?    @map("ats_checks")
+  modelId            String?  @map("model_id")
+  careerId           String?  @map("career_id")
+  withJobDescription Boolean? @map("with_job_description")
+  createdAt          DateTime @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("resume_analyses")
+}
+
+model InterviewQuestion {
+  id       String @id
+  careerId String @map("career_id")
+  position Int
+  prompt   String
+
+  career Career @relation(fields: [careerId], references: [id])
+
+  @@unique([careerId, position])
+  @@map("interview_questions")
+}
+
+model InterviewSession {
+  id          String    @id
+  userId      String    @map("user_id")
+  questionIds String[]  @map("question_ids")
+  startedAt   DateTime  @map("started_at") @db.Timestamptz(3)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(3)
+  score       Int?
+  suggestions Json?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
+  @@map("interview_sessions")
+}
+
+enum StaffRole {
+  founder
+  reviewer
+
+  @@map("staff_role")
+}
+
+enum StaffStatus {
+  active
+  revoked
+
+  @@map("staff_status")
+}
+
+enum StaffSessionStage {
+  mfa_pending
+  active
+
+  @@map("staff_session_stage")
+}
+
+model StaffMember {
+  id            String      @id
+  email         String      @unique
+  name          String
+  role          StaffRole
+  status        StaffStatus
+  googleSubject String?     @unique @map("google_subject")
+  createdAt     DateTime    @map("created_at") @db.Timestamptz(3)
+  revokedAt     DateTime?   @map("revoked_at") @db.Timestamptz(3)
+  version       Int         @default(1)
+
+  mfa            StaffMfa?
+  recoveryCodes  StaffRecoveryCode[]
+  sessions       StaffSession[]
+  invitesCreated StaffInvite[]
+  idempotency    IdempotencyRecord[]
+
+  @@map("staff_members")
+}
+
+model StaffMfa {
+  memberId      String    @id @map("member_id")
+  secret        String?
+  pendingSecret String?   @map("pending_secret")
+  enrolledAt    DateTime? @map("enrolled_at") @db.Timestamptz(3)
+  lastUsedStep  Int?      @map("last_used_step")
+
+  member StaffMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@map("staff_mfa")
+}
+
+model StaffRecoveryCode {
+  id       String    @id
+  memberId String    @map("member_id")
+  codeHash String    @unique @map("code_hash")
+  usedAt   DateTime? @map("used_at") @db.Timestamptz(3)
+
+  member StaffMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId])
+  @@map("staff_recovery_codes")
+}
+
+model StaffSession {
+  id                String            @id
+  memberId          String            @map("member_id")
+  tokenHash         String            @unique @map("token_hash")
+  csrfTokenHash     String            @map("csrf_token_hash")
+  stage             StaffSessionStage
+  mfaFailures       Int               @default(0) @map("mfa_failures")
+  mfaVerifiedAt     DateTime?         @map("mfa_verified_at") @db.Timestamptz(3)
+  lastActivityAt    DateTime          @map("last_activity_at") @db.Timestamptz(3)
+  absoluteExpiresAt DateTime          @map("absolute_expires_at") @db.Timestamptz(3)
+  createdAt         DateTime          @map("created_at") @db.Timestamptz(3)
+  revokedAt         DateTime?         @map("revoked_at") @db.Timestamptz(3)
+
+  member StaffMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId])
+  @@map("staff_sessions")
+}
+
+model StaffInvite {
+  id         String    @id
+  email      String
+  role       StaffRole
+  tokenHash  String    @unique @map("token_hash")
+  createdBy  String    @map("created_by")
+  createdAt  DateTime  @map("created_at") @db.Timestamptz(3)
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  acceptedAt DateTime? @map("accepted_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  mailId     String?   @map("mail_id")
+
+  creator StaffMember @relation(fields: [createdBy], references: [id])
+
+  @@index([createdBy])
+  @@index([email])
+  @@map("staff_invites")
+}
+
+model AuditEvent {
+  id         String   @id
+  actorId    String?  @map("actor_id")
+  actorRole  String?  @map("actor_role")
+  action     String
+  targetType String   @map("target_type")
+  targetId   String   @map("target_id")
+  reason     String?
+  before     Json?
+  after      Json?
+  requestId  String?  @map("request_id")
+  at         DateTime @db.Timestamptz(3)
+
+  @@index([targetType, targetId, at])
+  @@index([at])
+  @@map("audit_events")
+}
+
+model IdempotencyRecord {
+  memberId    String   @map("member_id")
+  key         String
+  scope       String
+  payloadHash String   @map("payload_hash")
+  response    Json
+  createdAt   DateTime @map("created_at") @db.Timestamptz(3)
+
+  member StaffMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@id([memberId, key])
+  @@index([createdAt])
+  @@map("idempotency_records")
+}
+
+enum OutboxStatus {
+  pending
+  sent
+  failed
+
+  @@map("outbox_status")
+}
+
+model MailOutbox {
+  id        String       @id
+  to        String
+  subject   String
+  text      String
+  status    OutboxStatus @default(pending)
+  attempts  Int          @default(0)
+  lastError String?      @map("last_error")
+  createdAt DateTime     @map("created_at") @db.Timestamptz(3)
+  sentAt    DateTime?    @map("sent_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@map("mail_outbox")
+}
+
+enum CaseStatus {
+  open
+  resolved
+
+  @@map("case_status")
+}
+
+enum CaseTarget {
+  post
+  reply
+  room
+  member
+  recommendation
+
+  @@map("case_target")
+}
+
+enum CaseResolution {
+  ignored
+  removed
+  suspended
+
+  @@map("case_resolution")
+}
+
+model ModerationCase {
+  id               String          @id
+  targetType       CaseTarget      @map("target_type")
+  targetId         String          @map("target_id")
+  authorId         String?         @map("author_id")
+  status           CaseStatus
+  resolution       CaseResolution?
+  reportCount      Int             @map("report_count")
+  reasons          Json
+  evidence         Json?
+  openedAt         DateTime        @map("opened_at") @db.Timestamptz(3)
+  dueAt            DateTime        @map("due_at") @db.Timestamptz(3)
+  resolvedAt       DateTime?       @map("resolved_at") @db.Timestamptz(3)
+  evidencePurgedAt DateTime?       @map("evidence_purged_at") @db.Timestamptz(3)
+  version          Int             @default(1)
+
+  decisions ModerationCaseDecision[]
+
+  @@index([status, dueAt])
+  @@index([authorId])
+  @@index([targetType, targetId])
+  @@map("moderation_cases")
+}
+
+model ModerationCaseDecision {
+  id               String   @id
+  caseId           String   @map("case_id")
+  action           String
+  reason           String
+  actorId          String   @map("actor_id")
+  resultingVersion Int      @map("resulting_version")
+  compensatesId    String?  @unique @map("compensates_id")
+  sanctionId       String?  @map("sanction_id")
+  decidedAt        DateTime @map("decided_at") @db.Timestamptz(3)
+
+  moderationCase ModerationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, decidedAt])
+  @@map("moderation_case_decisions")
+}
+
+enum SanctionKind {
+  suspension
+  ban
+
+  @@map("sanction_kind")
+}
+
+model AccountSanction {
+  id        String       @id
+  userId    String       @map("user_id")
+  kind      SanctionKind
+  reason    String
+  caseId    String?      @map("case_id")
+  startsAt  DateTime     @map("starts_at") @db.Timestamptz(3)
+  endsAt    DateTime?    @map("ends_at") @db.Timestamptz(3)
+  createdBy String       @map("created_by")
+  liftedAt  DateTime?    @map("lifted_at") @db.Timestamptz(3)
+  liftedBy  String?      @map("lifted_by")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startsAt])
+  @@map("account_sanctions")
+}
+
+enum FeatureFlagKey {
+  resume_analysis
+  interview
+  room_creation
+
+  @@map("feature_flag_key")
+}
+
+model FeatureFlag {
+  key       FeatureFlagKey @id
+  enabled   Boolean
+  version   Int            @default(1)
+  updatedAt DateTime       @map("updated_at") @db.Timestamptz(3)
+  updatedBy String?        @map("updated_by")
+
+  @@map("feature_flags")
+}
+
+model Partner {
+  id        String   @id
+  name      String
+  url       String
+  active    Boolean  @default(true)
+  version   Int      @default(1)
+  createdAt DateTime @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @map("updated_at") @db.Timestamptz(3)
+
+  materials Material[]
+
+  @@map("partners")
+}
+
+enum NoticeStatus {
+  draft
+  published
+  retired
+
+  @@map("notice_status")
+}
+
+model GlobalNotice {
+  id          String       @id
+  title       String
+  text        String
+  status      NoticeStatus
+  version     Int          @default(1)
+  createdBy   String       @map("created_by")
+  createdAt   DateTime     @map("created_at") @db.Timestamptz(3)
+  publishedAt DateTime?    @map("published_at") @db.Timestamptz(3)
+  retiredAt   DateTime?    @map("retired_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@map("global_notices")
+}

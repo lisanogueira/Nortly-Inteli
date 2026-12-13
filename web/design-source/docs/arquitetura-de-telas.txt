@@ -1,0 +1,218 @@
+0 · Arquitetura de telas e regras
+
+ARQUITETURA · PARA APROVAR ANTES DE DESENHAR
+Da primeira abertura à primeira tarefa concluída
+
+Ordem das telas, regras por trás de cada uma e onde o jogo aparece. A direção visual parte do seu protótipo: jornada em zigue-zague, nós grandes, XP no topo e barra inferior com a ação central. O design system anterior ficou calmo demais para isso e será refeito depois que você aprovar esta ordem.
+
+O que o protótipo já acerta e o que precisa mudar
+Acerta
+Jornada como mapa
+Nós em zigue-zague mostram onde a pessoa está sem ler nada. O próximo é o único aceso.
+Três estados legíveis
+Concluído (check), atual (brilho e botão), bloqueado (cadeado e texto explicando).
+XP em cada nó
+A recompensa aparece antes do esforço, o que puxa o toque.
+Ação central na barra
+O ícone do meio é a jornada. Toda abertura do app cai na próxima tarefa.
+Ajustar
+A barra cobre o último nó
+A etapa 05 fica atrás da barra. A lista precisa de margem inferior igual à altura da barra.
+Ícones sem texto na barra
+Quatro dos cinco são só ícone. Falta rótulo escrito, ao menos no destino ativo, e aria-label em todos.
+Termos misturados
+Unidade, etapa e jornada aparecem juntos. Proponho um vocabulário único (abaixo).
+Brilho teal no nó atual
+Funciona, mas reduza o halo: dois brilhos na mesma tela viram ruído. Só o nó atual brilha.
+XP do nó 04 é +60
+A regra diz XP fixo por tarefa. Falta definir se o valor cresce com a dificuldade.
+Navegação: cinco destinos, o do meio é a jornada
+
+Segue a barra do seu protótipo. A jornada fica no centro porque é a ação que o produto quer repetir todo dia. Tudo que não cabe aqui abre por cima, sem criar uma sexta aba.
+
+01
+Início
+
+Resumo do dia: streak, meta de hoje, próxima tarefa e aviso de risco.
+
+Abre por cima: Calendário de streak, notificações, ranking
+
+02
+Nortly (botão central com a logo)
+
+Conversas, perguntas, mentores e salas de estudo em grupo.
+
+Abre por cima: Postar, perfil, denunciar, bloquear, criar sala
+
+03
+Jornada
+
+O mapa da trilha. É a aba central e a que abre por padrão.
+
+Abre por cima: Detalhe da etapa, mini quiz, recomendação do mentor
+
+04
+IA
+
+Currículo e entrevista por voz, com o uso do mês sempre visível.
+
+Abre por cima: Permissão de microfone, resultado, plano pago
+
+05
+Perfil
+
+Conquistas, XP, privacidade e configurações.
+
+Abre por cima: Conta, plano, exclusão de dados, selo de mentor
+
+Sequência do login até o primeiro ganho
+
+Cada passo faz uma pergunta só. Quem já sabe a carreira pula o quiz. Quem não sabe passa por ele e volta ao mesmo ponto. A barra de progresso do cadastro é a primeira peça de jogo que a pessoa vê.
+
+Nº
+TELA
+REGRA POR TRÁS
+CAMADA DE JOGO
+01
+Boas-vindas
+Uma tela
+Promessa em uma frase: você não precisa descobrir sozinho o caminho. Sem pedir nada ainda.
+Prévia do mapa da jornada, já com os nós.
+02
+Login e cadastro
+Google, Apple ou e-mail
+Os três métodos na mesma tela. Perfil nasce privado. Recuperação de senha só no caminho do e-mail. Idade mínima: nenhuma tela até a decisão.
+Nenhuma. Aqui só se reduz atrito.
+03
+Nível atual
+Onboarding 1 de 5
+Escolha única, em linguagem do dia a dia, sem jargão. Guarda o nível para ordenar a trilha.
+Barra de progresso do cadastro começa.
+04
+Ponto de partida
+Onboarding 2 de 5
+Onde a pessoa está hoje (estudando, trabalhando em outra área, nunca estudou). Define por qual etapa a trilha começa.
+Barra avança.
+05
+Já sabe aonde quer chegar?
+Ramificação
+Sim: vai para a escolha de carreira. Não: vai para o quiz de descoberta. A pergunta é neutra para o "não" não parecer falha.
+Barra avança.
+06a
+Escolha da carreira
+Caminho "sim"
+Só aparecem carreiras que têm trilha publicada. Carreira sem trilha revisada aparece como "em preparação" e não pode ser escolhida.
+Cada carreira mostra a jornada em miniatura.
+06b
+Quiz de descoberta
+Caminho "não" · 5 a 8 perguntas
+Uma pergunta por tela, dá para voltar. Termina com 2 ou 3 carreiras sugeridas. Sai do quiz sem escolher? Retoma da última pergunta.
+Contador "pergunta 3 de 7", sem pontuação.
+06c
+Resultado e detalhes
+Caminho "não"
+Mostra 2 ou 3 carreiras com o que a pessoa faz no dia a dia, tempo de trilha e certificações. Volta ao passo 06a para confirmar uma.
+Revelação do resultado, sem confete.
+07
+Resumo da trilha
+Confirmação
+Monta a jornada com o conteúdo já revisado, ordenado pelo nível e ponto de partida. A IA não publica nada novo aqui. Se a carreira não tiver trilha publicada, mostra a lista de espera.
+O mapa aparece com o primeiro nó aceso.
+08
+Lembrete diário
+Horário
+Pergunta o horário antes do pedido de permissão do sistema, explicando o motivo. Se a permissão for negada, o app segue e mostra um aviso discreto na Início.
+Texto: "o lembrete protege seu streak".
+09
+Primeira tarefa curta
+Primeiro ganho
+A primeira tarefa da trilha abre direto, com mini quiz. Aprovar conclui a tarefa, dá XP e marca o primeiro dia de streak. Meta de sucesso: concluir a 1ª etapa em até 7 dias.
+Celebração: nó vira check, XP sobe, streak acende.
+10
+Jornada
+Destino fixo
+A pessoa passa a abrir o app aqui. A segunda tarefa já aparece como próxima.
+Mapa, XP no topo, aviso de streak.
+Estados que a lógica precisa conhecer
+
+Cada linha é o ciclo de vida de uma coisa. Toda tela do app mostra um desses estados, então cada um precisa de desenho próprio.
+
+Conta
+Do download ao uso
+Sem conta
+Cadastrada
+Onboarding incompleto
+Ativa
+Trilha (conteúdo)
+Vale para trilhas da IA e dos mentores
+Rascunho da IA
+Em revisão
+Publicada
+Reprovada
+Tarefa
+O nó do mapa
+Bloqueada
+Disponível
+Em andamento
+Quiz
+Aprovada
+Reprovada: refazer
+Streak
+1 tarefa ou 15 min no timer
+Dia aberto
+Em risco
+Mantido
+Pausado
+Mentor
+LinkedIn e aprovação manual
+Sem selo
+LinkedIn conectado
+Pendente
+Verificado
+Recusado
+Uso de IA no mês
+1 currículo e 1 entrevista
+Disponível
+Em análise
+Resultado salvo
+Limite usado
+Sala de estudo
+Timer coletivo, sem áudio nem vídeo
+Agendada
+Aberta
+Em sessão
+Lotada
+Encerrada
+Dependências: o que trava o quê
+Trilha publicada → escolha de carreira
+Sem revisão do fundador, a carreira não aparece como escolhível.
+Mini quiz aprovado → tarefa concluída → XP e streak
+Nada de XP ao abrir ou ao marcar sem aprovação.
+Mentor verificado → recomendação visível
+Recomendação nasce dentro da etapa e só aparece depois do selo.
+Trilha de mentor → revisão → publicação
+Na revisão, aparece só para o mentor, nunca como publicada.
+Uso de IA → análise → resultado
+O arquivo é apagado ao fim. A tela mostra o resultado e a confirmação do descarte.
+Plano pago → limite de IA
+O preço é configurável (hipótese de R$ 19,90/mês) e nenhuma tela o trata como definitivo.
+Decisões que preciso de você
+
+Nenhuma delas foi inventada nas telas: cada uma aparece como pendente até você responder.
+
+Hierarquia dos nomes
+Proponho: Trilha (a carreira) > Etapa (grupo, como "Redes e AWS") > Tarefa (o nó, com mini quiz e XP). Confirma?
+Idade mínima
+Sem decisão. O cadastro não tem tela de idade até isso fechar, o que pode travar a publicação nas lojas.
+Nível por XP
+A regra fala em XP e nível, mas não define quantos XP por nível nem o valor de cada tarefa.
+XP no onboarding
+Não dei XP por cadastro. Só a primeira tarefa concluída dá XP. Concorda?
+Pular o onboarding
+Quem pula o onboarding vai direto à Jornada? Proponho que não: o onboarding é obrigatório.
+Duração da entrevista por voz
+Máximo, fornecedor e custo ainda indefinidos. A tela mostrará "duração a definir".
+Revisão de trilhas de mentores
+A regra final não foi decidida. O estado "em revisão" existe no desenho.
+Direção visual
+Seu protótipo vira a direção A. Se quiser comparar com duas alternativas antes de seguir, eu desenho as outras duas.

@@ -1,0 +1,76 @@
+{
+  "source": "Design system do app de carreira tech (1).html",
+  "sha256": "207479909ac2761e3a36280ebc20cc3758e5a6266ffcd285b7f38d1ccf309e3d",
+  "pages": [
+    {
+      "name": "entrar",
+      "pageId": "cca991e1-adfc-4003-882a-79610c239ea8",
+      "title": "Painel · Entrar"
+    },
+    {
+      "name": "visao-geral",
+      "pageId": "d99b455b-2a3d-42b6-b725-12593f8f5dcf",
+      "title": "Painel · Visão geral"
+    },
+    {
+      "name": "mentores",
+      "pageId": "d57b5740-4380-41f0-9af9-3215883e941d",
+      "title": "Painel · Mentores"
+    },
+    {
+      "name": "pedido-de-mentor",
+      "pageId": "e93aad77-2439-4cb4-ab88-8fa536eb0ddc",
+      "title": "Painel · Pedido de mentor"
+    },
+    {
+      "name": "trilhas",
+      "pageId": "c5121453-9c66-4871-8a6c-20a5412b4a3a",
+      "title": "Painel · Trilhas"
+    },
+    {
+      "name": "editor-de-trilha",
+      "pageId": "2fc862f0-aee0-4789-aa6a-b63e69e63b2c",
+      "title": "Painel · Editor de trilha"
+    },
+    {
+      "name": "revisar-trilha",
+      "pageId": "9b7ce716-746b-4ea9-91d5-735ef0f36e17",
+      "title": "Painel · Revisar trilha"
+    },
+    {
+      "name": "denuncias",
+      "pageId": "9becf095-c90b-487c-9c48-4a9accfb5835",
+      "title": "Painel · Denúncias"
+    },
+    {
+      "name": "denuncia",
+      "pageId": "4039a95a-ec84-46a8-b7c2-11858016f37f",
+      "title": "Painel · Denúncia"
+    },
+    {
+      "name": "usuarios",
+      "pageId": "9501f01b-1313-4e22-9b13-e7f11190f04b",
+      "title": "Painel · Usuários"
+    },
+    {
+      "name": "conta",
+      "pageId": "d420594d-5c66-495a-9259-23e7aec697ab",
+      "title": "Painel · Conta"
+    },
+    {
+      "name": "parcerias-e-avisos",
+      "pageId": "c4dda545-0e17-4c61-8449-72250cee545b",
+      "title": "Painel · Parcerias e avisos"
+    },
+    {
+      "name": "auditoria-e-equipe",
+      "pageId": "dcf2590d-4dd4-41be-810e-7d4913bbbe87",
+      "title": "Painel · Auditoria e equipe"
+    },
+    {
+      "name": "estados",
+      "pageId": "db7947c6-f7dc-4b3e-9934-55e729a5dff6",
+      "title": "Painel · Estados"
+    }
+  ]
+}

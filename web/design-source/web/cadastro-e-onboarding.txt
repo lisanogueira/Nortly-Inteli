@@ -1,0 +1,19 @@
+Claro · Web · Cadastro e onboarding
+
+nortly.
+Perfil privado
+Passo 1 de 5
+Qual é o seu nível hoje?
+
+Sem certo ou errado. Isso ordena a sua trilha.
+
+Nunca estudei tecnologia
+Vou começar do zero
+Já tentei sozinho(a)
+Vi vídeos e testei algumas coisas
+Já fiz cursos e pequenos projetos
+Sei o básico, falta direção
+Já trabalho com tecnologia
+Quero crescer ou mudar de área
+Continuar
+Escolha uma opção para continuar.

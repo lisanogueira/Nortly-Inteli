@@ -1,0 +1,46 @@
+import { Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
+import { Logo } from '@/shared/ui/logo';
+
+const links = [
+  { id: 'como-funciona', key: 'how' },
+  { id: 'recursos', key: 'features' },
+  { id: 'perguntas', key: 'faq' },
+] as const;
+
+export function LandingFooter() {
+  const { t } = useTranslation('marketing');
+  return (
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-5 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-8">
+        <div className="flex max-w-[320px] flex-col gap-3">
+          <Logo />
+          <p className="text-body text-ink-2">{t('footer.tagline')}</p>
+        </div>
+        <nav className="flex flex-col gap-3" aria-label={t('footer.sectionLabel')}>
+          <span className="text-kick font-bold text-muted">{t('footer.sectionLabel')}</span>
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className="text-body font-semibold text-ink-2 no-underline hover:text-ink"
+            >
+              {t(`footer.${link.key}`)}
+            </a>
+          ))}
+          <Link
+            to="/entrar"
+            className="text-body font-semibold text-ink-2 no-underline hover:text-ink"
+          >
+            {t('footer.enter')}
+          </Link>
+        </nav>
+      </div>
+      <div className="border-t border-line">
+        <p className="mx-auto w-full max-w-[1120px] px-5 py-5 text-sm text-muted sm:px-8">
+          {t('footer.rights')}
+        </p>
+      </div>
+    </footer>
+  );
+}

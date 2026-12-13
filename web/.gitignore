@@ -1,0 +1,9 @@
+node_modules
+dist
+.tanstack
+*.local
+.env
+design-diff
+
+dist-admin
+admin/.tanstack
