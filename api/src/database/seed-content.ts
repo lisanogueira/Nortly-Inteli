@@ -139,10 +139,10 @@ function buildRows(mentors: SeedMentor[], publishedAt: Date): ContentRows {
         title: stage.title,
         description: stage.description,
       });
-      for (const [taskOffset, task] of tasksOf(stage, stageIndex).entries()) {
+      for (const [taskOffset, task] of tasksOf(stage).entries()) {
         addTask(rows, stage.id, task, taskOffset + 1, mentorId);
       }
-      addResources(rows, stage.id, resourcesOf(stage, stageIndex), mentorId);
+      addResources(rows, stage.id, resourcesOf(stage), mentorId);
     }
   }
   return rows;

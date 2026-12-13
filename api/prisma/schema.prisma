@@ -82,6 +82,7 @@ model User {
   aiUsages               AiUsage[]
   resumeAnalyses         ResumeAnalysis[]
   interviewSessions      InterviewSession[]
+  essays                 Essay[]
   sanctions              AccountSanction[]
 
   @@map("users")
@@ -1259,4 +1260,37 @@ model GlobalNotice {
 
   @@index([status, createdAt])
   @@map("global_notices")
+}
+
+model Essay {
+  id        String   @id
+  userId    String   @map("user_id")
+  promptId  String   @map("prompt_id")
+  title     String
+  createdAt DateTime @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @map("updated_at") @db.Timestamptz(3)
+
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  versions EssayVersion[]
+
+  @@index([userId, updatedAt])
+  @@map("essays")
+}
+
+model EssayVersion {
+  id         String    @id
+  essayId    String    @map("essay_id")
+  number     Int
+  text       String
+  wordCount  Int       @map("word_count")
+  review     Json?
+  modelId    String?   @map("model_id")
+  createdAt  DateTime  @map("created_at") @db.Timestamptz(3)
+  reviewedAt DateTime? @map("reviewed_at") @db.Timestamptz(3)
+
+  essay Essay @relation(fields: [essayId], references: [id], onDelete: Cascade)
+
+  @@unique([essayId, number])
+  @@index([reviewedAt])
+  @@map("essay_versions")
 }

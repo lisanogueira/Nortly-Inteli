@@ -16,13 +16,13 @@ export interface SeedCatalogIssue {
   issues: DraftIssue[];
 }
 
-function stageSource(stage: SeedStage, index: number): RevisionSourceStage {
-  const resources = resourcesOf(stage, index);
+function stageSource(stage: SeedStage): RevisionSourceStage {
+  const resources = resourcesOf(stage);
   return {
     id: stage.id,
     title: stage.title,
     description: stage.description,
-    tasks: tasksOf(stage, index).map((task) => ({
+    tasks: tasksOf(stage).map((task) => ({
       id: task.id,
       title: task.title,
       topic: task.topic,
@@ -53,7 +53,7 @@ function careerSource(career: SeedCareer): RevisionSource {
   return {
     summary: career.summary,
     dayToDay: career.dayToDay,
-    stages: career.stages.map((stage, offset) => stageSource(stage, offset + 1)),
+    stages: career.stages.map((stage) => stageSource(stage)),
   };
 }
 

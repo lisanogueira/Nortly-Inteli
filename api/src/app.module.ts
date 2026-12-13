@@ -31,6 +31,7 @@ import { ShellModule } from './shell';
 import { StaffGuard, StaffModule } from './staff';
 import { StorageModule } from './storage';
 import { TrailModule } from './trail';
+import { WritingLabModule } from './writing-lab';
 
 @Module({
   imports: [
@@ -48,6 +49,7 @@ import { TrailModule } from './trail';
     StorageModule,
     BillingModule,
     AiToolsModule,
+    WritingLabModule,
     AuthModule,
     ContentModule,
     ProgressModule,

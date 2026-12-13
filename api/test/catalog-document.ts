@@ -6,14 +6,13 @@ import { resourcesOf, tasksOf } from '../src/database/seed-content';
 export function seedCareerDocument(careerId: string, mentorId = 'mentor-1'): CareerDraftDocument {
   const career = seedCareers.find((candidate) => candidate.id === careerId);
   if (!career) throw new Error(`seed without ${careerId}`);
-  const stages = career.stages.map((stage, offset): DraftStage => {
-    const index = offset + 1;
-    const resources = resourcesOf(stage, index);
+  const stages = career.stages.map((stage): DraftStage => {
+    const resources = resourcesOf(stage);
     return {
       originId: stage.id,
       title: stage.title,
       description: stage.description,
-      tasks: tasksOf(stage, index).map((task) => ({
+      tasks: tasksOf(stage).map((task) => ({
         originId: task.id,
         title: task.title,
         topic: task.topic,
@@ -60,14 +59,13 @@ export function seedRevisionSource(careerId: string, mentorId = 'mentor-1'): Rev
   return {
     summary: career.summary,
     dayToDay: career.dayToDay,
-    stages: career.stages.map((stage, offset) => {
-      const index = offset + 1;
-      const resources = resourcesOf(stage, index);
+    stages: career.stages.map((stage) => {
+      const resources = resourcesOf(stage);
       return {
         id: stage.id,
         title: stage.title,
         description: stage.description,
-        tasks: tasksOf(stage, index).map((task) => ({
+        tasks: tasksOf(stage).map((task) => ({
           id: task.id,
           title: task.title,
           topic: task.topic,
