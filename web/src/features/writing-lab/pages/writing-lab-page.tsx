@@ -1,0 +1,60 @@
+import { useTranslation } from 'react-i18next';
+import { AppPage } from '@/features/shell';
+import { Skeleton } from '@/shared/ui/skeleton';
+import { StatePanel } from '@/shared/ui/state-panel';
+import { EssayList } from '../components/essay-list';
+import { PromptCard } from '../components/prompt-card';
+import { useWritingLabPage } from '../hooks/use-writing-lab-page';
+
+export function WritingLabPage() {
+  const { t } = useTranslation('writingLab');
+  const state = useWritingLabPage();
+  const shell = { kicker: t('kicker'), title: t('title'), lead: t('lead') };
+
+  if (state.status === 'loading') {
+    return (
+      <AppPage {...shell}>
+        <Skeleton className="h-64 w-full rounded-28" />
+      </AppPage>
+    );
+  }
+  if (state.status === 'error') {
+    return (
+      <AppPage {...shell}>
+        <StatePanel
+          icon="offline"
+          tone="erroTint"
+          title={t('errors.title')}
+          description={t('errors.body')}
+          actionLabel={t('errors.retry')}
+          onAction={state.retry}
+        />
+      </AppPage>
+    );
+  }
+  return (
+    <AppPage {...shell}>
+      <section className="flex flex-col gap-4">
+        <h2 className="m-0 text-t2 font-extrabold">{t('list.mine')}</h2>
+        <EssayList essays={state.essays} promptTitle={state.promptTitle} />
+      </section>
+      <section className="mt-10 flex flex-col gap-4">
+        <h2 className="m-0 text-t2 font-extrabold">{t('prompts.title')}</h2>
+        <p className="m-0 text-lead text-ink-2">{t('prompts.lead')}</p>
+        <div className="grid gap-6 md:grid-cols-2">
+          {state.prompts.map((prompt) => (
+            <PromptCard
+              key={prompt.id}
+              prompt={prompt}
+              loading={state.startingId === prompt.id}
+              disabled={state.startingId !== null}
+              onStart={() => {
+                state.start(prompt.id);
+              }}
+            />
+          ))}
+        </div>
+      </section>
+    </AppPage>
+  );
+}

@@ -21,6 +21,7 @@ import { Route as SessaoExpiradaRouteImport } from './../routes/sessao-expirada'
 import { Route as AppIndexRouteImport } from './../routes/_app/index'
 import { Route as AppSplatRouteImport } from './../routes/_app/$'
 import { Route as AppAlbumRouteImport } from './../routes/_app/album'
+import { Route as AppEditalRouteImport } from './../routes/_app/edital'
 import { Route as AppProgressoRouteImport } from './../routes/_app/progresso'
 import { Route as AppRankingRouteImport } from './../routes/_app/ranking'
 import { Route as AppTimerRouteImport } from './../routes/_app/timer'
@@ -38,6 +39,8 @@ import { Route as AppPerfilPrivacidadeRouteImport } from './../routes/_app/perfi
 import { Route as AppPessoasPersonIdRouteImport } from './../routes/_app/pessoas.$personId'
 import { Route as AppPlanoIndexRouteImport } from './../routes/_app/plano.index'
 import { Route as AppPlanoPagamentoRouteImport } from './../routes/_app/plano.pagamento'
+import { Route as AppRedacaoIndexRouteImport } from './../routes/_app/redacao.index'
+import { Route as AppRedacaoEssayIdRouteImport } from './../routes/_app/redacao.$essayId'
 import { Route as AppSalasRoomIdRouteImport } from './../routes/_app/salas.$roomId'
 import { Route as AppTrilhaConcluidaRouteImport } from './../routes/_app/trilha.concluida'
 import { Route as AppTrilhaTrocarRouteImport } from './../routes/_app/trilha.trocar'
@@ -101,6 +104,11 @@ const AppSplatRoute = AppSplatRouteImport.update({
 const AppAlbumRoute = AppAlbumRouteImport.update({
   id: '/album',
   path: '/album',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEditalRoute = AppEditalRouteImport.update({
+  id: '/edital',
+  path: '/edital',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProgressoRoute = AppProgressoRouteImport.update({
@@ -188,6 +196,16 @@ const AppPlanoPagamentoRoute = AppPlanoPagamentoRouteImport.update({
   path: '/plano/pagamento',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRedacaoIndexRoute = AppRedacaoIndexRouteImport.update({
+  id: '/redacao/',
+  path: '/redacao/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRedacaoEssayIdRoute = AppRedacaoEssayIdRouteImport.update({
+  id: '/redacao/$essayId',
+  path: '/redacao/$essayId',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSalasRoomIdRoute = AppSalasRoomIdRouteImport.update({
   id: '/salas/$roomId',
   path: '/salas/$roomId',
@@ -226,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/sessao-expirada': typeof SessaoExpiradaRoute
   '/$': typeof AppSplatRoute
   '/album': typeof AppAlbumRoute
+  '/edital': typeof AppEditalRoute
   '/progresso': typeof AppProgressoRoute
   '/ranking': typeof AppRankingRoute
   '/timer': typeof AppTimerRoute
@@ -239,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/perfil/privacidade': typeof AppPerfilPrivacidadeRoute
   '/pessoas/$personId': typeof AppPessoasPersonIdRoute
   '/plano/pagamento': typeof AppPlanoPagamentoRoute
+  '/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/salas/$roomId': typeof AppSalasRoomIdRoute
   '/trilha/concluida': typeof AppTrilhaConcluidaRoute
   '/trilha/trocar': typeof AppTrilhaTrocarRoute
@@ -246,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/ia/': typeof AppIaIndexRoute
   '/perfil/': typeof AppPerfilIndexRoute
   '/plano/': typeof AppPlanoIndexRoute
+  '/redacao/': typeof AppRedacaoIndexRoute
   '/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
   '/ia/curriculo/': typeof AppIaCurriculoIndexRoute
 }
@@ -260,6 +281,7 @@ export interface FileRoutesByTo {
   '/sessao-expirada': typeof SessaoExpiradaRoute
   '/$': typeof AppSplatRoute
   '/album': typeof AppAlbumRoute
+  '/edital': typeof AppEditalRoute
   '/progresso': typeof AppProgressoRoute
   '/ranking': typeof AppRankingRoute
   '/timer': typeof AppTimerRoute
@@ -274,6 +296,7 @@ export interface FileRoutesByTo {
   '/perfil/privacidade': typeof AppPerfilPrivacidadeRoute
   '/pessoas/$personId': typeof AppPessoasPersonIdRoute
   '/plano/pagamento': typeof AppPlanoPagamentoRoute
+  '/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/salas/$roomId': typeof AppSalasRoomIdRoute
   '/trilha/concluida': typeof AppTrilhaConcluidaRoute
   '/trilha/trocar': typeof AppTrilhaTrocarRoute
@@ -281,6 +304,7 @@ export interface FileRoutesByTo {
   '/ia': typeof AppIaIndexRoute
   '/perfil': typeof AppPerfilIndexRoute
   '/plano': typeof AppPlanoIndexRoute
+  '/redacao': typeof AppRedacaoIndexRoute
   '/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
   '/ia/curriculo': typeof AppIaCurriculoIndexRoute
 }
@@ -297,6 +321,7 @@ export interface FileRoutesById {
   '/sessao-expirada': typeof SessaoExpiradaRoute
   '/_app/$': typeof AppSplatRoute
   '/_app/album': typeof AppAlbumRoute
+  '/_app/edital': typeof AppEditalRoute
   '/_app/progresso': typeof AppProgressoRoute
   '/_app/ranking': typeof AppRankingRoute
   '/_app/timer': typeof AppTimerRoute
@@ -311,6 +336,7 @@ export interface FileRoutesById {
   '/_app/perfil/privacidade': typeof AppPerfilPrivacidadeRoute
   '/_app/pessoas/$personId': typeof AppPessoasPersonIdRoute
   '/_app/plano/pagamento': typeof AppPlanoPagamentoRoute
+  '/_app/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/_app/salas/$roomId': typeof AppSalasRoomIdRoute
   '/_app/trilha/concluida': typeof AppTrilhaConcluidaRoute
   '/_app/trilha/trocar': typeof AppTrilhaTrocarRoute
@@ -318,6 +344,7 @@ export interface FileRoutesById {
   '/_app/ia/': typeof AppIaIndexRoute
   '/_app/perfil/': typeof AppPerfilIndexRoute
   '/_app/plano/': typeof AppPlanoIndexRoute
+  '/_app/redacao/': typeof AppRedacaoIndexRoute
   '/_app/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
   '/_app/ia/curriculo/': typeof AppIaCurriculoIndexRoute
 }
@@ -335,6 +362,7 @@ export interface FileRouteTypes {
     | '/sessao-expirada'
     | '/$'
     | '/album'
+    | '/edital'
     | '/progresso'
     | '/ranking'
     | '/timer'
@@ -348,6 +376,7 @@ export interface FileRouteTypes {
     | '/perfil/privacidade'
     | '/pessoas/$personId'
     | '/plano/pagamento'
+    | '/redacao/$essayId'
     | '/salas/$roomId'
     | '/trilha/concluida'
     | '/trilha/trocar'
@@ -355,6 +384,7 @@ export interface FileRouteTypes {
     | '/ia/'
     | '/perfil/'
     | '/plano/'
+    | '/redacao/'
     | '/ia/curriculo/resultado'
     | '/ia/curriculo/'
   fileRoutesByTo: FileRoutesByTo
@@ -369,6 +399,7 @@ export interface FileRouteTypes {
     | '/sessao-expirada'
     | '/$'
     | '/album'
+    | '/edital'
     | '/progresso'
     | '/ranking'
     | '/timer'
@@ -383,6 +414,7 @@ export interface FileRouteTypes {
     | '/perfil/privacidade'
     | '/pessoas/$personId'
     | '/plano/pagamento'
+    | '/redacao/$essayId'
     | '/salas/$roomId'
     | '/trilha/concluida'
     | '/trilha/trocar'
@@ -390,6 +422,7 @@ export interface FileRouteTypes {
     | '/ia'
     | '/perfil'
     | '/plano'
+    | '/redacao'
     | '/ia/curriculo/resultado'
     | '/ia/curriculo'
   id:
@@ -405,6 +438,7 @@ export interface FileRouteTypes {
     | '/sessao-expirada'
     | '/_app/$'
     | '/_app/album'
+    | '/_app/edital'
     | '/_app/progresso'
     | '/_app/ranking'
     | '/_app/timer'
@@ -419,6 +453,7 @@ export interface FileRouteTypes {
     | '/_app/perfil/privacidade'
     | '/_app/pessoas/$personId'
     | '/_app/plano/pagamento'
+    | '/_app/redacao/$essayId'
     | '/_app/salas/$roomId'
     | '/_app/trilha/concluida'
     | '/_app/trilha/trocar'
@@ -426,6 +461,7 @@ export interface FileRouteTypes {
     | '/_app/ia/'
     | '/_app/perfil/'
     | '/_app/plano/'
+    | '/_app/redacao/'
     | '/_app/ia/curriculo/resultado'
     | '/_app/ia/curriculo/'
   fileRoutesById: FileRoutesById
@@ -527,6 +563,13 @@ declare module '@tanstack/react-router' {
       path: '/album'
       fullPath: '/album'
       preLoaderRoute: typeof AppAlbumRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/edital': {
+      id: '/_app/edital'
+      path: '/edital'
+      fullPath: '/edital'
+      preLoaderRoute: typeof AppEditalRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/progresso': {
@@ -648,6 +691,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPlanoPagamentoRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/redacao/': {
+      id: '/_app/redacao/'
+      path: '/redacao'
+      fullPath: '/redacao/'
+      preLoaderRoute: typeof AppRedacaoIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/redacao/$essayId': {
+      id: '/_app/redacao/$essayId'
+      path: '/redacao/$essayId'
+      fullPath: '/redacao/$essayId'
+      preLoaderRoute: typeof AppRedacaoEssayIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/salas/$roomId': {
       id: '/_app/salas/$roomId'
       path: '/salas/$roomId'
@@ -689,6 +746,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   AppAlbumRoute: typeof AppAlbumRoute
+  AppEditalRoute: typeof AppEditalRoute
   AppProgressoRoute: typeof AppProgressoRoute
   AppRankingRoute: typeof AppRankingRoute
   AppTimerRoute: typeof AppTimerRoute
@@ -702,6 +760,7 @@ interface AppRouteChildren {
   AppPerfilPrivacidadeRoute: typeof AppPerfilPrivacidadeRoute
   AppPessoasPersonIdRoute: typeof AppPessoasPersonIdRoute
   AppPlanoPagamentoRoute: typeof AppPlanoPagamentoRoute
+  AppRedacaoEssayIdRoute: typeof AppRedacaoEssayIdRoute
   AppSalasRoomIdRoute: typeof AppSalasRoomIdRoute
   AppTrilhaConcluidaRoute: typeof AppTrilhaConcluidaRoute
   AppTrilhaTrocarRoute: typeof AppTrilhaTrocarRoute
@@ -709,6 +768,7 @@ interface AppRouteChildren {
   AppIaIndexRoute: typeof AppIaIndexRoute
   AppPerfilIndexRoute: typeof AppPerfilIndexRoute
   AppPlanoIndexRoute: typeof AppPlanoIndexRoute
+  AppRedacaoIndexRoute: typeof AppRedacaoIndexRoute
   AppIaCurriculoResultadoRoute: typeof AppIaCurriculoResultadoRoute
   AppIaCurriculoIndexRoute: typeof AppIaCurriculoIndexRoute
 }
@@ -716,6 +776,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   AppAlbumRoute: AppAlbumRoute,
+  AppEditalRoute: AppEditalRoute,
   AppProgressoRoute: AppProgressoRoute,
   AppRankingRoute: AppRankingRoute,
   AppTimerRoute: AppTimerRoute,
@@ -729,6 +790,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPerfilPrivacidadeRoute: AppPerfilPrivacidadeRoute,
   AppPessoasPersonIdRoute: AppPessoasPersonIdRoute,
   AppPlanoPagamentoRoute: AppPlanoPagamentoRoute,
+  AppRedacaoEssayIdRoute: AppRedacaoEssayIdRoute,
   AppSalasRoomIdRoute: AppSalasRoomIdRoute,
   AppTrilhaConcluidaRoute: AppTrilhaConcluidaRoute,
   AppTrilhaTrocarRoute: AppTrilhaTrocarRoute,
@@ -736,6 +798,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppIaIndexRoute: AppIaIndexRoute,
   AppPerfilIndexRoute: AppPerfilIndexRoute,
   AppPlanoIndexRoute: AppPlanoIndexRoute,
+  AppRedacaoIndexRoute: AppRedacaoIndexRoute,
   AppIaCurriculoResultadoRoute: AppIaCurriculoResultadoRoute,
   AppIaCurriculoIndexRoute: AppIaCurriculoIndexRoute,
 }

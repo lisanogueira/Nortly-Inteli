@@ -1,0 +1,37 @@
+import { useTranslation } from 'react-i18next';
+import { cn } from '@/shared/lib/cn';
+import { Callout } from '@/shared/ui/callout';
+import { Card } from '@/shared/ui/card';
+import { Chip } from '@/shared/ui/chip';
+import type { TimelineRow } from '../hooks/use-edital-page';
+
+const dotClass = { past: 'bg-control', current: 'bg-teal-deep', future: 'bg-violet-deep' } as const;
+
+export function TimelineCard({ rows }: { rows: TimelineRow[] }) {
+  const { t } = useTranslation('edital');
+  return (
+    <Card padding="lg">
+      <h2 className="m-0 text-t3 font-extrabold">{t('timeline.title')}</h2>
+      <Callout icon="calendar" tone="violet">
+        {t('timeline.note')}
+      </Callout>
+      <ol className="m-0 flex list-none flex-col gap-4 p-0">
+        {rows.map((row) => (
+          <li key={row.id} className="flex items-start gap-3">
+            <span className={cn('mt-1.5 size-3 flex-none rounded-full', dotClass[row.status])} />
+            <div className="flex flex-1 flex-col gap-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-body font-extrabold">
+                  {t(`timeline.steps.${row.id}.title`)}
+                </span>
+                {row.status === 'current' ? <Chip tone="teal">{t('timeline.now')}</Chip> : null}
+              </div>
+              <span className="text-sm font-bold text-ink-2">{row.range}</span>
+              <span className="text-sm text-ink-2">{t(`timeline.steps.${row.id}.body`)}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Card>
+  );
+}

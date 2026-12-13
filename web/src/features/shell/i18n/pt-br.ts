@@ -2,6 +2,8 @@ export const shellPtBr = {
   nav: {
     label: 'Menu',
     trail: 'Trilha',
+    writing: 'Redação',
+    edital: 'Documentos',
     progress: 'Progresso',
     album: 'Álbum',
     community: 'Comunidade',
