@@ -4,3 +4,5 @@ dist-admin/
 .env
 coverage/
 src/database/generated/
+__pycache__/
+*.pyc

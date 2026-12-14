@@ -89,6 +89,7 @@ const envSchema = z
       .enum(['true', 'false'])
       .default('true')
       .transform((value) => value === 'true'),
+    TRUSTED_PROXY_HOPS: z.coerce.number().int().min(1).max(4).default(1),
     STORAGE_PUBLIC_URL: z.url().default('http://127.0.0.1:9000/nortly'),
     RESUME_ANALYZER: z.enum(['heuristic', 'bedrock']).default('heuristic'),
     BEDROCK_REGION: z.string().min(1).default('us-east-2'),
@@ -101,13 +102,6 @@ const envSchema = z
         code: 'custom',
         path: ['RESUME_MODEL_ID'],
         message: 'RESUME_MODEL_ID is required when RESUME_ANALYZER is bedrock',
-      });
-    }
-    if (env.NODE_ENV === 'production' && env.RESUME_ANALYZER !== 'bedrock') {
-      context.addIssue({
-        code: 'custom',
-        path: ['RESUME_ANALYZER'],
-        message: 'RESUME_ANALYZER must be bedrock in production',
       });
     }
     if (env.RESUME_MODEL_ID !== undefined && !resumeModelIdPattern.test(env.RESUME_MODEL_ID)) {

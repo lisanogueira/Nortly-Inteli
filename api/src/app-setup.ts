@@ -10,17 +10,11 @@ import { newId } from './common/ids';
 import type { Env } from './config/env';
 import { productRules } from './config/product-rules';
 
-const trustedProxyHops = 1;
-
-function trustOnlyNearestProxy(_address: string, hop: number): boolean {
-  return hop < trustedProxyHops;
-}
-
-export function createFastifyAdapter(): FastifyAdapter {
+export function createFastifyAdapter(trustedProxyHops = 1): FastifyAdapter {
   return new FastifyAdapter({
     requestIdHeader: 'x-request-id',
     genReqId: () => newId(),
-    trustProxy: trustOnlyNearestProxy,
+    trustProxy: (_address: string, hop: number): boolean => hop < trustedProxyHops,
   });
 }
 

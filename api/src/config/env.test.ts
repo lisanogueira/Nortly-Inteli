@@ -22,6 +22,7 @@ it('applies nortly defaults', () => {
   expect(env.PASSWORD_RESET_TTL_MINUTES).toBe(60);
   expect(env.PLAN_PRICE_CENTS).toBe(1990);
   expect(env.AUTH_COOKIE_SECURE).toBe(true);
+  expect(env.TRUSTED_PROXY_HOPS).toBe(1);
 });
 
 it('rejects insecure cookies in production', () => {
@@ -151,7 +152,7 @@ it('requires RESUME_MODEL_ID for the bedrock analyzer', () => {
   expect(() => parseEnv({ ...base, ...bedrock })).not.toThrow();
 });
 
-it('requires the bedrock analyzer in production', () => {
+it('allows the heuristic analyzer in production and still accepts bedrock', () => {
   const production = {
     ...base,
     NODE_ENV: 'production',
@@ -159,10 +160,14 @@ it('requires the bedrock analyzer in production', () => {
     STORAGE_PUBLIC_URL: 'https://cdn.nortly.dev/nortly',
     ADMIN_MFA_ENCRYPTION_KEY: 'f'.repeat(64),
   };
-  expect(() => parseEnv({ ...production, RESUME_ANALYZER: 'heuristic' })).toThrow(
-    /RESUME_ANALYZER/,
-  );
+  expect(() => parseEnv({ ...production, RESUME_ANALYZER: 'heuristic' })).not.toThrow();
   expect(() => parseEnv({ ...production, ...bedrock })).not.toThrow();
+});
+
+it('bounds the number of trusted proxy hops', () => {
+  expect(parseEnv({ ...base, TRUSTED_PROXY_HOPS: '2' }).TRUSTED_PROXY_HOPS).toBe(2);
+  expect(() => parseEnv({ ...base, TRUSTED_PROXY_HOPS: '0' })).toThrow(/TRUSTED_PROXY_HOPS/);
+  expect(() => parseEnv({ ...base, TRUSTED_PROXY_HOPS: '5' })).toThrow(/TRUSTED_PROXY_HOPS/);
 });
 
 it.each([

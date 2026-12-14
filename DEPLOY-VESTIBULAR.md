@@ -55,7 +55,9 @@ Em produção, gere outro, por exemplo com `node -e "console.log(require('crypto
    `npx prisma migrate deploy` + `npm run db:seed:catalog` (só o catálogo, sem os usuários de demo).
 3. Revisão por IA: `RESUME_ANALYZER=bedrock` e `RESUME_MODEL_ID=<modelo Claude no Bedrock>`. Sem isso, o Writing Lab usa a revisão heurística (gratuita, mais simples).
 4. Web: um app novo no Amplify apontando para a pasta `web`, com o domínio `virada.heloisanogueira.com` e a URL da API nas variáveis de ambiente.
-5. DNS: dois registros CNAME no domínio heloisanogueira.com (web → Amplify, api → servidor).
+5. DNS: dois registros no domínio heloisanogueira.com (web → Amplify, api → servidor).
+
+O deploy automático (cada push na `main` sobe API e web na AWS) está em `deploy/AWS.md`.
 
 ## Estado dos testes
 

@@ -1,0 +1,746 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Nortly Vestibular. One Graviton instance runs the API, Caddy, Postgres and
+  MinIO. Amplify hosts the web. GitHub Actions assumes a role with OIDC.
+  No NAT gateway and no load balancer.
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label:
+          default: Repositorio GitHub
+        Parameters:
+          - GitHubRepository
+      - Label:
+          default: Servidor
+        Parameters:
+          - InstanceType
+          - AlertEmail
+      - Label:
+          default: Dominios (deixe vazio na primeira vez)
+        Parameters:
+          - CustomApiHost
+          - CustomWebOrigin
+          - ExtraCorsOrigin
+      - Label:
+          default: Imagem do sistema (nao altere)
+        Parameters:
+          - ArmAmi
+          - X64Ami
+
+Parameters:
+  GitHubRepository:
+    Type: String
+    Default: lisanogueira/Nortly-Inteli
+    AllowedPattern: '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'
+    Description: owner/nome. So a branch main deste repositorio pode publicar.
+  InstanceType:
+    Type: String
+    Default: t4g.small
+    AllowedValues:
+      - t4g.micro
+      - t4g.small
+      - t3.micro
+      - t3.small
+    Description: t4g.small (2 GB) e o padrao. t4g.micro cabe no credito mas pode ficar sem memoria.
+  AlertEmail:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^[^@ ]+@[^@ ]+$'
+    Description: Opcional. Aviso quando a conta passar de 80% de US$ 25 no mes.
+  CustomApiHost:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^[A-Za-z0-9.-]+$'
+    Description: Vazio usa o hostname sslip.io do IP fixo. Depois, api.virada.heloisanogueira.com.
+  CustomWebOrigin:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^https://[A-Za-z0-9.-]+$'
+    Description: Vazio usa a URL padrao do Amplify. Depois, https://virada.heloisanogueira.com.
+  ExtraCorsOrigin:
+    Type: String
+    Default: https://virada.heloisanogueira.com
+    AllowedPattern: '^$|^https://[A-Za-z0-9.-]+$'
+    Description: Origem extra liberada no CORS, alem da URL do Amplify.
+  ArmAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64
+  X64Ami:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Conditions:
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, '']]
+  UseCustomApiHost: !Not [!Equals [!Ref CustomApiHost, '']]
+  UseCustomWebOrigin: !Not [!Equals [!Ref CustomWebOrigin, '']]
+  Arm: !Or
+    - !Equals [!Ref InstanceType, t4g.micro]
+    - !Equals [!Ref InstanceType, t4g.small]
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.42.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: nortly-vestibular
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: nortly-vestibular
+
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      AvailabilityZone: !Select [0, !GetAZs '']
+      CidrBlock: 10.42.1.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: nortly-vestibular-public
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags:
+        - Key: Name
+          Value: nortly-vestibular
+
+  PublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  PublicSubnetRoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  InstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: HTTP and HTTPS for Caddy. No SSH; use Session Manager.
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+      SecurityGroupEgress:
+        - IpProtocol: -1
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: nortly-vestibular
+
+  BackupBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub nortly-vestibular-backups-${AWS::AccountId}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-dumps
+            Status: Enabled
+            Prefix: postgres/
+            ExpirationInDays: 14
+          - Id: expire-deploy-files
+            Status: Enabled
+            Prefix: deploy/
+            ExpirationInDays: 30
+          - Id: abort-multipart
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 3
+
+  Repository:
+    Type: AWS::ECR::Repository
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      RepositoryName: nortly-vestibular-api
+      ImageTagMutability: MUTABLE
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {
+            "rules": [
+              {
+                "rulePriority": 1,
+                "description": "Keep the last 8 images",
+                "selection": {
+                  "tagStatus": "any",
+                  "countType": "imageCountMoreThan",
+                  "countNumber": 8
+                },
+                "action": { "type": "expire" }
+              }
+            ]
+          }
+
+  GitHubOidc:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+        - 1c58a3a8518e8759bf075b76b750d4f2df264fcd
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nortly-vestibular-deploy
+      MaxSessionDuration: 7200
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Ref GitHubOidc
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepository}:ref:refs/heads/main
+                token.actions.githubusercontent.com:job_workflow_ref: !Sub repo:${GitHubRepository}/.github/workflows/deploy.yml@refs/heads/main
+      Policies:
+        - PolicyName: deploy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:BatchGetImage
+                  - ecr:CompleteLayerUpload
+                  - ecr:DescribeImages
+                  - ecr:DescribeRepositories
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:InitiateLayerUpload
+                  - ecr:PutImage
+                  - ecr:UploadLayerPart
+                Resource: !GetAtt Repository.Arn
+              - Effect: Allow
+                Action: ssm:SendCommand
+                Resource:
+                  - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Instance}
+                  - !Sub arn:aws:ssm:${AWS::Region}::document/AWS-RunShellScript
+              - Effect: Allow
+                Action:
+                  - ssm:GetCommandInvocation
+                  - ssm:ListCommandInvocations
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                  - ssm:GetParameters
+                  - ssm:GetParametersByPath
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nortly-vestibular/config/*
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt BackupBucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix:
+                      - deploy/*
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:DeleteObject
+                Resource: !Sub ${BackupBucket.Arn}/deploy/*
+              - Effect: Allow
+                Action:
+                  - amplify:CreateDeployment
+                  - amplify:GetApp
+                  - amplify:GetJob
+                  - amplify:ListJobs
+                  - amplify:StartDeployment
+                Resource:
+                  - !Sub arn:aws:amplify:${AWS::Region}:${AWS::AccountId}:apps/${WebApp}
+                  - !Sub arn:aws:amplify:${AWS::Region}:${AWS::AccountId}:apps/${WebApp}/*
+
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: nortly-vestibular-instance
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: runtime
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                  - ssm:GetParameters
+                Resource:
+                  - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nortly-vestibular/config/*
+                  - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nortly-vestibular/api/*
+                  - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nortly-vestibular/state/*
+              - Effect: Allow
+                Action: ssm:PutParameter
+                Resource:
+                  - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nortly-vestibular/api/secrets
+                  - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nortly-vestibular/api/overrides
+                  - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nortly-vestibular/state/catalog-seeded
+              - Effect: Allow
+                Action:
+                  - kms:Decrypt
+                  - kms:Encrypt
+                  - kms:GenerateDataKey
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    kms:ViaService: !Sub ssm.${AWS::Region}.amazonaws.com
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:BatchGetImage
+                  - ecr:GetDownloadUrlForLayer
+                Resource: !GetAtt Repository.Arn
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt BackupBucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix:
+                      - deploy/*
+                      - postgres/*
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource:
+                  - !Sub ${BackupBucket.Arn}/deploy/*
+                  - !Sub ${BackupBucket.Arn}/postgres/*
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub ${BackupBucket.Arn}/postgres/*
+              - Effect: Allow
+                Action:
+                  - ec2:DescribeVolumes
+                  - ec2:DescribeSnapshots
+                Resource: '*'
+              - Effect: Allow
+                Action: ec2:CreateSnapshot
+                Resource:
+                  - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:volume/*
+                  - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:snapshot/*
+              - Effect: Allow
+                Action: ec2:CreateTags
+                Resource: !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:snapshot/*
+                Condition:
+                  StringEquals:
+                    ec2:CreateAction: CreateSnapshot
+              - Effect: Allow
+                Action: ec2:DeleteSnapshot
+                Resource: !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:snapshot/*
+                Condition:
+                  StringEquals:
+                    aws:ResourceTag/Project: nortly-vestibular
+              - Effect: Allow
+                Action:
+                  - bedrock:InvokeModel
+                  - bedrock:InvokeModelWithResponseStream
+                Resource:
+                  - !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/*
+                  - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: nortly-vestibular-instance
+      Roles:
+        - !Ref InstanceRole
+
+  ElasticIp:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      Tags:
+        - Key: Name
+          Value: nortly-vestibular
+
+  Instance:
+    Type: AWS::EC2::Instance
+    DependsOn:
+      - PublicRoute
+      - PublicSubnetRoute
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !If [Arm, !Ref ArmAmi, !Ref X64Ami]
+      IamInstanceProfile: !Ref InstanceProfile
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds:
+        - !Ref InstanceSecurityGroup
+      CreditSpecification:
+        CPUCredits: standard
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+        HttpPutResponseHopLimit: 1
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 30
+            VolumeType: gp3
+            Encrypted: true
+            DeleteOnTermination: true
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euo pipefail
+          exec > >(tee -a /var/log/nortly-bootstrap.log) 2>&1
+          echo "bootstrap start"
+          mkdir -p /opt/nortly /root/.aws /usr/local/lib/docker/cli-plugins /usr/libexec/docker/cli-plugins
+          printf '[default]\nregion = %s\n' '${AWS::Region}' > /root/.aws/config
+          chmod 600 /root/.aws/config
+          printf '%s\n' '${AWS::Region}' > /opt/nortly/region
+          chmod 600 /opt/nortly/region
+          ok=0
+          for _ in 1 2 3 4 5; do
+            if dnf install -y docker jq python3; then
+              ok=1
+              break
+            fi
+            sleep 15
+          done
+          test "$ok" = 1
+          systemctl enable --now docker
+          case $(uname -m) in
+            aarch64) arch=aarch64 ;;
+            x86_64) arch=x86_64 ;;
+            *) echo "unsupported architecture $(uname -m)" >&2; exit 1 ;;
+          esac
+          curl -fsSL -o /usr/local/lib/docker/cli-plugins/docker-compose \
+            "https://github.com/docker/compose/releases/download/v2.32.4/docker-compose-linux-$arch"
+          cp /usr/local/lib/docker/cli-plugins/docker-compose /usr/libexec/docker/cli-plugins/docker-compose
+          chmod 755 /usr/local/lib/docker/cli-plugins/docker-compose /usr/libexec/docker/cli-plugins/docker-compose
+          docker compose version
+          if ! swapon --show | grep -q /swapfile; then
+            fallocate -l 1G /swapfile
+            chmod 600 /swapfile
+            mkswap /swapfile
+            swapon /swapfile
+          fi
+          grep -q '/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          echo 'vm.swappiness=10' > /etc/sysctl.d/99-nortly.conf
+          sysctl -w vm.swappiness=10
+          REGION=$(cat /opt/nortly/region)
+          for _ in 1 2 3 4 5 6 7 8 9 10; do
+            if aws sts get-caller-identity --region "$REGION" >/dev/null 2>&1; then
+              break
+            fi
+            echo "waiting for instance role"
+            sleep 10
+          done
+          aws sts get-caller-identity --region "$REGION" >/dev/null
+          SECRETS=/nortly-vestibular/api/secrets
+          if ! aws ssm get-parameter --region "$REGION" --name "$SECRETS" --with-decryption >/dev/null 2>&1; then
+            JSON=$(jq -n \
+              --arg pg "$(openssl rand -hex 24)" \
+              --arg jwt "$(openssl rand -hex 48)" \
+              --arg mfa "$(openssl rand -hex 32)" \
+              --arg minio "$(openssl rand -hex 24)" \
+              '{postgresPassword:$pg,jwtSecret:$jwt,mfaKey:$mfa,minioRootPassword:$minio}')
+            aws ssm put-parameter --region "$REGION" --name "$SECRETS" --type SecureString --value "$JSON" >/dev/null
+          fi
+          if ! aws ssm get-parameter --region "$REGION" --name /nortly-vestibular/api/overrides >/dev/null 2>&1; then
+            aws ssm put-parameter --region "$REGION" --name /nortly-vestibular/api/overrides --type SecureString --value '# KEY=VALUE' >/dev/null
+          fi
+          touch /opt/nortly/ready
+          echo "bootstrap done"
+      Tags:
+        - Key: Name
+          Value: nortly-vestibular
+        - Key: Project
+          Value: nortly-vestibular
+
+  ElasticIpAssociation:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt ElasticIp.AllocationId
+      InstanceId: !Ref Instance
+
+  WebApp:
+    Type: AWS::Amplify::App
+    Properties:
+      Name: nortly-vestibular
+      Platform: WEB
+      Description: Web do Nortly Vestibular. O build sai do GitHub Actions.
+      CustomRules:
+        - Source: '/api/<*>'
+          Target: !Sub
+            - https://${ApiHost}/<*>
+            - ApiHost: !If
+                - UseCustomApiHost
+                - !Ref CustomApiHost
+                - !Join
+                  - ''
+                  - - !Select [0, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+                    - '-'
+                    - !Select [1, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+                    - '-'
+                    - !Select [2, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+                    - '-'
+                    - !Select [3, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+                    - .sslip.io
+          Status: '200'
+        - Source: '</^[^.]+$|\.(?!(css|gif|ico|jpg|jpeg|js|png|txt|svg|woff|woff2|ttf|map|json|webp|webmanifest)$)([^.]+$)/>'
+          Target: /index.html
+          Status: '200'
+      CustomHeaders: !Sub
+        - |
+          customHeaders:
+            - pattern: '**'
+              headers:
+                - key: Strict-Transport-Security
+                  value: max-age=31536000; includeSubDomains
+                - key: X-Content-Type-Options
+                  value: nosniff
+                - key: Referrer-Policy
+                  value: no-referrer
+                - key: X-Frame-Options
+                  value: DENY
+                - key: Content-Security-Policy
+                  value: "default-src 'self'; script-src 'self'; connect-src 'self' https://*.sslip.io https://${ApiHost} https://api.virada.heloisanogueira.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        - ApiHost: !If
+            - UseCustomApiHost
+            - !Ref CustomApiHost
+            - !Join
+              - ''
+              - - !Select [0, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+                - '-'
+                - !Select [1, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+                - '-'
+                - !Select [2, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+                - '-'
+                - !Select [3, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+                - .sslip.io
+      Tags:
+        - Key: Project
+          Value: nortly-vestibular
+
+  WebBranch:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: !GetAtt WebApp.AppId
+      BranchName: main
+      EnableAutoBuild: false
+      Stage: PRODUCTION
+      Framework: React
+
+  RegionParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/aws-region
+      Type: String
+      Value: !Ref AWS::Region
+      Description: Region of this stack.
+
+  ApiHostParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/api-host
+      Type: String
+      Description: Hostname Caddy serves and Amplify proxies to.
+      Value: !If
+        - UseCustomApiHost
+        - !Ref CustomApiHost
+        - !Join
+          - ''
+          - - !Select [0, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+            - '-'
+            - !Select [1, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+            - '-'
+            - !Select [2, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+            - '-'
+            - !Select [3, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+            - .sslip.io
+
+  AppUrlParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/app-url
+      Type: String
+      Value: !If
+        - UseCustomWebOrigin
+        - !Ref CustomWebOrigin
+        - !Sub 'https://main.${WebApp}.amplifyapp.com'
+
+  CorsParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/cors-origins
+      Type: String
+      Value: !Join
+        - ','
+        - - !If
+            - UseCustomWebOrigin
+            - !Ref CustomWebOrigin
+            - !Sub 'https://main.${WebApp}.amplifyapp.com'
+          - !Sub 'https://main.${WebApp}.amplifyapp.com'
+          - !Ref ExtraCorsOrigin
+
+  InstanceIdParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/instance-id
+      Type: String
+      Value: !Ref Instance
+
+  RepositoryUriParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/ecr-repository-uri
+      Type: String
+      Value: !GetAtt Repository.RepositoryUri
+
+  AmplifyAppParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/amplify-app-id
+      Type: String
+      Value: !GetAtt WebApp.AppId
+
+  BackupBucketParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/backup-bucket
+      Type: String
+      Value: !Ref BackupBucket
+
+  CpuArchParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/cpu-arch
+      Type: String
+      Value: !If [Arm, arm64, amd64]
+
+  ElasticIpParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly-vestibular/config/elastic-ip
+      Type: String
+      Value: !Ref ElasticIp
+
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Condition: HasAlertEmail
+    Properties:
+      Budget:
+        BudgetName: nortly-vestibular-monthly
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 25
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+        - Notification:
+            NotificationType: FORECASTED
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+
+Outputs:
+  SiteUrl:
+    Description: Abra este endereco depois do primeiro deploy.
+    Value: !Sub 'https://main.${WebApp}.amplifyapp.com'
+  ApiUrl:
+    Description: HTTPS da API. O navegador fala com o Amplify, que encaminha /api para ca.
+    Value: !Sub
+      - https://${ApiHost}
+      - ApiHost: !If
+          - UseCustomApiHost
+          - !Ref CustomApiHost
+          - !Join
+            - ''
+            - - !Select [0, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+              - '-'
+              - !Select [1, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+              - '-'
+              - !Select [2, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+              - '-'
+              - !Select [3, !Split ['.', !GetAtt ElasticIp.PublicIp]]
+              - .sslip.io
+  ElasticIp:
+    Description: IP fixo. Use num registro A se nao quiser CNAME para o sslip.io.
+    Value: !Ref ElasticIp
+  DeployRoleArn:
+    Description: Valor da variavel AWS_DEPLOY_ROLE_ARN no GitHub.
+    Value: !GetAtt DeployRole.Arn
+  InstanceId:
+    Value: !Ref Instance
+  AmplifyAppId:
+    Value: !GetAtt WebApp.AppId
+  BackupBucket:
+    Value: !Ref BackupBucket
+  GitHubSetup:
+    Description: Comandos para o computador, na pasta do repositorio.
+    Value: !Sub 'gh variable set AWS_DEPLOY_ROLE_ARN --body "${DeployRole.Arn}" && gh variable set AWS_REGION --body "${AWS::Region}"'
