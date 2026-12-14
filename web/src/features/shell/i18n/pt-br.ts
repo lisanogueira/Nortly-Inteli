@@ -3,6 +3,7 @@ export const shellPtBr = {
     label: 'Menu',
     trail: 'Trilha',
     writing: 'Redação',
+    projeto: 'Dinâmica',
     edital: 'Documentos',
     progress: 'Progresso',
     album: 'Álbum',

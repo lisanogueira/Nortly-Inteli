@@ -11,6 +11,7 @@ import { planPtBr } from '@/features/plan/i18n/pt-br';
 import { profilePtBr } from '@/features/profile/i18n/pt-br';
 import { progressPtBr } from '@/features/progress/i18n/pt-br';
 import { rankingPtBr } from '@/features/ranking/i18n/pt-br';
+import { projectLabPtBr } from '@/features/project-lab/i18n/pt-br';
 import { simuladoPtBr } from '@/features/simulado/i18n/pt-br';
 import { shellPtBr } from '@/features/shell/i18n/pt-br';
 import { taskPtBr } from '@/features/task/i18n/pt-br';
@@ -38,6 +39,7 @@ export const appResources = {
     states: statesPtBr,
     writingLab: writingLabPtBr,
     edital: editalPtBr,
+    projectLab: projectLabPtBr,
     simulado: simuladoPtBr,
   },
 } as const;

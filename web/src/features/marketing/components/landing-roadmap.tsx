@@ -17,7 +17,7 @@ const phases = [
       { key: 'roadmap.phases.integral.items.writing', available: true },
       { key: 'roadmap.phases.integral.items.documentos', available: true },
       { key: 'roadmap.phases.integral.items.portfolio', available: false },
-      { key: 'roadmap.phases.integral.items.project', available: false },
+      { key: 'roadmap.phases.integral.items.project', available: true },
     ],
   },
   {

@@ -39,6 +39,8 @@ import { Route as AppPerfilPrivacidadeRouteImport } from './../routes/_app/perfi
 import { Route as AppPessoasPersonIdRouteImport } from './../routes/_app/pessoas.$personId'
 import { Route as AppPlanoIndexRouteImport } from './../routes/_app/plano.index'
 import { Route as AppPlanoPagamentoRouteImport } from './../routes/_app/plano.pagamento'
+import { Route as AppProjetoIndexRouteImport } from './../routes/_app/projeto.index'
+import { Route as AppProjetoChallengeIdRouteImport } from './../routes/_app/projeto.$challengeId'
 import { Route as AppRedacaoIndexRouteImport } from './../routes/_app/redacao.index'
 import { Route as AppRedacaoEssayIdRouteImport } from './../routes/_app/redacao.$essayId'
 import { Route as AppSalasRoomIdRouteImport } from './../routes/_app/salas.$roomId'
@@ -198,6 +200,16 @@ const AppPlanoPagamentoRoute = AppPlanoPagamentoRouteImport.update({
   path: '/plano/pagamento',
   getParentRoute: () => AppRoute,
 } as any)
+const AppProjetoIndexRoute = AppProjetoIndexRouteImport.update({
+  id: '/projeto/',
+  path: '/projeto/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProjetoChallengeIdRoute = AppProjetoChallengeIdRouteImport.update({
+  id: '/projeto/$challengeId',
+  path: '/projeto/$challengeId',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRedacaoIndexRoute = AppRedacaoIndexRouteImport.update({
   id: '/redacao/',
   path: '/redacao/',
@@ -270,6 +282,7 @@ export interface FileRoutesByFullPath {
   '/perfil/privacidade': typeof AppPerfilPrivacidadeRoute
   '/pessoas/$personId': typeof AppPessoasPersonIdRoute
   '/plano/pagamento': typeof AppPlanoPagamentoRoute
+  '/projeto/$challengeId': typeof AppProjetoChallengeIdRoute
   '/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/salas/$roomId': typeof AppSalasRoomIdRoute
   '/simulado/$attemptId': typeof AppSimuladoAttemptIdRoute
@@ -279,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/ia/': typeof AppIaIndexRoute
   '/perfil/': typeof AppPerfilIndexRoute
   '/plano/': typeof AppPlanoIndexRoute
+  '/projeto/': typeof AppProjetoIndexRoute
   '/redacao/': typeof AppRedacaoIndexRoute
   '/simulado/': typeof AppSimuladoIndexRoute
   '/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
@@ -310,6 +324,7 @@ export interface FileRoutesByTo {
   '/perfil/privacidade': typeof AppPerfilPrivacidadeRoute
   '/pessoas/$personId': typeof AppPessoasPersonIdRoute
   '/plano/pagamento': typeof AppPlanoPagamentoRoute
+  '/projeto/$challengeId': typeof AppProjetoChallengeIdRoute
   '/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/salas/$roomId': typeof AppSalasRoomIdRoute
   '/simulado/$attemptId': typeof AppSimuladoAttemptIdRoute
@@ -319,6 +334,7 @@ export interface FileRoutesByTo {
   '/ia': typeof AppIaIndexRoute
   '/perfil': typeof AppPerfilIndexRoute
   '/plano': typeof AppPlanoIndexRoute
+  '/projeto': typeof AppProjetoIndexRoute
   '/redacao': typeof AppRedacaoIndexRoute
   '/simulado': typeof AppSimuladoIndexRoute
   '/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
@@ -352,6 +368,7 @@ export interface FileRoutesById {
   '/_app/perfil/privacidade': typeof AppPerfilPrivacidadeRoute
   '/_app/pessoas/$personId': typeof AppPessoasPersonIdRoute
   '/_app/plano/pagamento': typeof AppPlanoPagamentoRoute
+  '/_app/projeto/$challengeId': typeof AppProjetoChallengeIdRoute
   '/_app/redacao/$essayId': typeof AppRedacaoEssayIdRoute
   '/_app/salas/$roomId': typeof AppSalasRoomIdRoute
   '/_app/simulado/$attemptId': typeof AppSimuladoAttemptIdRoute
@@ -361,6 +378,7 @@ export interface FileRoutesById {
   '/_app/ia/': typeof AppIaIndexRoute
   '/_app/perfil/': typeof AppPerfilIndexRoute
   '/_app/plano/': typeof AppPlanoIndexRoute
+  '/_app/projeto/': typeof AppProjetoIndexRoute
   '/_app/redacao/': typeof AppRedacaoIndexRoute
   '/_app/simulado/': typeof AppSimuladoIndexRoute
   '/_app/ia/curriculo/resultado': typeof AppIaCurriculoResultadoRoute
@@ -394,6 +412,7 @@ export interface FileRouteTypes {
     | '/perfil/privacidade'
     | '/pessoas/$personId'
     | '/plano/pagamento'
+    | '/projeto/$challengeId'
     | '/redacao/$essayId'
     | '/salas/$roomId'
     | '/simulado/$attemptId'
@@ -403,6 +422,7 @@ export interface FileRouteTypes {
     | '/ia/'
     | '/perfil/'
     | '/plano/'
+    | '/projeto/'
     | '/redacao/'
     | '/simulado/'
     | '/ia/curriculo/resultado'
@@ -434,6 +454,7 @@ export interface FileRouteTypes {
     | '/perfil/privacidade'
     | '/pessoas/$personId'
     | '/plano/pagamento'
+    | '/projeto/$challengeId'
     | '/redacao/$essayId'
     | '/salas/$roomId'
     | '/simulado/$attemptId'
@@ -443,6 +464,7 @@ export interface FileRouteTypes {
     | '/ia'
     | '/perfil'
     | '/plano'
+    | '/projeto'
     | '/redacao'
     | '/simulado'
     | '/ia/curriculo/resultado'
@@ -475,6 +497,7 @@ export interface FileRouteTypes {
     | '/_app/perfil/privacidade'
     | '/_app/pessoas/$personId'
     | '/_app/plano/pagamento'
+    | '/_app/projeto/$challengeId'
     | '/_app/redacao/$essayId'
     | '/_app/salas/$roomId'
     | '/_app/simulado/$attemptId'
@@ -484,6 +507,7 @@ export interface FileRouteTypes {
     | '/_app/ia/'
     | '/_app/perfil/'
     | '/_app/plano/'
+    | '/_app/projeto/'
     | '/_app/redacao/'
     | '/_app/simulado/'
     | '/_app/ia/curriculo/resultado'
@@ -715,6 +739,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPlanoPagamentoRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/projeto/': {
+      id: '/_app/projeto/'
+      path: '/projeto'
+      fullPath: '/projeto/'
+      preLoaderRoute: typeof AppProjetoIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/projeto/$challengeId': {
+      id: '/_app/projeto/$challengeId'
+      path: '/projeto/$challengeId'
+      fullPath: '/projeto/$challengeId'
+      preLoaderRoute: typeof AppProjetoChallengeIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/redacao/': {
       id: '/_app/redacao/'
       path: '/redacao'
@@ -798,6 +836,7 @@ interface AppRouteChildren {
   AppPerfilPrivacidadeRoute: typeof AppPerfilPrivacidadeRoute
   AppPessoasPersonIdRoute: typeof AppPessoasPersonIdRoute
   AppPlanoPagamentoRoute: typeof AppPlanoPagamentoRoute
+  AppProjetoChallengeIdRoute: typeof AppProjetoChallengeIdRoute
   AppRedacaoEssayIdRoute: typeof AppRedacaoEssayIdRoute
   AppSalasRoomIdRoute: typeof AppSalasRoomIdRoute
   AppSimuladoAttemptIdRoute: typeof AppSimuladoAttemptIdRoute
@@ -807,6 +846,7 @@ interface AppRouteChildren {
   AppIaIndexRoute: typeof AppIaIndexRoute
   AppPerfilIndexRoute: typeof AppPerfilIndexRoute
   AppPlanoIndexRoute: typeof AppPlanoIndexRoute
+  AppProjetoIndexRoute: typeof AppProjetoIndexRoute
   AppRedacaoIndexRoute: typeof AppRedacaoIndexRoute
   AppSimuladoIndexRoute: typeof AppSimuladoIndexRoute
   AppIaCurriculoResultadoRoute: typeof AppIaCurriculoResultadoRoute
@@ -830,6 +870,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPerfilPrivacidadeRoute: AppPerfilPrivacidadeRoute,
   AppPessoasPersonIdRoute: AppPessoasPersonIdRoute,
   AppPlanoPagamentoRoute: AppPlanoPagamentoRoute,
+  AppProjetoChallengeIdRoute: AppProjetoChallengeIdRoute,
   AppRedacaoEssayIdRoute: AppRedacaoEssayIdRoute,
   AppSalasRoomIdRoute: AppSalasRoomIdRoute,
   AppSimuladoAttemptIdRoute: AppSimuladoAttemptIdRoute,
@@ -839,6 +880,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppIaIndexRoute: AppIaIndexRoute,
   AppPerfilIndexRoute: AppPerfilIndexRoute,
   AppPlanoIndexRoute: AppPlanoIndexRoute,
+  AppProjetoIndexRoute: AppProjetoIndexRoute,
   AppRedacaoIndexRoute: AppRedacaoIndexRoute,
   AppSimuladoIndexRoute: AppSimuladoIndexRoute,
   AppIaCurriculoResultadoRoute: AppIaCurriculoResultadoRoute,

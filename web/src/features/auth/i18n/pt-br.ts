@@ -1,7 +1,7 @@
 export const authPtBr = {
   hero: {
-    title: 'Aprenda tecnologia um passo por dia.',
-    lead: 'Trilhas curtas, um quiz rápido ao fim de cada tarefa e uma comunidade que estuda junto. Grátis para começar.',
+    title: 'Prepare-se para o Inteli um passo por dia.',
+    lead: 'Trilhas dos três eixos do vestibular, simulado de quatro blocos, Writing Lab e treino da dinâmica em grupo. Grátis para começar. Plataforma independente, sem vínculo oficial com o Inteli.',
     footnote: 'Funciona no navegador e no app.',
   },
   oauth: {

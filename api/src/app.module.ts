@@ -24,6 +24,7 @@ import { NotificationsModule } from './notifications';
 import { OnboardingModule } from './onboarding';
 import { ProfileModule } from './profile';
 import { ProgressModule } from './progress';
+import { ProjectLabModule } from './project-lab';
 import { RankingModule } from './ranking';
 import { RoomsModule } from './rooms';
 import { SettingsModule } from './settings';
@@ -51,6 +52,7 @@ import { WritingLabModule } from './writing-lab';
     BillingModule,
     AiToolsModule,
     WritingLabModule,
+    ProjectLabModule,
     SimuladoModule,
     AuthModule,
     ContentModule,

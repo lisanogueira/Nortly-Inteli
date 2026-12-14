@@ -25,18 +25,21 @@ export const profilePtBr = {
     introLink: 'Privacidade e dados',
     situationLabel: 'Sua situação hoje',
     situations: {
-      studying: { title: 'Estou estudando', description: 'Faculdade, curso técnico ou bootcamp' },
+      studying: {
+        title: 'Estou no último ano do ensino médio',
+        description: 'Vou concorrer como candidato(a) regular',
+      },
       'other-area': {
-        title: 'Trabalho em outra área',
-        description: 'Quero migrar para tecnologia',
+        title: 'Ainda não termino o ensino médio neste ciclo',
+        description: 'Quero treinar como treineiro(a)',
       },
       restarting: {
-        title: 'Estou recomeçando',
-        description: 'Parei por um tempo e quero voltar a estudar',
+        title: 'Já terminei o ensino médio',
+        description: 'Estou me dedicando ao vestibular',
       },
       'first-contact': {
-        title: 'Nunca estudei a área',
-        description: 'Quero entender se tecnologia é para mim',
+        title: 'Estou em outra faculdade',
+        description: 'Quero mudar para o Inteli',
       },
     },
     jobTitle: 'Escola ou ocupação',

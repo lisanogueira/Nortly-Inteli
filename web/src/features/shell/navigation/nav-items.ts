@@ -1,7 +1,15 @@
 import type { IconName } from '@/shared/ui/icon-registry';
 
 export type NavKey =
-  'trail' | 'simulado' | 'writing' | 'edital' | 'progress' | 'album' | 'community' | 'profile';
+  | 'trail'
+  | 'simulado'
+  | 'writing'
+  | 'projeto'
+  | 'edital'
+  | 'progress'
+  | 'album'
+  | 'community'
+  | 'profile';
 
 export interface NavItem {
   key: NavKey;
@@ -9,6 +17,7 @@ export interface NavItem {
     | '/'
     | '/simulado'
     | '/redacao'
+    | '/projeto'
     | '/edital'
     | '/progresso'
     | '/album'
@@ -40,6 +49,12 @@ export const navItems: NavItem[] = [
     to: '/redacao',
     icon: 'edit',
     matches: (pathname) => pathname.startsWith('/redacao'),
+  },
+  {
+    key: 'projeto',
+    to: '/projeto',
+    icon: 'users',
+    matches: (pathname) => pathname.startsWith('/projeto'),
   },
   {
     key: 'edital',
