@@ -73,4 +73,4 @@ Fonte: `design-source/docs/cobertura-mvp.txt` e as regras v2 do produto. Login s
 
 ## Cabeçalhos de segurança
 
-`amplify.yml` define `frontend.customHeaders` (HSTS, nosniff, Referrer-Policy, X-Frame-Options, CSP); o admin usa o mesmo conjunto, documentado em `docs/admin-deploy.md`. O CSP não aceita script inline (o tema inicial vem de `public/theme-init.js`). Revalide o CSP no navegador após o deploy e ao adicionar origem externa (fonte, imagem, API).
+`amplify.yml` (na raiz do repositório, formato monorepo com `appRoot: web`) define `frontend.customHeaders` (HSTS, nosniff, Referrer-Policy, X-Frame-Options, CSP); o admin usa o mesmo conjunto, documentado em `docs/admin-deploy.md`. O CSP não aceita script inline (o tema inicial vem de `public/theme-init.js`). Revalide o CSP no navegador após o deploy e ao adicionar origem externa (fonte, imagem, API).

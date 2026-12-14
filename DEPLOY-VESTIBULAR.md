@@ -47,15 +47,9 @@ Depois da primeira vez, para atualizar o código rode `npm ci` (em api e em web)
 O `.env.example` já vem com um JWT_SECRET de desenvolvimento (ele precisa ter pelo menos 32 caracteres).
 Em produção, gere outro, por exemplo com `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
 
-## Produção (mesmo desenho do Nortly)
+## Produção
 
-1. Crie um banco Postgres novo (não reaproveite o do nortly.com.br).
-2. API: o mesmo Docker + Caddy do Nortly, com o domínio `api.virada.heloisanogueira.com` (ou o subdomínio que você escolher).
-   No `.env`: `DATABASE_URL`, `JWT_SECRET` novo, a origem do web nas variáveis de CORS e cookies, e
-   `npx prisma migrate deploy` + `npm run db:seed:catalog` (só o catálogo, sem os usuários de demo).
-3. Revisão por IA: `RESUME_ANALYZER=bedrock` e `RESUME_MODEL_ID=<modelo Claude no Bedrock>`. Sem isso, o Writing Lab usa a revisão heurística (gratuita, mais simples).
-4. Web: um app novo no Amplify apontando para a pasta `web`, com o domínio `virada.heloisanogueira.com` e a URL da API nas variáveis de ambiente.
-5. DNS: dois registros CNAME no domínio heloisanogueira.com (web → Amplify, api → servidor).
+O passo a passo completo está em [DEPLOY-AWS.md](DEPLOY-AWS.md). O web fica no Amplify e a API, com o Postgres, numa EC2 com Docker. Todo push na `main` publica sozinho.
 
 ## Estado dos testes
 
