@@ -30,3 +30,13 @@ export function gradeQuiz(
   }
   return { correctCount, total: questions.length };
 }
+
+const passingShare = 2 / 3;
+
+export function passingScoreFor(total: number): number {
+  return Math.max(1, Math.ceil(total * passingShare - 1e-9));
+}
+
+export function isPassing(score: QuizScore): boolean {
+  return score.correctCount >= passingScoreFor(score.total);
+}

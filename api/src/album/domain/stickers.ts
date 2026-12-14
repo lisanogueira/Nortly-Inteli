@@ -81,6 +81,20 @@ const rules: Record<StickerId, (facts: StickerFacts) => boolean> = {
   'trail-complete': (facts) => facts.completedTrail,
 };
 
+const progressStickers: readonly StickerId[] = [
+  'first-task',
+  'stage-closed',
+  'with-mentor',
+  'trail-complete',
+];
+
+export function revokedBy(facts: StickerFacts, unlocked: readonly string[]): StickerId[] {
+  const stale: StickerId[] = [];
+  if (!facts.completedTask) stale.push(...progressStickers);
+  if (!facts.perfectQuiz) stale.push('first-try');
+  return stickerIds.filter((id) => stale.includes(id) && unlocked.includes(id));
+}
+
 export function isStickerId(value: string): value is StickerId {
   return stickerIds.some((id) => id === value);
 }

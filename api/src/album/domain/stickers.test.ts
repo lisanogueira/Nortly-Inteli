@@ -1,5 +1,6 @@
 import {
   isStickerId,
+  revokedBy,
   stickerGroups,
   stickerIds,
   unlockedBy,
@@ -62,4 +63,13 @@ it('keeps the streak stickers below their thresholds', () => {
 it('recognizes sticker ids', () => {
   expect(isStickerId('welcome')).toBe(true);
   expect(isStickerId('xyz')).toBe(false);
+});
+
+it('takes back progress stickers when no quiz really passed', () => {
+  expect(revokedBy(none, ['welcome', 'first-task', 'stage-closed'])).toEqual([
+    'first-task',
+    'stage-closed',
+  ]);
+  expect(revokedBy({ ...none, completedTask: true }, ['first-task', 'stage-closed'])).toEqual([]);
+  expect(revokedBy({ ...none, completedTask: true }, ['first-try'])).toEqual(['first-try']);
 });

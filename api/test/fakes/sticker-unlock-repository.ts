@@ -28,6 +28,11 @@ export class FakeStickerUnlockRepository implements StickerUnlockRepository {
     return Promise.resolve();
   }
 
+  removeMany(_tx: unknown, userId: string, stickerIds: string[]): Promise<void> {
+    for (const stickerId of stickerIds) this.rows.delete(this.key(userId, stickerId));
+    return Promise.resolve();
+  }
+
   markSeen(_tx: unknown, userId: string, stickerId: string, seenAt: Date): Promise<void> {
     const row = this.rows.get(this.key(userId, stickerId));
     if (row?.seenAt === null) row.seenAt = seenAt;

@@ -146,7 +146,6 @@ export function createSocialSeedKit(tx: Tx, kit: SeedKit): SocialSeedKit {
     users,
     trails,
     studyDays,
-    ledger,
     new PrismaStickerUnlockRepository(),
     new LiveCommunityFacts(new RoomFacts(rooms, presences, moderation), publisher),
     new MeteredAiUsageFacts(

@@ -56,3 +56,8 @@ it('merges attempts of tasks with the same lineage', () => {
   const progress = summarizeAttempts([attempt(1, 0, 'L1'), attempt(3, 1, 'L1')]).get('L1');
   expect(progress).toEqual({ passed: true, perfect: true, failedLastAttempt: false });
 });
+
+it('does not count an old pass that falls short of two thirds of the quiz', () => {
+  const weak = { ...attempt(2, 1), total: 5, passed: true };
+  expect(summarizeAttempts([weak]).get('t1')).toMatchObject({ passed: false });
+});

@@ -1,5 +1,5 @@
 import { answersFor, testQuiz } from '../../../test/catalog-data';
-import { gradeQuiz } from './quiz';
+import { gradeQuiz, isPassing, passingScoreFor } from './quiz';
 
 const questions = testQuiz('be-t1');
 
@@ -32,4 +32,10 @@ it('refuses an option that belongs to another question', () => {
   if (!second || !third) throw new Error('fixture');
   const crossed = { questionId: 'be-t1-q1', optionId: 'be-t1-q2-o1' };
   expect(gradeQuiz(questions, [crossed, second, third])).toBeNull();
+});
+
+it('asks for two thirds of the questions to pass', () => {
+  expect([3, 4, 5, 6].map(passingScoreFor)).toEqual([2, 3, 4, 4]);
+  expect(isPassing({ correctCount: 2, total: 5 })).toBe(false);
+  expect(isPassing({ correctCount: 4, total: 5 })).toBe(true);
 });

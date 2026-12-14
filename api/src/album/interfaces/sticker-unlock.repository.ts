@@ -9,6 +9,7 @@ export interface StickerUnlockRecord {
 export interface StickerUnlockRepository {
   list(tx: Tx, userId: string): Promise<StickerUnlockRecord[]>;
   insertMany(tx: Tx, userId: string, stickerIds: string[], unlockedAt: Date): Promise<void>;
+  removeMany(tx: Tx, userId: string, stickerIds: string[]): Promise<void>;
   markSeen(tx: Tx, userId: string, stickerId: string, seenAt: Date): Promise<void>;
 }
 

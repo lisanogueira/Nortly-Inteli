@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { NotFoundError } from '../../common/app-error';
-import { productRules } from '../../config/product-rules';
 import { CONTENT_REPOSITORY, type ContentRepository } from '../../content';
 import { DatabaseService } from '../../database/database.service';
+import { passingScoreFor } from '../domain/quiz';
 import type { TaskDetail } from '../dtos/task.dto';
 import { requireOpenTask } from '../task-access';
 import { Trails } from '../trails';
@@ -33,7 +33,7 @@ export class GetTaskUseCase {
         reading: task.reading,
         mentorName: task.mentorName,
         status: entry.status,
-        passingScore: productRules.quizPassingScore,
+        passingScore: passingScoreFor(task.questions.length),
         questions: task.questions.map((question) => ({
           id: question.id,
           prompt: question.prompt,

@@ -21,6 +21,10 @@ export class PrismaStickerUnlockRepository implements StickerUnlockRepository {
     });
   }
 
+  async removeMany(tx: Tx, userId: string, stickerIds: string[]): Promise<void> {
+    await tx.stickerUnlock.deleteMany({ where: { userId, stickerId: { in: stickerIds } } });
+  }
+
   async markSeen(tx: Tx, userId: string, stickerId: string, seenAt: Date): Promise<void> {
     await tx.stickerUnlock.updateMany({
       where: { userId, stickerId, seenAt: null },

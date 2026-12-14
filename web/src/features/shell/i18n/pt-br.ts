@@ -67,7 +67,7 @@ export const shellPtBr = {
       },
       path: {
         title: 'Seu caminho',
-        body: 'Cada bolinha é uma tarefa curta. Comece pela destacada: leia o conteúdo e acerte 2 de 3 perguntas do mini quiz para concluir.',
+        body: 'Cada bolinha é uma tarefa curta. Comece pela destacada: leia o conteúdo e acerte pelo menos dois terços das perguntas do mini quiz para concluir.',
       },
       stats: {
         title: 'Streak e XP',

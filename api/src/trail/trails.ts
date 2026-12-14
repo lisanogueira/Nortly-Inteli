@@ -30,6 +30,7 @@ export type TrailState = TrailStateOf<StageOutline>;
 export interface TrailAchievements {
   completedTrail: boolean;
   completedMentorTask: boolean;
+  closedStage: boolean;
 }
 
 export interface LoadedTrail {
@@ -80,6 +81,7 @@ export class Trails {
       .map((career) => buildTrailState(career, progress));
     return {
       completedTrail: states.some((state) => state.completed),
+      closedStage: states.some((state) => state.stages.some((stage) => stage.done)),
       completedMentorTask: states.some((state) =>
         state.stages.some((stage) =>
           stage.tasks.some((task) => task.status === 'done' && task.task.mentorId !== null),

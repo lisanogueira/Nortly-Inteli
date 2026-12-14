@@ -8,7 +8,7 @@ import { DatabaseService } from '../../database/database.service';
 import { retryOnUniqueViolation } from '../../database/retry-unique-violation';
 import type { Tx } from '../../database/tx';
 import { StudyDays, XpLedger } from '../../progress';
-import { gradeQuiz } from '../domain/quiz';
+import { gradeQuiz, isPassing, passingScoreFor } from '../domain/quiz';
 import type { QuizAnswer, QuizResult } from '../dtos/task.dto';
 import {
   TASK_ATTEMPT_REPOSITORY,
@@ -54,7 +54,7 @@ export class CompleteTaskUseCase {
     if (!task) throw new NotFoundError('Task not found', 'task_not_found');
     const score = gradeQuiz(task.questions, answers);
     if (!score) throw new UnprocessableError('invalid_answers', 'Answers do not match the quiz');
-    const passed = score.correctCount >= productRules.quizPassingScore;
+    const passed = isPassing(score);
     const levelBefore = (await this.ledger.totals(tx, userId, now)).level.level;
     await this.attempts.create(tx, {
       id: newId(),
@@ -76,7 +76,7 @@ export class CompleteTaskUseCase {
       passed,
       correctCount: score.correctCount,
       total: score.total,
-      passingScore: productRules.quizPassingScore,
+      passingScore: passingScoreFor(score.total),
       xpEarned: rewards.granted ? task.xp : 0,
       bonusXp: rewards.bonusXp,
       streakCounted: rewards.streakCounted,

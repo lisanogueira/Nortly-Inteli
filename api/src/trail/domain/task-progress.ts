@@ -1,3 +1,5 @@
+import { isPassing } from './quiz';
+
 export interface AttemptFact {
   lineageId: string;
   correctCount: number;
@@ -13,13 +15,13 @@ export interface TaskProgress {
 }
 
 function summarize(attempts: AttemptFact[]): TaskProgress {
-  const passedAttempts = attempts.filter((attempt) => attempt.passed);
+  const passedAttempts = attempts.filter((attempt) => attempt.passed && isPassing(attempt));
   const last = attempts.at(-1);
   const passed = passedAttempts.length > 0;
   return {
     passed,
     perfect: passedAttempts.some((attempt) => attempt.correctCount === attempt.total),
-    failedLastAttempt: !passed && last !== undefined && !last.passed,
+    failedLastAttempt: !passed && last !== undefined,
   };
 }
 

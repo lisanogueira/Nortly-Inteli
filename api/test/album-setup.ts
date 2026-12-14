@@ -30,7 +30,6 @@ export function albumKit(onboardingCompletedAt: Date | null = new Date('2026-10-
     users,
     kit.trails,
     studyDays,
-    ledger,
     unlocks,
     { factsOf: () => Promise.resolve(community.facts) },
     { factsOf: () => Promise.resolve(ai.facts) },
