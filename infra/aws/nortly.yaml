@@ -1,0 +1,419 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Nortly (vestibular Inteli) - API NestJS + Postgres + Caddy numa EC2 ARM com Docker Compose,
+  imagens no ECR, uploads e backups no S3, configuracao no SSM Parameter Store, deploy pelo
+  GitHub Actions via OIDC + SSM (sem SSH e sem chave de acesso guardada) e alerta de custo.
+  O front fica no Amplify (conectado ao GitHub pelo console).
+
+Parameters:
+  GitHubRepository:
+    Type: String
+    Default: lisanogueira/nortly-inteli
+    Description: dono/repositorio que pode fazer deploy
+  GitHubBranch:
+    Type: String
+    Default: main
+  CreateGitHubOidcProvider:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: Use false se a conta ja tem o provedor OIDC token.actions.githubusercontent.com
+  AppDomain:
+    Type: String
+    Default: nortly.heloisanogueira.com
+    Description: Dominio do web (Amplify)
+  ApiDomain:
+    Type: String
+    Default: api.nortly.heloisanogueira.com
+    Description: Dominio da API (aponte um registro A para o IP elastico)
+  InstanceType:
+    Type: String
+    Default: t4g.small
+    AllowedValues: [t4g.micro, t4g.small, t4g.medium]
+    Description: ARM/Graviton. t4g.small (2 GB) cabe API + Postgres com folga.
+  RootVolumeGiB:
+    Type: Number
+    Default: 20
+    MinValue: 10
+  BedrockRegion:
+    Type: String
+    Default: us-east-1
+  BedrockModelId:
+    Type: String
+    Default: us.anthropic.claude-haiku-4-5-20251001-v1:0
+    Description: Perfil de inferencia do Bedrock usado no Writing Lab (ex. us.amazon.nova-pro-v1:0 como reserva)
+  BudgetEmail:
+    Type: String
+    Description: E-mail que recebe os alertas de custo
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 25
+  AmiId:
+    Type: AWS::EC2::Image::Id
+    Description: >-
+      AMI Amazon Linux 2023 ARM64. Passe um id fixo (o guia mostra como pegar o mais novo):
+      com o id fixo, atualizar a stack nao recria a instancia nem o banco.
+
+Conditions:
+  CreateOidc: !Equals [!Ref CreateGitHubOidcProvider, 'true']
+
+Resources:
+  # ---------- Registro de imagens ----------
+  ApiRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Sub '${AWS::StackName}-api'
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      ImageTagMutability: MUTABLE
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {"rules":[{"rulePriority":1,"description":"guarda as 10 imagens mais novas",
+            "selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},
+            "action":{"type":"expire"}}]}
+
+  # ---------- S3 ----------
+  UploadsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      OwnershipControls:
+        Rules: [{ ObjectOwnership: BucketOwnerEnforced }]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: false
+        RestrictPublicBuckets: false
+
+  UploadsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref UploadsBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AvataresPublicos
+            Effect: Allow
+            Principal: '*'
+            Action: s3:GetObject
+            Resource: !Sub '${UploadsBucket.Arn}/avatars/*'
+          - Sid: SoHttps
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt UploadsBucket.Arn, !Sub '${UploadsBucket.Arn}/*']
+            Condition: { Bool: { 'aws:SecureTransport': 'false' } }
+
+  OpsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      OwnershipControls:
+        Rules: [{ ObjectOwnership: BucketOwnerEnforced }]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: backups-30-dias
+            Status: Enabled
+            Prefix: backups/
+            ExpirationInDays: 30
+          - Id: releases-14-dias
+            Status: Enabled
+            Prefix: releases/
+            ExpirationInDays: 14
+
+  # ---------- Logs ----------
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/${AWS::StackName}/api'
+      RetentionInDays: 14
+
+  # ---------- Configuracao (nao secreta) ----------
+  # Os segredos (JWT_SECRET, ADMIN_MFA_ENCRYPTION_KEY, POSTGRES_PASSWORD) sao gerados pela
+  # propria instancia no primeiro boot como SecureString em /nortly/secrets/*.
+  ParamApiDomain:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/config/API_DOMAIN, Type: String, Value: !Ref ApiDomain }
+  ParamOpsBucket:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/config/OPS_BUCKET, Type: String, Value: !Ref OpsBucket }
+  ParamNodeEnv:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/NODE_ENV, Type: String, Value: production }
+  ParamPort:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/PORT, Type: String, Value: '3333' }
+  ParamAppUrl:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/APP_URL, Type: String, Value: !Sub 'https://${AppDomain}' }
+  ParamCors:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/CORS_ORIGIN, Type: String, Value: !Sub 'https://${AppDomain}' }
+  ParamAdminUrl:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/ADMIN_URL, Type: String, Value: !Sub 'https://admin.${AppDomain}' }
+  ParamCookieSecure:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/AUTH_COOKIE_SECURE, Type: String, Value: 'true' }
+  ParamS3Endpoint:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/S3_ENDPOINT, Type: String, Value: !Sub 'https://s3.${AWS::Region}.amazonaws.com' }
+  ParamS3Region:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/S3_REGION, Type: String, Value: !Ref AWS::Region }
+  ParamS3Bucket:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/S3_BUCKET, Type: String, Value: !Ref UploadsBucket }
+  ParamS3PathStyle:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/S3_FORCE_PATH_STYLE, Type: String, Value: 'false' }
+  ParamStorageUrl:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /nortly/env/STORAGE_PUBLIC_URL
+      Type: String
+      Value: !Sub 'https://${UploadsBucket.RegionalDomainName}'
+  ParamAnalyzer:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/RESUME_ANALYZER, Type: String, Value: bedrock }
+  ParamBedrockRegion:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/BEDROCK_REGION, Type: String, Value: !Ref BedrockRegion }
+  ParamModel:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/RESUME_MODEL_ID, Type: String, Value: !Ref BedrockModelId }
+  ParamLogLevel:
+    Type: AWS::SSM::Parameter
+    Properties: { Name: /nortly/env/LOG_LEVEL, Type: String, Value: info }
+
+  # ---------- IAM da instancia ----------
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+        - arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly
+      Policies:
+        - PolicyName: nortly-api
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject, s3:DeleteObject]
+                Resource: !Sub '${UploadsBucket.Arn}/*'
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource: !Sub '${OpsBucket.Arn}/*'
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt OpsBucket.Arn
+              - Effect: Allow
+                Action: [ssm:GetParameter, ssm:GetParameters, ssm:GetParametersByPath, ssm:PutParameter]
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/nortly/*'
+              - Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/*'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/*'
+              - Effect: Allow
+                Action: [aws-marketplace:ViewSubscriptions, aws-marketplace:Subscribe]
+                Resource: '*'
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub '${ApiLogGroup.Arn}:*'
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref InstanceRole]
+
+  # ---------- Rede ----------
+  ApiSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Nortly API - so HTTP/HTTPS (sem SSH, acesso pelo Session Manager)
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0 }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
+        - { IpProtocol: udp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: '::/0' }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: '::/0' }
+
+  # ---------- Servidor ----------
+  LaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        MetadataOptions:
+          HttpTokens: required
+          HttpPutResponseHopLimit: 2  # containers precisam alcancar o IMDS para usar o papel
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs: { VolumeSize: !Ref RootVolumeGiB, VolumeType: gp3, Encrypted: true, DeleteOnTermination: false }
+
+  ApiInstance:
+    Type: AWS::EC2::Instance
+    CreationPolicy:
+      ResourceSignal: { Timeout: PT15M }
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref InstanceProfile
+      SecurityGroupIds: [!GetAtt ApiSecurityGroup.GroupId]
+      LaunchTemplate:
+        LaunchTemplateId: !Ref LaunchTemplate
+        Version: !GetAtt LaunchTemplate.LatestVersionNumber
+      Tags:
+        - { Key: Name, Value: !Sub '${AWS::StackName}-api' }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euxo pipefail
+          trap '/opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource ApiInstance --region ${AWS::Region}' ERR
+          dnf install -y docker aws-cfn-bootstrap cronie
+          systemctl enable --now docker
+          mkdir -p /usr/local/lib/docker/cli-plugins
+          curl -fsSL -o /usr/local/lib/docker/cli-plugins/docker-compose \
+            https://github.com/docker/compose/releases/latest/download/docker-compose-linux-aarch64
+          chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+          docker compose version
+
+          # swap de 2 GB por seguranca (Node + Postgres em 2 GB)
+          if [ ! -f /swapfile ]; then
+            dd if=/dev/zero of=/swapfile bs=1M count=2048
+            chmod 600 /swapfile && mkswap /swapfile
+            echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          fi
+          swapon -a || true
+
+          mkdir -p /opt/nortly/app
+          echo '${AWS::Region}' > /opt/nortly/region
+
+          # Segredos gerados aqui e guardados como SecureString (nunca no repo, nunca no template).
+          newsecret() {
+            aws ssm put-parameter --region ${AWS::Region} --type SecureString \
+              --name "/nortly/secrets/$1" --value "$2" >/dev/null 2>&1 || true
+          }
+          newsecret JWT_SECRET "$(openssl rand -hex 48)"
+          newsecret ADMIN_MFA_ENCRYPTION_KEY "$(openssl rand -hex 32)"
+          newsecret POSTGRES_PASSWORD "$(openssl rand -hex 24)"
+
+          # Backup diario as 06:00 UTC (03:00 em Brasilia)
+          systemctl enable --now crond
+          echo '0 6 * * * root [ -x /opt/nortly/app/backup.sh ] && /opt/nortly/app/backup.sh >> /var/log/nortly-backup.log 2>&1' > /etc/cron.d/nortly-backup
+
+          /opt/aws/bin/cfn-signal -e 0 --stack ${AWS::StackName} --resource ApiInstance --region ${AWS::Region}
+
+  ApiEip:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref ApiInstance
+
+  # ---------- GitHub Actions (OIDC) ----------
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateOidc
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+        - 1c58a3a8518e8759bf075b76b750d4f2df264fcd
+
+  GitHubDeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Papel assumido pelo GitHub Actions para publicar a API
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepository}:ref:refs/heads/${GitHubBranch}'
+      Policies:
+        - PolicyName: deploy-nortly-api
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:BatchGetImage
+                  - ecr:CompleteLayerUpload
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:InitiateLayerUpload
+                  - ecr:PutImage
+                  - ecr:UploadLayerPart
+                Resource: !GetAtt ApiRepository.Arn
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub '${OpsBucket.Arn}/releases/*'
+              - Effect: Allow
+                Action: ssm:SendCommand
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${ApiInstance}'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}::document/AWS-RunShellScript'
+              - Effect: Allow
+                Action: [ssm:GetCommandInvocation, ssm:ListCommandInvocations]
+                Resource: '*'
+              - Effect: Allow
+                Action: cloudformation:DescribeStacks
+                Resource: !Ref AWS::StackId
+
+  # ---------- Custo ----------
+  CostBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub '${AWS::StackName}-mensal'
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref MonthlyBudgetUsd, Unit: USD }
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+        - Notification: { NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+
+Outputs:
+  ApiPublicIp:
+    Description: Crie um registro A de ApiDomain para este IP
+    Value: !Ref ApiEip
+  InstanceId:
+    Value: !Ref ApiInstance
+  EcrRepositoryUri:
+    Value: !GetAtt ApiRepository.RepositoryUri
+  OpsBucketName:
+    Value: !Ref OpsBucket
+  UploadsBucketName:
+    Value: !Ref UploadsBucket
+  DeployRoleArn:
+    Description: Coloque na variavel AWS_DEPLOY_ROLE_ARN do repositorio no GitHub
+    Value: !GetAtt GitHubDeployRole.Arn

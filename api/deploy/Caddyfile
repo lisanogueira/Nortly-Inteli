@@ -1,4 +1,4 @@
-api.nortly.com.br {
+{$API_DOMAIN} {
 	encode zstd gzip
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
@@ -6,6 +6,9 @@ api.nortly.com.br {
 		Referrer-Policy "no-referrer"
 		X-Frame-Options "DENY"
 		Content-Security-Policy "frame-ancestors 'none'"
+		-Server
 	}
-	reverse_proxy api:3333
+	reverse_proxy api:3333 {
+		health_uri /health
+	}
 }

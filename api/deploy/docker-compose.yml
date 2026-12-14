@@ -1,26 +1,56 @@
+# Produção na EC2 (ver DEPLOY-AWS.md). O deploy.sh gera o /opt/nortly/api.env e o /opt/nortly/compose.env.
 services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nortly
+      POSTGRES_DB: nortly
+    env_file: /opt/nortly/postgres.env # senha gerada no SSM, escrita pelo deploy.sh
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    shm_size: 128mb
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U nortly -d nortly']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: &logging
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION:?defina AWS_REGION}
+        awslogs-group: ${LOG_GROUP:-/nortly/api}
+        tag: '{{.Name}}'
+
   api:
-    build:
-      context: ..
-    image: nortly-api:latest
+    image: ${API_IMAGE:?defina API_IMAGE}
     restart: unless-stopped
     env_file: /opt/nortly/api.env
+    depends_on:
+      postgres:
+        condition: service_healthy
     expose:
       - '3333'
+    logging: *logging
 
   caddy:
     image: caddy:2.10-alpine
     restart: unless-stopped
     depends_on:
       - api
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?defina API_DOMAIN}
     ports:
       - '80:80'
       - '443:443'
+      - '443:443/udp'
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+    logging: *logging
 
 volumes:
+  pgdata:
   caddy_data:
   caddy_config:

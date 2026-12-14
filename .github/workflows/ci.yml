@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+    paths: ['api/**', 'web/**', '.github/workflows/**']
+  workflow_call:
+    inputs:
+      only:
+        description: 'api, web ou all'
+        type: string
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  api:
+    if: ${{ inputs.only != 'web' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run check:structure
+      - run: npm test
+      - name: Testes de integração (Postgres e MinIO via Testcontainers)
+        run: npm run test:int
+      - run: npm run build
+
+  web:
+    if: ${{ inputs.only != 'api' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run check
