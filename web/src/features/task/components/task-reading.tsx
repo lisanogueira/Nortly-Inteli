@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/shared/ui/card';
 import { Chip } from '@/shared/ui/chip';
+import { ReadingBody } from '@/shared/ui/reading-body';
 import type { TaskDetail } from '../interfaces/task.interface';
 
 export interface TaskReadingProps {
@@ -10,7 +11,7 @@ export interface TaskReadingProps {
 export function TaskReading({ task }: TaskReadingProps) {
   const { t } = useTranslation('task');
   return (
-    <>
+    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-[22px]">
       <span className="text-kick font-semibold text-muted">
         {t('reading.kicker', { position: task.position, career: task.careerName })}
       </span>
@@ -25,13 +26,9 @@ export function TaskReading({ task }: TaskReadingProps) {
           {t('reading.time', { count: task.readingMinutes })}
         </span>
       </div>
-      <Card className="gap-4">
-        {task.reading.map((paragraph) => (
-          <p key={paragraph} className="text-lead text-ink-2">
-            {paragraph}
-          </p>
-        ))}
+      <Card className="gap-0 px-5 py-7 sm:px-10 sm:py-9">
+        <ReadingBody paragraphs={task.reading} />
       </Card>
-    </>
+    </div>
   );
 }

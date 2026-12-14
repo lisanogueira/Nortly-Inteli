@@ -21,6 +21,10 @@ O Nortly original não foi alterado.
 - Documentos e prazos (`/edital`): checklist por etapa (salvo no navegador) e a linha do tempo do edital 2027.
 - Onboarding, landing (com roadmap das 4 fases) e textos revisados para o processo seletivo. As ferramentas de currículo e entrevista saíram da navegação.
 - Tela de login e perfil com textos do vestibular.
+- Tudo gratuito: a etapa de planos saiu do onboarding (agora são 10 passos) e não há mais telas de plano, pagamento ou limite pago.
+- Figurinhas e tarefas só contam como concluídas com pelo menos dois terços do quiz certos. Figurinhas dadas por engano antes são retiradas.
+- Leitura das tarefas: fórmulas renderizadas com KaTeX, títulos, fórmulas em destaque, listas e caixas de Exemplo, Atenção e Dica.
+  As 12 tarefas de matemática do Eixo Prova ganharam leituras novas.
 - Banco: migrações `writing_lab`, `generated_prompts`, `simulado` e `project_lab`.
 
 ## Rodar local
@@ -37,7 +41,8 @@ O Nortly original não foi alterado.
     npm ci
     npm run dev                   # http://127.0.0.1:5180, login ana@nortly.dev / nortly123
 
-Depois da primeira vez, para atualizar o código use só `npx prisma migrate deploy` (não rode `db:seed` nem `docker compose down -v`, que apagam as contas do banco local). O Vite escuta em 127.0.0.1:5180.
+Depois da primeira vez, para atualizar o código rode `npm ci` (em api e em web), `npx prisma migrate deploy` e
+`npm run db:content` (atualiza só os textos das tarefas, sem mexer em contas e progresso). Não rode `db:seed` nem `docker compose down -v`, que apagam as contas do banco local). O Vite escuta em 127.0.0.1:5180.
 
 O `.env.example` já vem com um JWT_SECRET de desenvolvimento (ele precisa ter pelo menos 32 caracteres).
 Em produção, gere outro, por exemplo com `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
@@ -54,7 +59,7 @@ Em produção, gere outro, por exemplo com `node -e "console.log(require('crypto
 
 ## Estado dos testes
 
-- API: 1.636 testes de unidade, lint, formatação e estrutura passando.
+- API: 1.639 testes de unidade, lint, formatação e estrutura passando.
 - Integração (`npm run test:int`, precisa do Docker): 663 de 663 passando. Os testes antigos do Nortly foram atualizados para as trilhas novas,
   e dois pontos do código que faziam consultas em paralelo dentro de transação (abrir tarefa e carregar revisão do catálogo) agora são sequenciais.
 - Web: `npm run check` passa (tipos, lint, estrutura e build).

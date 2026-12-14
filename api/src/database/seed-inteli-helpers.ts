@@ -1,4 +1,5 @@
 import type { SeedQuestion, SeedTask } from './seed-content-types';
+import { provaReadings } from './seed-inteli-prova-readings';
 
 export interface QuestionInput {
   prompt: string;
@@ -36,6 +37,11 @@ function toQuestion(taskId: string, index: number, input: QuestionInput): SeedQu
   };
 }
 
+function readingMinutesOf(reading: readonly string[]): number {
+  const words = reading.join(' ').split(/\s+/).length;
+  return Math.max(2, Math.ceil(words / 160) + 1);
+}
+
 export function task(input: TaskInput): SeedTask {
   return {
     id: input.id,
@@ -44,8 +50,8 @@ export function task(input: TaskInput): SeedTask {
     headline: input.title,
     xp: input.xp,
     minutes: Math.round(input.xp / 4),
-    readingMinutes: Math.max(2, input.reading.length * 2),
-    reading: input.reading,
+    readingMinutes: readingMinutesOf(provaReadings[input.id] ?? input.reading),
+    reading: provaReadings[input.id] ?? input.reading,
     mentored: input.mentored ?? false,
     questions: input.questions.map((question, index) => toQuestion(input.id, index, question)),
   };

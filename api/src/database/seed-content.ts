@@ -148,6 +148,30 @@ function buildRows(mentors: SeedMentor[], publishedAt: Date): ContentRows {
   return rows;
 }
 
+export async function refreshCatalogTexts(tx: Tx): Promise<number> {
+  let updated = 0;
+  for (const task of Object.values(inteliTasks).flat()) {
+    const result = await tx.task.updateMany({
+      where: { lineageId: task.id },
+      data: { reading: task.reading, readingMinutes: task.readingMinutes },
+    });
+    updated += result.count;
+    for (const question of task.questions) {
+      await tx.question.updateMany({
+        where: { id: question.id },
+        data: { prompt: question.prompt, explanation: question.explanation },
+      });
+      for (const [optionIndex, label] of question.labels.entries()) {
+        await tx.questionOption.updateMany({
+          where: { id: `${question.id}-o${String(optionIndex + 1)}` },
+          data: { label },
+        });
+      }
+    }
+  }
+  return updated;
+}
+
 export async function seedCatalog(tx: Tx): Promise<void> {
   await seedContent(tx, []);
 }

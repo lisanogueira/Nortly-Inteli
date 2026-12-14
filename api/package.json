@@ -21,6 +21,7 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:seed": "tsx --env-file-if-exists=.env src/database/seed.ts",
     "db:seed:catalog": "tsx --env-file-if-exists=.env src/database/seed-catalog.ts",
+    "db:content": "tsx --env-file-if-exists=.env src/database/seed-refresh-texts.ts",
     "admin:bootstrap": "tsx --env-file-if-exists=.env src/database/seed-founder.ts",
     "postinstall": "prisma generate"
   },

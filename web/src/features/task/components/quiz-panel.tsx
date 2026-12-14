@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { OptionCard, type OptionCardState } from '@/shared/ui/option-card';
 import type { AnswerCheck, QuizQuestion } from '../interfaces/task.interface';
+import { MathText } from '@/shared/ui/math-text';
 
 export interface QuizPanelProps {
   taskTitle: string;
@@ -32,11 +33,13 @@ export function QuizPanel(props: QuizPanelProps) {
   const { t } = useTranslation('task');
   const { question, check } = props;
   return (
-    <>
+    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-[22px]">
       <span className="text-kick font-semibold text-muted">
         {t('quiz.kicker', { title: props.taskTitle, index: props.index + 1, total: props.total })}
       </span>
-      <h1 className="text-page font-extrabold tracking-[-0.02em]">{question.prompt}</h1>
+      <h1 className="m-0 font-display text-t2 font-extrabold tracking-[-0.01em] text-balance">
+        <MathText text={question.prompt} />
+      </h1>
       <div role="radiogroup" aria-label={question.prompt} className="flex flex-col gap-3">
         {question.options.map((option, optionIndex) => (
           <OptionCard
@@ -48,7 +51,7 @@ export function QuizPanel(props: QuizPanelProps) {
               props.onSelect(option.id);
             }}
           >
-            {option.label}
+            <MathText text={option.label} />
           </OptionCard>
         ))}
       </div>
@@ -62,7 +65,9 @@ export function QuizPanel(props: QuizPanelProps) {
           >
             {check.correct ? t('quiz.correct') : t('quiz.wrong')}
           </span>
-          <span className="text-body">{check.explanation}</span>
+          <span className="text-body">
+            <MathText text={check.explanation} />
+          </span>
         </div>
       ) : null}
       {props.checkFailed ? (
@@ -70,6 +75,6 @@ export function QuizPanel(props: QuizPanelProps) {
           {t('quiz.checkFailed')}
         </p>
       ) : null}
-    </>
+    </div>
   );
 }

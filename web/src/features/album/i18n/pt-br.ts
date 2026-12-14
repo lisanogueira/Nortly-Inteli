@@ -39,7 +39,8 @@ export const albumPtBr = {
     'first-task': {
       title: 'Primeira tarefa',
       rule: 'Passou no quiz',
-      detail: 'Concluiu a primeira tarefa da trilha acertando pelo menos dois terços das perguntas do mini quiz.',
+      detail:
+        'Concluiu a primeira tarefa da trilha acertando pelo menos dois terços das perguntas do mini quiz.',
     },
     'first-try': {
       title: 'De primeira',

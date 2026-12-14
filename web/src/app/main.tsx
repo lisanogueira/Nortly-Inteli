@@ -1,6 +1,7 @@
 import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import 'katex/dist/katex.min.css';
 import './styles.css';
 import { createI18n } from '@/shared/i18n/i18n';
 import { createAppContext } from './create-app-context';
