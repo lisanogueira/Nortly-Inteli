@@ -149,11 +149,6 @@ export const onboardingPtBr = {
       'Este navegador não mostra notificações. O horário ficou salvo e você pode ativar o aviso no app.',
     continueAnyway: 'Continuar',
   },
-  plan: {
-    kicker: 'Seu plano',
-    title: 'Comece do seu jeito',
-    lead: 'Escolha como quer se preparar. Você pode mudar de plano depois.',
-  },
   account: {
     methodTitle: 'Como você quer entrar?',
     methodLead:
@@ -172,7 +167,8 @@ export const onboardingPtBr = {
     emailTaken: 'Já existe uma conta com esse e-mail. Entre ou recupere a senha.',
     error: 'Não conseguimos salvar seu cadastro. Tente de novo.',
     legacyTitle: 'Sua trilha está pronta',
-    legacyLead: 'Confirme o plano grátis para salvar seu progresso e começar a primeira tarefa.',
+    legacyLead:
+      'Confirme para salvar seu progresso e começar a primeira tarefa. Tudo na plataforma é gratuito.',
     legacySubmit: 'Continuar',
   },
   preview: {
@@ -222,7 +218,6 @@ export const onboardingPtBr = {
       suggestions: 'Escolha um eixo e veja a trilha se montar.',
       reminder: 'Um lembrete no horário certo protege o seu streak.',
       account: 'Falta salvar para ela ser sua.',
-      plan: 'Trilhas, simulado e Writing Lab para a sua preparação.',
     },
   },
   loading: 'Preparando suas perguntas',

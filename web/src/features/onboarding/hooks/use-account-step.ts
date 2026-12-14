@@ -15,7 +15,6 @@ export interface AccountStepOptions {
   legacy: boolean;
   phone: string;
   answersFor: () => OnboardingAnswers | null;
-  onChoosePlan: () => void;
   onEmailTaken: () => void;
   onPhoneTaken: () => void;
 }
@@ -40,13 +39,11 @@ export function useAccountStep({
   legacy,
   phone,
   answersFor,
-  onChoosePlan,
   onEmailTaken,
   onPhoneTaken,
 }: AccountStepOptions): AccountController {
   const { t } = useTranslation('onboarding');
   const [stage, setStage] = useState<AccountStage>('method');
-  const [registration, setRegistration] = useState<PendingRegistration | null>(null);
   const form = useForm<EmailAccountFormValues>({
     resolver: zodResolver(emailAccountFormSchema),
     defaultValues: { email: '', password: '' },
@@ -58,6 +55,21 @@ export function useAccountStep({
     },
     onPhoneTaken,
   });
+
+  function finishWith(registration: PendingRegistration | null): void {
+    const answers = answersFor();
+    if (!answers) return;
+    if (legacy || !registration) {
+      finish.complete(answers);
+      return;
+    }
+    if (registration.method !== 'email') {
+      saveOAuthPhone(phone);
+      authService.beginOAuth(registration.method);
+      return;
+    }
+    finish.register({ ...answers, ...registration });
+  }
 
   return {
     legacy,
@@ -76,32 +88,15 @@ export function useAccountStep({
     pendingMethod: finish.pendingMethod,
     finishing: finish.finishing,
     continueWith: (method) => {
-      setRegistration({ method });
-      onChoosePlan();
-    },
-    continueAfterPlan: () => {
-      const answers = answersFor();
-      if (!answers) return;
-      if (legacy) {
-        finish.complete(answers);
-        return;
-      }
-      if (!registration) return;
-      if (registration.method !== 'email') {
-        saveOAuthPhone(phone);
-        authService.beginOAuth(registration.method);
-        return;
-      }
-      finish.register({ ...answers, ...registration });
+      finishWith({ method });
     },
     submit: (event?: BaseSyntheticEvent) => {
       if (legacy) {
-        onChoosePlan();
+        finishWith(null);
         return;
       }
       void form.handleSubmit((values) => {
-        setRegistration({ method: 'email', email: values.email, password: values.password });
-        onChoosePlan();
+        finishWith({ method: 'email', email: values.email, password: values.password });
       })(event);
     },
   };

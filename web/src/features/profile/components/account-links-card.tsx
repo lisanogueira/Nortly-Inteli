@@ -5,29 +5,25 @@ import { Icon } from '@/shared/ui/icon';
 import type { IconName } from '@/shared/ui/icon-registry';
 import { IconTile } from '@/shared/ui/icon-tile';
 import { listRowClass } from '@/shared/ui/list-row';
-import type { PlanTier } from '@/features/auth';
 
-type LinkTarget = '/perfil/notificacoes' | '/perfil/privacidade' | '/plano';
-type LinkKey = 'notifications' | 'privacy' | 'plan';
-type RowTone = 'sunken' | 'azulTint';
+type LinkTarget = '/perfil/notificacoes' | '/perfil/privacidade';
+type LinkKey = 'notifications' | 'privacy';
+type RowTone = 'sunken';
 
 const links: { key: LinkKey; to: LinkTarget; icon: IconName; tone: RowTone }[] = [
   { key: 'notifications', to: '/perfil/notificacoes', icon: 'bell', tone: 'sunken' },
   { key: 'privacy', to: '/perfil/privacidade', icon: 'lock', tone: 'sunken' },
-  { key: 'plan', to: '/plano', icon: 'card', tone: 'azulTint' },
 ];
 
 export interface AccountLinksCardProps {
-  plan: PlanTier;
   maxNotificationsPerDay: number;
 }
 
-export function AccountLinksCard({ plan, maxNotificationsPerDay }: AccountLinksCardProps) {
+export function AccountLinksCard({ maxNotificationsPerDay }: AccountLinksCardProps) {
   const { t } = useTranslation('profile');
   const description: Record<LinkKey, string> = {
     notifications: t('links.notifications.body', { count: maxNotificationsPerDay }),
     privacy: t('links.privacy.body'),
-    plan: t(plan === 'paid' ? 'links.plan.paid' : 'links.plan.free'),
   };
   return (
     <Card padding="none" className="gap-0 px-7 py-3">

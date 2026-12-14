@@ -36,7 +36,6 @@ export interface AccountController {
   pendingMethod: RegisterMethod | null;
   finishing: boolean;
   continueWith: (method: 'google' | 'github') => void;
-  continueAfterPlan: () => void;
   submit: (event?: BaseSyntheticEvent) => void;
 }
 
@@ -114,8 +113,7 @@ export type OnboardingView =
       seeAll: () => void;
     }
   | { kind: 'reminder'; reminder: ReminderController }
-  | { kind: 'account'; account: AccountController }
-  | { kind: 'plan'; continue: () => void; finishing: boolean };
+  | { kind: 'account'; account: AccountController };
 
 export interface OnboardingFlow {
   view: OnboardingView;

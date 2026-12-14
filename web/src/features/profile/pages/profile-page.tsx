@@ -44,10 +44,7 @@ function ProfileView({ profile, stickers }: ProfileViewProps) {
       </div>
       <MentorshipSection />
       <div data-tour="profile-settings">
-        <AccountLinksCard
-          plan={profile.plan}
-          maxNotificationsPerDay={profile.maxNotificationsPerDay}
-        />
+        <AccountLinksCard maxNotificationsPerDay={profile.maxNotificationsPerDay} />
       </div>
     </div>
   );

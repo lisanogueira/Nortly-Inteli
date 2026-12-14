@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { NotFoundError, PaymentRequiredError } from '../../common/app-error';
+import { NotFoundError, ConflictError } from '../../common/app-error';
 import { CLOCK, type Clock } from '../../common/clock';
 import { DatabaseService } from '../../database/database.service';
 import type { EssayView } from '../domain/essay-view';
@@ -31,7 +31,7 @@ export class ReviewVersionUseCase {
         new Date(at.getTime() - millisecondsPerDay),
       );
       if (used >= dailyReviewLimit) {
-        throw new PaymentRequiredError('review_limit_reached', 'Daily review limit reached');
+        throw new ConflictError('review_limit_reached', 'Daily review limit reached');
       }
       const versions = await this.essays.versions(tx, essay.id);
       const found = versions.find((candidate) => candidate.number === number);

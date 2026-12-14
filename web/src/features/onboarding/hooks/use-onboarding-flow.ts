@@ -20,10 +20,7 @@ export function useOnboardingFlow(
   catalog: OnboardingCatalog,
   session: OnboardingSession | null,
 ): OnboardingFlow {
-  const { draft, patch, push, pop, rewindTo, setHistory } = useOnboardingDraft(
-    session?.name ?? '',
-    session !== null,
-  );
+  const { draft, patch, push, pop, rewindTo, setHistory } = useOnboardingDraft(session?.name ?? '');
   const [greeting] = useState(() => greetingOf(new Date().getHours()));
   const [resumeHistory, setResumeHistory] = useState<OnboardingStep[] | null>(null);
   const { careers, questions } = catalog;
@@ -52,9 +49,6 @@ export function useOnboardingFlow(
     legacy: session !== null,
     phone: draft.phone,
     answersFor: () => answersFrom(draft, questions),
-    onChoosePlan: () => {
-      push({ kind: 'plan' });
-    },
     onEmailTaken: pop,
     onPhoneTaken: () => {
       nickname.rejectTakenPhone();
@@ -176,12 +170,6 @@ export function useOnboardingFlow(
         return { kind: 'reminder', reminder };
       case 'account':
         return { kind: 'account', account };
-      case 'plan':
-        return {
-          kind: 'plan',
-          continue: account.continueAfterPlan,
-          finishing: account.finishing,
-        };
     }
   }
 

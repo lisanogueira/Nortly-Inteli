@@ -27,7 +27,7 @@ export interface NavItem {
   matches: (pathname: string) => boolean;
 }
 
-const profilePaths = ['/perfil', '/plano', '/mentoria'];
+const profilePaths = ['/perfil', '/mentoria'];
 
 export const navItems: NavItem[] = [
   {

@@ -95,7 +95,6 @@ export const profilePtBr = {
     title: 'Configurações',
     notifications: { title: 'Notificações', body: 'No máximo {{count}} por dia' },
     privacy: { title: 'Privacidade e dados', body: 'O que aparece no perfil, exportar ou excluir' },
-    plan: { title: 'Plano', free: 'Gratuito · ver plano pago', paid: 'Pago · ver meu plano' },
   },
   privacy: {
     kicker: 'Sua conta',
@@ -179,7 +178,6 @@ export const profilePtBr = {
       body: 'Seu perfil, progresso, XP, streak e figurinhas serão apagados. Suas conversas na comunidade são removidas.',
       timing:
         'O acesso termina na hora e os dados são apagados em até 30 dias. Isso não pode ser desfeito.',
-      planNote: 'Se você tem o plano pago, a renovação é cancelada junto.',
       field: 'Digite EXCLUIR para confirmar',
       confirm: 'Excluir conta para sempre',
       keep: 'Manter minha conta',

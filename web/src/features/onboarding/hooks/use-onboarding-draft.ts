@@ -29,17 +29,12 @@ function initialDraft(nickname: string): OnboardingDraft {
   };
 }
 
-function resumableHistory(
-  history: OnboardingStep[],
-  phone: string,
-  hasSession: boolean,
-): OnboardingStep[] {
+function resumableHistory(history: OnboardingStep[], phone: string): OnboardingStep[] {
   if (!phoneSchema.safeParse(phone).success) return [{ kind: 'nickname' }];
-  if (!hasSession && history.at(-1)?.kind === 'plan') return history.slice(0, -1);
   return history;
 }
 
-function readDraft(nickname: string, hasSession: boolean): OnboardingDraft {
+function readDraft(nickname: string): OnboardingDraft {
   try {
     const raw = window.localStorage.getItem(storageKey);
     if (!raw) return initialDraft(nickname);
@@ -49,7 +44,7 @@ function readDraft(nickname: string, hasSession: boolean): OnboardingDraft {
       return {
         ...parsed.data,
         phone,
-        history: resumableHistory(parsed.data.history, phone, hasSession),
+        history: resumableHistory(parsed.data.history, phone),
       };
     }
   } catch {
@@ -81,8 +76,8 @@ export function clearDraft(): void {
 
 export type DraftPatch = Partial<Omit<OnboardingDraft, 'history'>>;
 
-export function useOnboardingDraft(defaultNickname: string, hasSession: boolean) {
-  const [draft, setDraft] = useState(() => readDraft(defaultNickname, hasSession));
+export function useOnboardingDraft(defaultNickname: string) {
+  const [draft, setDraft] = useState(() => readDraft(defaultNickname));
 
   function commit(mutate: (current: OnboardingDraft) => OnboardingDraft) {
     setDraft((current) => {

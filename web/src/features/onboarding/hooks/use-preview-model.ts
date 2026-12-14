@@ -73,6 +73,6 @@ export function buildPreview({
     goal: draft.goal,
     career: career?.published ? career : null,
     reminderTime: stepIndex >= stepIndexOf({ kind: 'reminder' }) ? reminderTime : null,
-    locked: step.kind === 'account' || step.kind === 'plan',
+    locked: step.kind === 'account',
   };
 }

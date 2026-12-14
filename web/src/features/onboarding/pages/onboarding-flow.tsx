@@ -8,7 +8,6 @@ import { DiscoveryResult } from '../components/discovery-result';
 import { NicknameStep } from '../components/nickname-step';
 import { OnboardingFrame } from '../components/onboarding-frame';
 import { OnboardingPreview } from '../components/onboarding-preview';
-import { PlanChoiceStep } from '../components/plan-choice-step';
 import { GoalQuestion, LevelQuestion, StartQuestion } from '../components/profile-questions';
 import { ReminderStep } from '../components/reminder-step';
 import { useOnboardingFlow, type OnboardingSession } from '../hooks/use-onboarding-flow';
@@ -103,10 +102,6 @@ function StepContent({ view, onBack }: StepContentProps) {
       );
     case 'account':
       return <AccountStep account={view.account} onBack={onBack} />;
-    case 'plan':
-      return (
-        <PlanChoiceStep onBack={onBack} onContinue={view.continue} finishing={view.finishing} />
-      );
   }
 }
 

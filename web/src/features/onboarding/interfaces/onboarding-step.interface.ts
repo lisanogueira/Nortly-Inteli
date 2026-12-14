@@ -10,8 +10,7 @@ export type OnboardingStep =
   | { kind: 'discovery'; index: number }
   | { kind: 'suggestions' }
   | { kind: 'reminder' }
-  | { kind: 'account' }
-  | { kind: 'plan' };
+  | { kind: 'account' };
 
 export interface OnboardingDraft {
   history: OnboardingStep[];

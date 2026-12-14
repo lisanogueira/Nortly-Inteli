@@ -1,4 +1,3 @@
-import { aiToolsPtBr } from '@/features/ai-tools/i18n/pt-br';
 import { albumPtBr } from '@/features/album/i18n/pt-br';
 import { authPtBr } from '@/features/auth/i18n/pt-br';
 import { editalPtBr } from '@/features/edital/i18n/pt-br';
@@ -7,7 +6,6 @@ import { statesPtBr } from '@/features/general-states/i18n/pt-br';
 import { marketingPtBr } from '@/features/marketing/i18n/pt-br';
 import { mentorshipPtBr } from '@/features/mentorship/i18n/pt-br';
 import { onboardingPtBr } from '@/features/onboarding/i18n/pt-br';
-import { planPtBr } from '@/features/plan/i18n/pt-br';
 import { profilePtBr } from '@/features/profile/i18n/pt-br';
 import { progressPtBr } from '@/features/progress/i18n/pt-br';
 import { rankingPtBr } from '@/features/ranking/i18n/pt-br';
@@ -29,8 +27,6 @@ export const appResources = {
     ranking: rankingPtBr,
     progress: progressPtBr,
     profile: profilePtBr,
-    plan: planPtBr,
-    aiTools: aiToolsPtBr,
     album: albumPtBr,
     community: communityPtBr,
     onboarding: onboardingPtBr,

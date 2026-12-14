@@ -1,7 +1,7 @@
 export const authPtBr = {
   hero: {
     title: 'Prepare-se para o Inteli um passo por dia.',
-    lead: 'Trilhas dos três eixos do vestibular, simulado de quatro blocos, Writing Lab e treino da dinâmica em grupo. Grátis para começar. Plataforma independente, sem vínculo oficial com o Inteli.',
+    lead: 'Trilhas dos três eixos do vestibular, simulado de quatro blocos, Writing Lab e treino da dinâmica em grupo. Totalmente gratuito. Plataforma independente, sem vínculo oficial com o Inteli.',
     footnote: 'Funciona no navegador e no app.',
   },
   oauth: {

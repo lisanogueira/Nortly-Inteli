@@ -31,7 +31,6 @@ export function DeleteAccountDialog({
       <IconTile icon="trash" tone="erroTint" className="order-first" />
       <p className="text-lead text-ink-2">{t('privacy.deleteDialog.body')}</p>
       <p className="text-sm text-muted">{t('privacy.deleteDialog.timing')}</p>
-      <p className="text-sm text-muted">{t('privacy.deleteDialog.planNote')}</p>
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-3">
         <TextField
           label={t('privacy.deleteDialog.field')}

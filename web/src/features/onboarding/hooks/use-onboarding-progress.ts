@@ -1,6 +1,6 @@
 import type { OnboardingStep } from '../interfaces/onboarding-step.interface';
 
-export const onboardingStepTotal = 11;
+export const onboardingStepTotal = 10;
 
 const indexByStep: Record<OnboardingStep['kind'], number> = {
   nickname: 0,
@@ -13,7 +13,6 @@ const indexByStep: Record<OnboardingStep['kind'], number> = {
   career: 7,
   reminder: 8,
   account: 9,
-  plan: 10,
 };
 
 export function stepIndexOf(step: OnboardingStep): number {

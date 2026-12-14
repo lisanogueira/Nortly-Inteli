@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { PaymentRequiredError } from '../../common/app-error';
+import { ConflictError } from '../../common/app-error';
 import { CLOCK, type Clock } from '../../common/clock';
 import { newId } from '../../common/ids';
 import { DatabaseService } from '../../database/database.service';
@@ -39,7 +39,7 @@ export class GeneratePromptUseCase {
         new Date(at.getTime() - millisecondsPerDay),
       );
       if (used >= dailyPromptLimit) {
-        throw new PaymentRequiredError('prompt_limit_reached', 'Daily prompt limit reached');
+        throw new ConflictError('prompt_limit_reached', 'Daily prompt limit reached');
       }
       return this.prompts.listByUser(tx, userId);
     });

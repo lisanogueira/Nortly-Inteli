@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { PlanPage } from '@/features/plan';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/plano/')({
-  component: PlanPage,
+  beforeLoad: () => {
+    throw redirect({ to: '/' });
+  },
 });

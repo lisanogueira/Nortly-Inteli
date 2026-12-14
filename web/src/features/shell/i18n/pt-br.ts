@@ -24,14 +24,6 @@ export const shellPtBr = {
     tour: 'Ver tutorial desta tela',
     logout: 'Sair',
   },
-  planCard: {
-    freeTitle: 'Plano gratuito',
-    freeBody: 'Trilhas, simulado e Writing Lab liberados',
-    freeCta: 'Ver plano pago',
-    paidTitle: 'Plano pago',
-    paidBody: 'Todos os recursos liberados',
-    paidCta: 'Ver meu plano',
-  },
   header: {
     streak_one: '{{count}} dia seguido',
     streak_other: '{{count}} dias seguidos',
@@ -143,7 +135,7 @@ export const shellPtBr = {
       },
       profileSettings: {
         title: 'Configurações',
-        body: 'Notificações, privacidade e plano. Seu perfil nasce público, e você escolhe o que esconder.',
+        body: 'Notificações e privacidade. Seu perfil nasce público, e você escolhe o que esconder.',
       },
     },
   },

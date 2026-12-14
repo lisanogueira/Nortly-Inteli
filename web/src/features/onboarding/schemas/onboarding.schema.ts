@@ -106,7 +106,6 @@ const stepSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('summary') }),
   z.object({ kind: z.literal('reminder') }),
   z.object({ kind: z.literal('account') }),
-  z.object({ kind: z.literal('plan') }),
 ]);
 
 export const onboardingDraftSchema = z

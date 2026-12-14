@@ -17,7 +17,7 @@ export const marketingPtBr = {
     lead: 'Questões no estilo do Eixo Prova, simulado de quatro blocos, Writing Lab para as redações do Eixo Perfil e treino das competências do Eixo Projeto. Tudo organizado, com XP e streak para você não parar.',
     start: 'Começar agora',
     login: 'Já tenho conta',
-    note: 'Grátis para começar, sem cartão.',
+    note: 'Totalmente gratuito, sem cartão e sem plano pago.',
     rolesLabel: 'Para quem vai prestar:',
     roles: {
       adm: 'ADM Tech',
@@ -131,7 +131,7 @@ export const marketingPtBr = {
     items: {
       gratis: {
         q: 'O Nortly é grátis?',
-        a: 'Sim. Trilhas, simulado, Writing Lab e comunidade estão liberados no plano grátis. A revisão de redações tem um limite de 10 por dia.',
+        a: 'Sim, tudo é gratuito: trilhas, simulado, Writing Lab, Project Lab e comunidade. Não existe plano pago. A revisão de redações tem um limite de 10 por dia.',
       },
       zero: {
         q: 'O Nortly é do Inteli?',
