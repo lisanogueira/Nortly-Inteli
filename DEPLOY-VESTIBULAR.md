@@ -30,12 +30,14 @@ O Nortly original não foi alterado.
     cp .env.example .env          # no Windows (PowerShell): Copy-Item .env.example .env
     docker compose up -d
     npx prisma migrate deploy
-    npm run db:seed
+    npm run db:seed               # só na primeira vez: ele recria os dados de demonstração e apaga contas criadas no banco local
     npm run dev
 
     cd web
     npm ci
     npm run dev                   # http://127.0.0.1:5180, login ana@nortly.dev / nortly123
+
+Depois da primeira vez, para atualizar o código use só `npx prisma migrate deploy` (não rode `db:seed` nem `docker compose down -v`, que apagam as contas do banco local). O Vite escuta em 127.0.0.1:5180.
 
 O `.env.example` já vem com um JWT_SECRET de desenvolvimento (ele precisa ter pelo menos 32 caracteres).
 Em produção, gere outro, por exemplo com `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
