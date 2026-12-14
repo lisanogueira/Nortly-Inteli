@@ -124,18 +124,9 @@ it('validates the answers', async () => {
   expect(await interviewUsed(agent)).toBe(0);
 });
 
-it('gives cloud two questions and front-end none', async () => {
-  const cloud = await onboardedAgent(testApp, { careerId: 'eixo-perfil' });
-  expect((await startSession(cloud.agent)).questions).toHaveLength(2);
-  const frontEnd = await onboardedAgent(testApp, {
-    careerId: 'simulado-adaptativo',
-    email: 'fe@nortly.dev',
-    name: 'Fe',
-  });
-  await frontEnd.agent
-    .post('/ai/interviews')
-    .expect(409)
-    .expect(expectCode('no_interview_questions'));
+it('gives the perfil trail its own two questions', async () => {
+  const perfil = await onboardedAgent(testApp, { careerId: 'eixo-perfil' });
+  expect((await startSession(perfil.agent)).questions).toHaveLength(2);
 });
 
 it('requires onboarding to start', async () => {

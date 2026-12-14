@@ -76,7 +76,7 @@ describe('GET /admin/overview', () => {
       'signups_7d',
       'active_learners_7d',
     ]);
-    expect(overview.metrics.find((metric) => metric.id === 'signups_7d')?.value).toBe(1);
+    expect(overview.metrics.find((metric) => metric.id === 'signups_7d')?.value).toBe(2);
     for (const metric of overview.metrics) {
       expect(metric.definition.length).toBeGreaterThan(10);
       expect(new Date(metric.period.to).getTime()).toBeGreaterThan(

@@ -46,10 +46,10 @@ afterAll(async () => {
   await testApp.close();
 });
 
-it('leaves Ana in the middle of the back-end trail with a streak at risk', async () => {
+it('leaves Ana on the last stage of the Eixo Prova trail with a streak at risk', async () => {
   const agent = await signIn(testApp, 'ana@nortly.dev');
   const trail = trailSchema.parse((await agent.get('/trail').expect(200)).body);
-  expect(trail.stage).toMatchObject({ index: 3, tasksDone: 2 });
+  expect(trail.stage).toMatchObject({ index: 6, tasksDone: 1 });
   const progress = progressOverviewSchema.parse((await agent.get('/progress').expect(200)).body);
   expect(progress.streak).toEqual({ current: 6, record: 12, countedToday: false });
   expect(progress.history.some((entry) => entry.kind === 'bonus')).toBe(true);
@@ -125,7 +125,7 @@ describe('social seed', () => {
     const progress = progressOverviewSchema.parse((await agent.get('/progress').expect(200)).body);
     expect(progress.streak).toEqual({ current: 6, record: 12, countedToday: false });
     const trail = trailSchema.parse((await agent.get('/trail').expect(200)).body);
-    expect(trail.stage).toMatchObject({ index: 3 });
+    expect(trail.stage).toMatchObject({ index: 6 });
     const album = albumSchema.parse((await agent.get('/album').expect(200)).body);
     const unlocked = album.stickers.filter((s) => s.unlocked).map((s) => s.id);
     expect(unlocked).toEqual(expect.arrayContaining(['in-group', 'first-post']));
@@ -163,7 +163,7 @@ describe('ai and billing seed', () => {
     const session = interviewSessionSchema.parse(
       (await ana.post('/ai/interviews').expect(201)).body,
     );
-    expect(session.questions.map((q) => q.id)).toContain('q-api-rest');
+    expect(session.questions.map((q) => q.id)).toContain('q-sobre-voce');
     const carla = await signIn(testApp, 'carla@nortly.dev');
     const plan = planOverviewSchema.parse((await carla.get('/plans').expect(200)).body);
     expect(plan.subscription).toMatchObject({ tier: 'paid', status: 'active', cardLast4: '4242' });

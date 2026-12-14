@@ -94,10 +94,10 @@ describe('GET /admin/mentor-trails', () => {
     expect((await list(reviewer, `?mentorId=${ana.id}`)).items.map((item) => item.id)).toEqual([
       anaTrail,
     ]);
-    expect((await list(reviewer, '?careerId=back-end')).items.map((item) => item.id)).toEqual([
+    expect((await list(reviewer, '?careerId=eixo-prova')).items.map((item) => item.id)).toEqual([
       biaTrail,
     ]);
-    expect((await list(reviewer, '?status=review&careerId=back-end')).items).toEqual([]);
+    expect((await list(reviewer, '?status=review&careerId=eixo-prova')).items).toEqual([]);
   });
 
   it('answers invalid_query for bad filters, limit and cursors', async () => {

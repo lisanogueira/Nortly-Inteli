@@ -5,8 +5,14 @@ import supertest from 'supertest';
 import { configureApp, createFastifyAdapter } from '../src/app-setup';
 import { AppModule } from '../src/app.module';
 import { ENV, type Env } from '../src/config/env';
+import { GITHUB_FETCHER, type GithubFetcher } from '../src/profile/interfaces/github-fetcher';
 import { minioEnv } from './minio';
 import { createTestDatabase } from './postgres';
+
+const offlineGithub: GithubFetcher = (url) => {
+  const login = url.split('/').pop() ?? 'octo';
+  return Promise.resolve(new Response(JSON.stringify({ login }), { status: 200 }));
+};
 
 export interface TestProviderOverride {
   provide: symbol | string;
@@ -65,6 +71,7 @@ export async function createTestApp(options: TestAppOptions = {}): Promise<TestA
     const builder = Test.createTestingModule({
       imports: [AppModule, ...(options.imports ?? [])],
     });
+    builder.overrideProvider(GITHUB_FETCHER).useValue(offlineGithub);
     for (const override of options.overrides ?? []) {
       builder.overrideProvider(override.provide).useValue(override.useValue);
     }

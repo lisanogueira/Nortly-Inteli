@@ -68,6 +68,7 @@ async function editDraft(
   edit(content);
   const res = await founder
     .mutate('put', `/admin/catalog/drafts/${draft.id}`)
+    .set('Idempotency-Key', `draft-${crypto.randomUUID()}`)
     .send({ content, version: draft.version })
     .expect(200);
   return catalogDraftViewSchema.parse(res.body);
@@ -137,7 +138,7 @@ describe('publishing a draft', () => {
       openDrafts: 0,
     });
     const detail = careerDetailSchema.parse(
-      (await founder.agent.get('/admin/catalog/careers/back-end').expect(200)).body,
+      (await founder.agent.get('/admin/catalog/careers/eixo-prova').expect(200)).body,
     );
     expect(detail.revisions.map((row) => [row.number, row.status])).toEqual([
       [2, 'published'],
@@ -308,7 +309,7 @@ describe('lineage and recommendation state across revisions', () => {
       }),
     ]);
     const detail = careerDetailSchema.parse(
-      (await founder.agent.get('/admin/catalog/careers/back-end').expect(200)).body,
+      (await founder.agent.get('/admin/catalog/careers/eixo-prova').expect(200)).body,
     );
     expect(detail.drafts[0]?.issues.map((issue) => issue.code)).toEqual(['origin_required']);
   });

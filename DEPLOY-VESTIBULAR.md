@@ -14,9 +14,14 @@ O Nortly original não foi alterado.
   Para criar enunciados novos no código, use o subagente `.claude/agents/gerador-enunciados.md` e a skill `.claude/skills/enunciados-inteli`.
 - Simulado (`/simulado`): 4 blocos de 8/6/6/4 questões, descarte de 1 por bloco, penalidade sem descarte, trilha adaptativa,
   120 minutos, sem voltar bloco, relatório por assunto e correção comentada. Banco de 62 questões autorais nos 17 assuntos do Anexo II.
+- Project Lab (`/projeto`, menu "Dinâmica"): 6 desafios autorais de dinâmica em grupo, escolha de papel
+  (facilitador, guardião do tempo, relator, questionador), roteiro de 30 minutos em 4 fases com cronômetro e o que a banca observa
+  em cada fase, autoavaliação em 10 indicadores na rubrica do Eixo Projeto (colaboração 40, comunicação 30, pensamento crítico 30),
+  foco do próximo treino e histórico. É autoavaliação, não nota oficial.
 - Documentos e prazos (`/edital`): checklist por etapa (salvo no navegador) e a linha do tempo do edital 2027.
 - Onboarding, landing (com roadmap das 4 fases) e textos revisados para o processo seletivo. As ferramentas de currículo e entrevista saíram da navegação.
-- Banco: migrações `writing_lab`, `generated_prompts` e `simulado`.
+- Tela de login e perfil com textos do vestibular.
+- Banco: migrações `writing_lab`, `generated_prompts`, `simulado` e `project_lab`.
 
 ## Rodar local
 
@@ -47,14 +52,14 @@ Em produção, gere outro, por exemplo com `node -e "console.log(require('crypto
 
 ## Estado dos testes
 
-- API: 1.631 testes de unidade, lint, formatação e estrutura passando.
+- API: 1.636 testes de unidade, lint, formatação e estrutura passando.
+- Integração (`npm run test:int`, precisa do Docker): 663 de 663 passando. Os testes antigos do Nortly foram atualizados para as trilhas novas,
+  e dois pontos do código que faziam consultas em paralelo dentro de transação (abrir tarefa e carregar revisão do catálogo) agora são sequenciais.
 - Web: `npm run check` passa (tipos, lint, estrutura e build).
-- Integração (`npm run test:int`): parte falha. Cerca de 22 arquivos já falhavam na main do Nortly;
-  os outros dependem dos ids e do tamanho das trilhas antigas (back-end, cloud, 4 a 6 tarefas por etapa) e precisam ser atualizados para o conteúdo novo.
 
 ## Roadmap
 
 - Fase 1, Fundamentos: banco de questões, classificação por assunto, simulador de quatro blocos e relatório de desempenho (disponível).
-- Fase 2, Preparação integral: Writing Lab e documentos (disponíveis); Portfolio Builder e Project Lab (em breve).
+- Fase 2, Preparação integral: Writing Lab e documentos (disponíveis); Project Lab (disponível); Portfolio Builder (em breve).
 - Fase 3, Inteligência: tutor, recomendações personalizadas e analytics de aprendizagem (em breve).
 - Fase 4, Comunidade e escala: comunidade e mentoria (disponíveis); relatórios públicos e novos processos seletivos (em breve).

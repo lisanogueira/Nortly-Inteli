@@ -27,7 +27,7 @@ describe('GET /admin/catalog/careers', () => {
     const reviewer = await reviewerAgent(testApp);
     const res = await reviewer.agent.get('/admin/catalog/careers').expect(403);
     expect(res.body).toMatchObject({ code: 'forbidden' });
-    await reviewer.agent.get('/admin/catalog/careers/back-end').expect(403);
+    await reviewer.agent.get('/admin/catalog/careers/eixo-prova').expect(403);
     await testApp.request().get('/admin/catalog/careers').expect(401);
   });
 
@@ -59,7 +59,7 @@ describe('GET /admin/catalog/careers/:careerId', () => {
     await onboardedAgent(testApp, { email: 'b@nortly.dev' });
     const second = await publishSecondRevision(testApp);
     await onboardedAgent(testApp, { email: 'c@nortly.dev' });
-    const res = await founder.agent.get('/admin/catalog/careers/back-end').expect(200);
+    const res = await founder.agent.get('/admin/catalog/careers/eixo-prova').expect(200);
     const detail = careerDetailSchema.parse(res.body);
     expect(detail.enrolledCount).toBe(3);
     expect(detail.currentRevision?.id).toBe(second.revisionId);
@@ -89,7 +89,7 @@ describe('GET /admin/catalog/careers/:careerId', () => {
     await create('draft-open', null);
     await create('draft-gone', new Date());
     const detail = careerDetailSchema.parse(
-      (await founder.agent.get('/admin/catalog/careers/back-end').expect(200)).body,
+      (await founder.agent.get('/admin/catalog/careers/eixo-prova').expect(200)).body,
     );
     expect(detail.openDrafts).toBe(1);
     expect(detail.drafts).toHaveLength(1);
@@ -242,7 +242,7 @@ describe('POST /admin/catalog/careers/:careerId/drafts', () => {
 describe('draft read, save and discard', () => {
   async function newDraft(founder: Awaited<ReturnType<typeof founderAgent>>, key: string) {
     const res = await founder
-      .mutate('post', '/admin/catalog/careers/back-end/drafts')
+      .mutate('post', '/admin/catalog/careers/eixo-prova/drafts')
       .set('Idempotency-Key', key)
       .send({})
       .expect(200);
@@ -262,6 +262,7 @@ describe('draft read, save and discard', () => {
       (
         await founder
           .mutate('put', `/admin/catalog/drafts/${draft.id}`)
+          .set('Idempotency-Key', `draft-${crypto.randomUUID()}`)
           .send({ content, version: 1 })
           .expect(200)
       ).body,
@@ -278,10 +279,12 @@ describe('draft read, save and discard', () => {
     const draft = await newDraft(founder, 'draft-key-1002');
     await founder
       .mutate('put', `/admin/catalog/drafts/${draft.id}`)
+      .set('Idempotency-Key', `draft-${crypto.randomUUID()}`)
       .send({ content: draft.content, version: 1 })
       .expect(200);
     const stale = await founder
       .mutate('put', `/admin/catalog/drafts/${draft.id}`)
+      .set('Idempotency-Key', `draft-${crypto.randomUUID()}`)
       .send({ content: draft.content, version: 1 })
       .expect(409);
     expect(stale.body).toMatchObject({
@@ -290,6 +293,7 @@ describe('draft read, save and discard', () => {
     });
     const bad = await founder
       .mutate('put', `/admin/catalog/drafts/${draft.id}`)
+      .set('Idempotency-Key', `draft-${crypto.randomUUID()}`)
       .send({ content: { summary: 1 }, version: 2 })
       .expect(422);
     expect(bad.body).toMatchObject({ code: 'invalid_body' });
@@ -309,7 +313,7 @@ describe('draft read, save and discard', () => {
       .transaction((tx) => tx.catalogDraft.findUniqueOrThrow({ where: { id: draft.id } }));
     expect(row.discardedAt).not.toBeNull();
     const detail = careerDetailSchema.parse(
-      (await founder.agent.get('/admin/catalog/careers/back-end').expect(200)).body,
+      (await founder.agent.get('/admin/catalog/careers/eixo-prova').expect(200)).body,
     );
     expect(detail.drafts).toEqual([]);
     const events = await testApp.app
@@ -336,7 +340,7 @@ describe('GET /admin/catalog/drafts/:draftId/preview', () => {
     const draft = catalogDraftViewSchema.parse(
       (
         await founder
-          .mutate('post', '/admin/catalog/careers/back-end/drafts')
+          .mutate('post', '/admin/catalog/careers/eixo-prova/drafts')
           .set('Idempotency-Key', 'draft-key-2001')
           .send({})
           .expect(200)
@@ -439,7 +443,7 @@ describe('unpublish and republish', () => {
     const bare = await republish(founder, 'simulado-adaptativo', 'switch-key-1006').expect(409);
     expect(bare.body).toMatchObject({ code: 'no_current_revision' });
     const short = await founder
-      .mutate('post', '/admin/catalog/careers/back-end/unpublish')
+      .mutate('post', '/admin/catalog/careers/eixo-prova/unpublish')
       .set('Idempotency-Key', 'switch-key-1007')
       .send({ reason: 'curto' })
       .expect(422);

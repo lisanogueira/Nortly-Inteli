@@ -153,7 +153,8 @@ it('never leaks a hidden field of a person who is not a mentor', async () => {
     .send({ situation: 'studying', jobTitle: 'Analista secreto' })
     .expect(200);
   const github = connectionsSchema.parse(
-    (await caio.agent.post('/profile/connections/github').expect(200)).body,
+    (await caio.agent.post('/profile/connections/github').send({ handle: 'caio-dev' }).expect(200))
+      .body,
   ).github;
   if (!github) throw new Error('expected a github handle');
   await caio.agent.get('/album').expect(200);

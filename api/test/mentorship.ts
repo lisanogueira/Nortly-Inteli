@@ -47,7 +47,7 @@ export async function carlaAgent(
   await database.transaction((tx) => nest.get(Trails).enroll(tx, row.id, 'eixo-prova', new Date()));
   await verifyMentor(testApp, row.id, new Date(), 'linkedin.com/in/carla-menezes');
   const agent = await signIn(testApp, row.email);
-  await agent.post('/profile/connections/github').expect(200);
+  await agent.post('/profile/connections/github').send({ handle: 'carla-menezes' }).expect(200);
   const user: UserRecord = {
     id: row.id,
     email: row.email,

@@ -161,6 +161,10 @@ describe('GET /admin/auth/google/callback', () => {
     ]).expect(302);
 
     const cookies = parseSetCookie(res);
-    expect(Object.keys(cookies).sort()).toEqual(['nortly_admin_oauth', 'nortly_admin_session']);
+    expect(Object.keys(cookies).sort()).toEqual([
+      'nortly_admin_invite',
+      'nortly_admin_oauth',
+      'nortly_admin_session',
+    ]);
   });
 });

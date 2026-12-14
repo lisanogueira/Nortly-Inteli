@@ -86,7 +86,7 @@ async function populate() {
   await bia.post('/timer/complete').send({ activeSeconds: 900 }).expect(200);
   await bia.get('/album').expect(200);
   await bia.post('/stages/be-s1/recommendation/helped').send({ helped: true }).expect(200);
-  await bia.post('/onboarding/careers/front-end/waitlist').expect(200);
+  await bia.post('/onboarding/careers/simulado-adaptativo/waitlist').expect(200);
   await bia.patch('/profile/privacy').send({ showRanking: false }).expect(200);
   await bia.patch('/notifications/preferences').send({ mentors: true }).expect(200);
   await bia

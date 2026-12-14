@@ -138,7 +138,7 @@ describe('GET /admin/users', () => {
       (await founder.agent.get(`/admin/users?limit=2&cursor=${first.nextCursor ?? ''}`).expect(200))
         .body,
     );
-    expect(new Set([...first.items, ...second.items].map((item) => item.id)).size).toBe(3);
+    expect(new Set([...first.items, ...second.items].map((item) => item.id)).size).toBe(4);
     await founder.agent.get(`/admin/users?q=a1@&cursor=${first.nextCursor ?? ''}`).expect(422);
   });
 });

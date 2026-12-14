@@ -56,26 +56,41 @@ export class PrismaCatalogRevisionRepository implements CatalogRevisionRepositor
   }
 
   async findRevisionContent(tx: Tx, revisionId: string): Promise<RevisionContent | null> {
-    const revision = await tx.catalogRevision.findUnique({
-      where: { id: revisionId },
+    const found = await tx.catalogRevision.findUnique({ where: { id: revisionId } });
+    if (!found) return null;
+    const stageRows = await tx.stage.findMany({
+      where: { revisionId },
+      orderBy: { index: 'asc' },
       include: {
-        stages: {
-          orderBy: { index: 'asc' },
+        tasks: {
+          ...byPosition,
           include: {
-            tasks: {
-              ...byPosition,
-              include: {
-                questions: { ...byPosition, include: { options: { ...byPosition } } },
-              },
-            },
-            materials: { ...byPosition },
-            certifications: { ...byPosition },
-            recommendation: true,
+            questions: { ...byPosition, include: { options: { ...byPosition } } },
           },
         },
       },
     });
-    if (!revision) return null;
+    const stageIds = stageRows.map((stage) => stage.id);
+    const materials = await tx.material.findMany({
+      where: { stageId: { in: stageIds } },
+      ...byPosition,
+    });
+    const certifications = await tx.certification.findMany({
+      where: { stageId: { in: stageIds } },
+      ...byPosition,
+    });
+    const recommendations = await tx.stageRecommendation.findMany({
+      where: { stageId: { in: stageIds } },
+    });
+    const revision = {
+      ...found,
+      stages: stageRows.map((stage) => ({
+        ...stage,
+        materials: materials.filter((material) => material.stageId === stage.id),
+        certifications: certifications.filter((item) => item.stageId === stage.id),
+        recommendation: recommendations.find((item) => item.stageId === stage.id) ?? null,
+      })),
+    };
     return {
       revisionId: revision.id,
       careerId: revision.careerId,

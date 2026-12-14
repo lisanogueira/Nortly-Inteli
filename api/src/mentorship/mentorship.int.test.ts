@@ -244,6 +244,7 @@ it('adds the refusal reason only while the request is refused', async () => {
       'reviewBusinessDays',
       'retryDays',
       'decisionReason',
+      'bio',
     ].sort(),
   );
 });

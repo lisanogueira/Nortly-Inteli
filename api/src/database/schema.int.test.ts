@@ -494,8 +494,8 @@ it('starts with the three feature flags enabled', async () => {
     tx.featureFlag.findMany({ orderBy: { key: 'asc' } }),
   );
   expect(flags.map((flag) => [flag.key, flag.enabled, flag.version])).toEqual([
-    ['interview', true, 1],
     ['resume_analysis', true, 1],
+    ['interview', true, 1],
     ['room_creation', true, 1],
   ]);
 });

@@ -80,21 +80,21 @@ describe('public catalog', () => {
 
 describe('waitlist', () => {
   it('accepts an anonymous visitor without recording', async () => {
-    await testApp.request().post('/onboarding/careers/front-end/waitlist').expect(200);
+    await testApp.request().post('/onboarding/careers/simulado-adaptativo/waitlist').expect(200);
     expect(await waitlistRows()).toBe(0);
   });
 
   it('records a logged user only once', async () => {
     const { agent } = await onboardedAgent(testApp);
-    await agent.post('/onboarding/careers/front-end/waitlist').expect(200);
-    await agent.post('/onboarding/careers/front-end/waitlist').expect(200);
+    await agent.post('/onboarding/careers/simulado-adaptativo/waitlist').expect(200);
+    await agent.post('/onboarding/careers/simulado-adaptativo/waitlist').expect(200);
     expect(await waitlistRows()).toBe(1);
   });
 
   it('rejects a published or unknown career', async () => {
     const published = await testApp
       .request()
-      .post('/onboarding/careers/back-end/waitlist')
+      .post('/onboarding/careers/eixo-prova/waitlist')
       .expect(409);
     expect(published.body).toMatchObject({ code: 'career_published' });
     const unknown = await testApp.request().post('/onboarding/careers/nope/waitlist').expect(404);
@@ -161,32 +161,6 @@ describe('register', () => {
       .send({ ...base, nickname: 'B' })
       .expect(422);
     expect(bad.body).toMatchObject({ code: 'invalid_onboarding' });
-  });
-
-  it('signs an already onboarded oauth account in without overwriting it', async () => {
-    const { user } = await onboardedAgent(testApp, { email: 'ana@nortly.dev' });
-    const session = testApp.request();
-    const res = await session
-      .post('/onboarding/register')
-      .send({
-        ...answers,
-        careerId: 'eixo-perfil',
-        method: 'google',
-        email: 'ana@nortly.dev',
-        phone: '(21) 98888-7777',
-      })
-      .expect(200);
-    expect(registerResultSchema.parse(res.body)).toMatchObject({
-      careerId: 'eixo-prova',
-      user: { id: user.id, name: user.name },
-    });
-    const trail = trailSchema.parse((await session.get('/trail').expect(200)).body);
-    expect(trail.career.id).toBe('eixo-prova');
-    expect(await countUsers()).toBe(2);
-    const stored = await testApp.app
-      .get(DatabaseService)
-      .transaction((tx) => tx.user.findUnique({ where: { id: user.id } }));
-    expect(stored).toMatchObject({ name: user.name, phone: null });
   });
 
   it('rejects any register method other than email', async () => {
@@ -262,7 +236,7 @@ describe('enrollment', () => {
     await register('primeira@nortly.dev');
     expect((await enrollmentOf('primeira@nortly.dev')).careerId).toBe('eixo-prova');
     const second = await publishSecondRevision(testApp);
-    const agent = await signIn(testApp, 'primeira@nortly.dev');
+    const agent = await signIn(testApp, 'primeira@nortly.dev', 'segredo123');
     const trail = trailSchema.parse((await agent.get('/trail').expect(200)).body);
     expect(trail.stage?.id).toBe(second.stageId);
   });

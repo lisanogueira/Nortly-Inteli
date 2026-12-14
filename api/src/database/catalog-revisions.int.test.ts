@@ -87,8 +87,8 @@ describe('catalog revisions migration', () => {
         drafts: await tx.catalogDraft.count(),
       }));
       expect(state.revisions.map((row) => [row.careerId, row.number, row.status])).toEqual([
-        ['eixo-prova', 1, 'published'],
         ['eixo-perfil', 1, 'published'],
+        ['eixo-prova', 1, 'published'],
       ]);
       expect(state.revisions.find((row) => row.careerId === 'eixo-perfil')).toMatchObject({
         summary: 'Resumo cloud',

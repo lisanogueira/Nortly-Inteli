@@ -133,23 +133,25 @@ export class PrismaContentRepository implements ContentRepository {
   }
 
   async findTask(tx: Tx, taskId: string): Promise<TaskContent | null> {
-    const task = await tx.task.findUnique({
-      where: { id: taskId },
-      include: {
-        stage: { select: { careerId: true } },
-        mentor: { select: { name: true } },
-        questions: {
-          ...byPosition,
-          include: { options: { ...byPosition } },
-        },
-      },
-    });
+    const task = await tx.task.findUnique({ where: { id: taskId } });
     if (!task) return null;
+    const stage = await tx.stage.findUniqueOrThrow({
+      where: { id: task.stageId },
+      select: { careerId: true },
+    });
+    const mentor = task.mentorId
+      ? await tx.user.findUnique({ where: { id: task.mentorId }, select: { name: true } })
+      : null;
+    const questions = await tx.question.findMany({
+      where: { taskId: task.id },
+      ...byPosition,
+      include: { options: { ...byPosition } },
+    });
     return {
       id: task.id,
       lineageId: task.lineageId,
       stageId: task.stageId,
-      careerId: task.stage.careerId,
+      careerId: stage.careerId,
       position: task.position,
       title: task.title,
       headline: task.headline,
@@ -159,8 +161,8 @@ export class PrismaContentRepository implements ContentRepository {
       topic: task.topic,
       readingMinutes: task.readingMinutes,
       reading: task.reading,
-      mentorName: task.mentor?.name ?? null,
-      questions: task.questions.map((question) => ({
+      mentorName: mentor?.name ?? null,
+      questions: questions.map((question) => ({
         id: question.id,
         prompt: question.prompt,
         correctOptionId: question.correctOptionId,
