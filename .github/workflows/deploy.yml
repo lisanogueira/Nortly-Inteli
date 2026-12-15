@@ -1,0 +1,241 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: SHA da imagem da API para voltar atras. Vazio publica o commit atual.
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.event_name != 'workflow_dispatch' || inputs.image_tag == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            api/package-lock.json
+            web/package-lock.json
+      - name: API unit checks
+        working-directory: api
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm run format:check
+          npm run check:structure
+          npm run test
+          npm run build
+      - name: Web check
+        working-directory: web
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL != '' && vars.VITE_API_URL || '/api' }}
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy-api:
+    needs: checks
+    if: >-
+      always() &&
+      github.ref == 'refs/heads/main' &&
+      vars.AWS_DEPLOY_ROLE_ARN != '' &&
+      (needs.checks.result == 'success' || needs.checks.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      id-token: write
+      contents: read
+      actions: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION != '' && vars.AWS_REGION || 'us-east-1' }}
+      IMAGE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.image_tag != '' && inputs.image_tag || github.sha }}
+      ROLLBACK: ${{ github.event_name == 'workflow_dispatch' && inputs.image_tag != '' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-duration-seconds: 7200
+      - name: Read stack config
+        id: config
+        run: |
+          set -euo pipefail
+          json=$(aws ssm get-parameters --output json --names \
+            /nortly-vestibular/config/instance-id \
+            /nortly-vestibular/config/ecr-repository-uri \
+            /nortly-vestibular/config/amplify-app-id \
+            /nortly-vestibular/config/backup-bucket \
+            /nortly-vestibular/config/cpu-arch \
+            /nortly-vestibular/config/api-host \
+            /nortly-vestibular/config/elastic-ip)
+          missing=$(echo "$json" | jq -r '.InvalidParameters | length')
+          test "$missing" = 0
+          value() { echo "$json" | jq -r --arg name "$1" '.Parameters[] | select(.Name == $name) | .Value'; }
+          echo "instance_id=$(value /nortly-vestibular/config/instance-id)" >> "$GITHUB_OUTPUT"
+          echo "repository=$(value /nortly-vestibular/config/ecr-repository-uri)" >> "$GITHUB_OUTPUT"
+          echo "amplify_app_id=$(value /nortly-vestibular/config/amplify-app-id)" >> "$GITHUB_OUTPUT"
+          echo "bucket=$(value /nortly-vestibular/config/backup-bucket)" >> "$GITHUB_OUTPUT"
+          echo "arch=$(value /nortly-vestibular/config/cpu-arch)" >> "$GITHUB_OUTPUT"
+          echo "api_host=$(value /nortly-vestibular/config/api-host)" >> "$GITHUB_OUTPUT"
+          echo "elastic_ip=$(value /nortly-vestibular/config/elastic-ip)" >> "$GITHUB_OUTPUT"
+      - name: Confirm rollback image
+        if: env.ROLLBACK == '1'
+        run: |
+          set -euo pipefail
+          aws ecr describe-images \
+            --repository-name nortly-vestibular-api \
+            --image-ids "imageTag=${IMAGE_TAG}" >/dev/null
+      - uses: docker/setup-qemu-action@v3
+        if: env.ROLLBACK != '1'
+      - uses: docker/setup-buildx-action@v3
+        if: env.ROLLBACK != '1'
+      - name: Build and push API image
+        if: env.ROLLBACK != '1'
+        uses: docker/build-push-action@v6
+        with:
+          context: api
+          file: api/Dockerfile
+          platforms: linux/${{ steps.config.outputs.arch }}
+          push: true
+          provenance: false
+          sbom: false
+          tags: |
+            ${{ steps.config.outputs.repository }}:${{ env.IMAGE_TAG }}
+            ${{ steps.config.outputs.repository }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Roll out on the instance
+        env:
+          INSTANCE_ID: ${{ steps.config.outputs.instance_id }}
+          REPOSITORY: ${{ steps.config.outputs.repository }}
+          BUCKET: ${{ steps.config.outputs.bucket }}
+          API_HOST: ${{ steps.config.outputs.api_host }}
+        run: |
+          set -euo pipefail
+          aws s3 cp deploy/docker-compose.yml "s3://${BUCKET}/deploy/docker-compose.yml"
+          aws s3 cp deploy/Caddyfile "s3://${BUCKET}/deploy/Caddyfile"
+          aws s3 cp deploy/render-env.py "s3://${BUCKET}/deploy/render-env.py"
+          aws s3 cp deploy/backup.sh "s3://${BUCKET}/deploy/backup.sh"
+          aws s3 cp deploy/remote-deploy.sh "s3://${BUCKET}/deploy/remote-deploy.sh"
+          params=$(jq -n \
+            --arg image "${REPOSITORY}:${IMAGE_TAG}" \
+            --arg sha "$IMAGE_TAG" \
+            --arg rollback "$ROLLBACK" \
+            --arg bucket "$BUCKET" \
+            '{commands: [
+              "set -euo pipefail",
+              "aws s3 cp s3://\($bucket)/deploy/remote-deploy.sh /opt/nortly/remote-deploy.sh",
+              "chmod 700 /opt/nortly/remote-deploy.sh",
+              "API_IMAGE='\''\($image)'\'' GIT_SHA='\''\($sha)'\'' ROLLBACK='\''\($rollback)'\'' /opt/nortly/remote-deploy.sh"
+            ]}')
+          command_id=""
+          for attempt in $(seq 1 30); do
+            if command_id=$(aws ssm send-command \
+              --instance-ids "$INSTANCE_ID" \
+              --document-name AWS-RunShellScript \
+              --timeout-seconds 1200 \
+              --comment "deploy ${IMAGE_TAG}" \
+              --query Command.CommandId \
+              --output text \
+              --parameters "$params"); then
+              break
+            fi
+            command_id=""
+            echo "SSM agent not ready (attempt ${attempt}); retrying"
+            sleep 10
+          done
+          test -n "$command_id"
+          echo "command ${command_id}"
+          status=Pending
+          for _ in $(seq 1 120); do
+            status=$(aws ssm get-command-invocation \
+              --command-id "$command_id" \
+              --instance-id "$INSTANCE_ID" \
+              --query Status --output text 2>/dev/null || true)
+            case "$status" in
+              Success) break ;;
+              Failed|Cancelled|TimedOut|Cancelling) break ;;
+              *) echo "instance ${status:-Pending}"; sleep 10 ;;
+            esac
+          done
+          aws ssm get-command-invocation \
+            --command-id "$command_id" \
+            --instance-id "$INSTANCE_ID" \
+            --query '[Status,StandardOutputContent,StandardErrorContent]' \
+            --output text
+          test "$status" = Success
+          curl -fsS --retry 20 --retry-delay 5 --retry-all-errors "https://${API_HOST}/health"
+          echo
+          echo "public health ok"
+
+  deploy-web:
+    needs: [checks, deploy-api]
+    if: always() && needs.checks.result == 'success' && needs.deploy-api.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      id-token: write
+      contents: read
+      actions: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION != '' && vars.AWS_REGION || 'us-east-1' }}
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-duration-seconds: 3600
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: site
+      - name: Publish to Amplify
+        run: |
+          set -euo pipefail
+          app_id=$(aws ssm get-parameter --name /nortly-vestibular/config/amplify-app-id --query Parameter.Value --output text)
+          (cd site && zip -qr ../site.zip .)
+          created=$(aws amplify create-deployment --app-id "$app_id" --branch-name main)
+          job_id=$(echo "$created" | jq -r .jobId)
+          upload_url=$(echo "$created" | jq -r .zipUploadUrl)
+          curl -fsS --retry 3 -H 'Content-Type: application/zip' --upload-file site.zip "$upload_url"
+          aws amplify start-deployment --app-id "$app_id" --branch-name main --job-id "$job_id" >/dev/null
+          for _ in $(seq 1 60); do
+            status=$(aws amplify get-job --app-id "$app_id" --branch-name main --job-id "$job_id" --query job.summary.status --output text)
+            echo "amplify ${status}"
+            case "$status" in
+              SUCCEED) exit 0 ;;
+              FAILED|CANCELLED) exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo 'amplify deploy timed out' >&2
+          exit 1

@@ -1,0 +1,100 @@
+name: nortly
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: /opt/nortly/postgres.env
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - max_connections=30
+      - -c
+      - work_mem=4MB
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U nortly -d nortly']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 384m
+    logging: *logging
+
+  minio:
+    image: alpine/minio:RELEASE.2025-10-15T17-29-55Z
+    user: root
+    command: server /data --console-address ':9001'
+    env_file: /opt/nortly/minio.env
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:9000/minio/health/live >/dev/null']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    mem_limit: 192m
+    logging: *logging
+
+  minio-init:
+    image: bitnamilegacy/minio-client:2025.7.21
+    env_file: /opt/nortly/minio.env
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: on-failure
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc mb --ignore-existing local/nortly
+        mc anonymous set download local/nortly/avatars
+    mem_limit: 128m
+    logging: *logging
+
+  api:
+    image: ${API_IMAGE:?set API_IMAGE in /opt/nortly/.env}
+    pull_policy: always
+    restart: unless-stopped
+    env_file: /opt/nortly/api.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    expose:
+      - '3333'
+    mem_limit: 700m
+    logging: *logging
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      API_HOST: ${API_HOST:?set API_HOST in /opt/nortly/.env}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 96m
+    logging: *logging
+
+volumes:
+  postgres-data:
+  minio-data:
+  caddy_data:
+  caddy_config:

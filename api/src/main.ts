@@ -3,14 +3,16 @@ import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import pino from 'pino';
 import { configureApp, createFastifyAdapter } from './app-setup';
 import { AppModule } from './app.module';
-import { ENV, type Env } from './config/env';
+import { ENV, parseEnv, type Env } from './config/env';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create<NestFastifyApplication>(AppModule, createFastifyAdapter(), {
-    bufferLogs: true,
-  });
-  const env = app.get<Env>(ENV);
-  await configureApp(app, env);
+  const env = parseEnv(process.env);
+  const app = await NestFactory.create<NestFastifyApplication>(
+    AppModule,
+    createFastifyAdapter(env.TRUSTED_PROXY_HOPS),
+    { bufferLogs: true },
+  );
+  await configureApp(app, app.get<Env>(ENV));
   app.enableShutdownHooks();
   await app.listen(env.PORT, '0.0.0.0');
 }
