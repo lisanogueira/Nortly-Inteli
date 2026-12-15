@@ -75,6 +75,8 @@ aws cloudformation deploy \
 
 Não mude o nome da stack. Os scripts procuram os parâmetros `/nortly-vestibular/...`.
 
+O workflow do GitHub não altera esta stack. Ele só lê os parâmetros que ela gravou, entre eles `app-url` e `cors-origins`, e na publicação seguinte regrava o ambiente da API com esses valores. Quando `cloudformation.yml` mudar, rode o mesmo `aws cloudformation deploy` de novo.
+
 O comando leva uns 10 minutos. No fim, a seção **Outputs** mostra:
 
 - `SiteUrl`: o site (ainda vazio até o primeiro deploy)
