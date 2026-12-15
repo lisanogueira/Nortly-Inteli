@@ -51,6 +51,7 @@ restore_previous() {
 trap restore_previous EXIT
 
 python3 "$ROOT/render-env.py"
+grep -E '^(APP_URL|CORS_ORIGIN)=' "$ROOT/api.env"
 REGISTRY=${API_IMAGE%%/*}
 aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 

@@ -301,8 +301,8 @@ Resources:
                   - amplify:ListJobs
                   - amplify:StartDeployment
                 Resource:
-                  - !Sub arn:aws:amplify:${AWS::Region}:${AWS::AccountId}:apps/${WebApp}
-                  - !Sub arn:aws:amplify:${AWS::Region}:${AWS::AccountId}:apps/${WebApp}/*
+                  - !Sub arn:aws:amplify:${AWS::Region}:${AWS::AccountId}:apps/${WebApp.AppId}
+                  - !Sub arn:aws:amplify:${AWS::Region}:${AWS::AccountId}:apps/${WebApp.AppId}/*
 
   InstanceRole:
     Type: AWS::IAM::Role
@@ -621,7 +621,7 @@ Resources:
       Value: !If
         - UseCustomWebOrigin
         - !Ref CustomWebOrigin
-        - !Sub 'https://main.${WebApp}.amplifyapp.com'
+        - !Sub 'https://main.${WebApp.AppId}.amplifyapp.com'
 
   CorsParameter:
     Type: AWS::SSM::Parameter
@@ -633,8 +633,8 @@ Resources:
         - - !If
             - UseCustomWebOrigin
             - !Ref CustomWebOrigin
-            - !Sub 'https://main.${WebApp}.amplifyapp.com'
-          - !Sub 'https://main.${WebApp}.amplifyapp.com'
+            - !Sub 'https://main.${WebApp.AppId}.amplifyapp.com'
+          - !Sub 'https://main.${WebApp.AppId}.amplifyapp.com'
           - !Ref ExtraCorsOrigin
 
   InstanceIdParameter:
@@ -711,7 +711,7 @@ Resources:
 Outputs:
   SiteUrl:
     Description: Abra este endereco depois do primeiro deploy.
-    Value: !Sub 'https://main.${WebApp}.amplifyapp.com'
+    Value: !Sub 'https://main.${WebApp.AppId}.amplifyapp.com'
   ApiUrl:
     Description: HTTPS da API. O navegador fala com o Amplify, que encaminha /api para ca.
     Value: !Sub
