@@ -199,6 +199,7 @@ Os snapshots do disco estão em **EC2 → Snapshots**, com a tag `Project=nortly
 ## Se algo falhar
 
 - O job **Deploy** ficou cinza (skipped): a variável `AWS_DEPLOY_ROLE_ARN` não está na aba **Variables**, ou não está na `main`.
+- `Could not assume role with OIDC` / `Not authorized to perform sts:AssumeRoleWithWebIdentity`: o papel só confia no público `sts.amazonaws.com` e no subject `repo:<owner>/<repo>:ref:refs/heads/main`. O IAM não avalia `job_workflow_ref`. Se a stack foi criada com o template antigo, rode de novo o `aws cloudformation deploy` desta página. O push na `main` não atualiza a stack, então o Deploy seguinte falha até esse comando.
 - A stack reclama que o provedor OIDC já existe: a conta já tem o provedor do GitHub. Apague o recurso `GitHubOidc` de uma cópia do template, troque o `Principal.Federated` do `DeployRole` pelo ARN do provedor existente e rode o `deploy` de novo. Numa conta nova isso não acontece.
 - A instância não aparece no Session Manager: espere o fim do user-data (alguns minutos) e leia `/var/log/nortly-bootstrap.log` quando a sessão abrir.
 - `https://<ip>.sslip.io/health` não abre: as portas 80 e 443 precisam estar abertas (a stack faz isso) e o nome sslip.io precisa resolver para o IP fixo. Rode o workflow outra vez; o Caddy tenta o certificado de novo.
