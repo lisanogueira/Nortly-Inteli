@@ -117,9 +117,20 @@ Se a variável já existir quando o PR entrar na `main`, o merge publica sozinho
 
 Se a `main` já tinha sido atualizada antes da variável, o workflow só roda os testes e pula o deploy. Aí: **Actions → Deploy → Run workflow**, deixe o campo do SHA vazio e confirme.
 
-A primeira vez demora mais: a imagem da API é compilada para ARM e o Caddy pede o certificado. Quando os dois jobs ficarem verdes, abra o `SiteUrl`, crie uma conta e confira se as trilhas aparecem. No log do job da API deve existir a linha `catalog seeded`.
+A primeira vez demora mais: a imagem da API é compilada para ARM e o Caddy pede o certificado. Quando o job **deploy-api** ficar verde, abra https://nortly.com.br (depois do DNS abaixo), crie uma conta e confira se as trilhas aparecem. No log deve existir a linha `catalog seeded` e `web files updated`.
 
-O certificado usa o Let's Encrypt no nome `sslip.io` do IP. Não é preciso comprar domínio para o HTTPS funcionar.
+O site e a API saem do mesmo servidor. O Caddy pede certificado Let's Encrypt para `api.nortly.com.br`, `nortly.com.br` e `www.nortly.com.br`. O web chama `https://api.nortly.com.br`. O Amplify não entra mais no deploy.
+
+## DNS de nortly.com.br
+
+A zona Route 53 `Z068758813QBLUNTG6MF2` ainda manda a raiz e o `www` para o CloudFront `d308ev7lv60zcg.cloudfront.net` (Amplify em outra conta). O papel do GitHub não altera o Route 53. Troque estes dois registros para o IP fixo `44.208.234.43` (não mexa no `api`, se ele já aponta para esse IP):
+
+| Nome | Tipo | Valor |
+| --- | --- | --- |
+| `nortly.com.br` | A | `44.208.234.43` |
+| `www.nortly.com.br` | A | `44.208.234.43` |
+
+Apague o alias para `d308ev7lv60zcg.cloudfront.net` nesses dois nomes. Não redirecione `www` para a raiz: os dois servem o site. Quando o DNS responder nesse IP, o Caddy emite os certificados sozinho (pode levar alguns minutos; se não sair, no servidor: `cd /opt/nortly && docker compose restart caddy`).
 
 ## Domínios próprios
 
@@ -148,7 +159,7 @@ aws cloudformation deploy \
 
 Parâmetros que você não repetir ficam como estavam (repositório, tipo de servidor, e-mail).
 
-6. **Actions → Deploy → Run workflow** com o SHA vazio. O Caddy pede o certificado do domínio novo e o Amplify passa a encaminhar `/api` para `https://api.virada.heloisanogueira.com`.
+6. **Actions → Deploy → Run workflow** com o SHA vazio. O Caddy pede o certificado do host da API. O site público deste deploy é o Caddy em `nortly.com.br`, não o Amplify.
 
 O endereço antigo do Amplify (`*.amplifyapp.com`) continua no CORS. Dá para usar os dois enquanto o domínio propaga. Quem já estava logado pode precisar entrar de novo.
 

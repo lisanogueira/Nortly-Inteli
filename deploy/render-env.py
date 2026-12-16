@@ -69,8 +69,11 @@ def main() -> None:
     image = os.environ['API_IMAGE']
     secrets = json.loads(param(f'{PREFIX}/api/secrets', decrypt=True))
     api_host = param(f'{PREFIX}/config/api-host')
-    app_url = param(f'{PREFIX}/config/app-url')
+    app_url = 'https://nortly.com.br'
     cors = param(f'{PREFIX}/config/cors-origins')
+    for origin in ('https://nortly.com.br', 'https://www.nortly.com.br'):
+        if origin not in [item.strip() for item in cors.split(',')]:
+            cors = f'{cors},{origin}' if cors else origin
     region = param(f'{PREFIX}/config/aws-region')
     password = secrets['postgresPassword']
     env = {
@@ -79,8 +82,8 @@ def main() -> None:
         'DATABASE_URL': f'postgres://nortly:{password}@postgres:5432/nortly?sslmode=disable',
         'JWT_SECRET': secrets['jwtSecret'],
         'AUTH_COOKIE_SECURE': 'true',
-        'AUTH_REFRESH_COOKIE_PATH': '/api/auth',
-        'TRUSTED_PROXY_HOPS': '2',
+        'AUTH_REFRESH_COOKIE_PATH': '/auth',
+        'TRUSTED_PROXY_HOPS': '1',
         'CORS_ORIGIN': cors,
         'APP_URL': app_url,
         'ADMIN_URL': app_url,

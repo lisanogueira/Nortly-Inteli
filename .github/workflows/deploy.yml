@@ -49,7 +49,7 @@ jobs:
       - name: Web check
         working-directory: web
         env:
-          VITE_API_URL: ${{ vars.VITE_API_URL != '' && vars.VITE_API_URL || '/api' }}
+          VITE_API_URL: https://api.nortly.com.br
         run: |
           set -euo pipefail
           npm ci
@@ -136,6 +136,11 @@ jobs:
             ${{ steps.config.outputs.repository }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - uses: actions/download-artifact@v4
+        if: env.ROLLBACK != '1'
+        with:
+          name: web-dist
+          path: site
       - name: Roll out on the instance
         env:
           INSTANCE_ID: ${{ steps.config.outputs.instance_id }}
@@ -149,6 +154,11 @@ jobs:
           aws s3 cp deploy/render-env.py "s3://${BUCKET}/deploy/render-env.py"
           aws s3 cp deploy/backup.sh "s3://${BUCKET}/deploy/backup.sh"
           aws s3 cp deploy/remote-deploy.sh "s3://${BUCKET}/deploy/remote-deploy.sh"
+          if [ "${ROLLBACK}" != "1" ] && [ -f site/index.html ]; then
+            (cd site && zip -qr ../site.zip .)
+            aws s3 cp site.zip "s3://${BUCKET}/deploy/web/site.zip"
+            echo "uploaded web bundle"
+          fi
           params=$(jq -n \
             --arg image "${REPOSITORY}:${IMAGE_TAG}" \
             --arg sha "$IMAGE_TAG" \
@@ -225,46 +235,3 @@ jobs:
           curl -fsS --retry 20 --retry-delay 5 --retry-all-errors "https://${API_HOST}/health"
           echo
           echo "public health ok"
-
-  deploy-web:
-    needs: [checks, deploy-api]
-    if: always() && needs.checks.result == 'success' && needs.deploy-api.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      id-token: write
-      contents: read
-      actions: read
-    env:
-      AWS_REGION: ${{ vars.AWS_REGION != '' && vars.AWS_REGION || 'us-east-1' }}
-    steps:
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
-          role-duration-seconds: 3600
-      - uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: site
-      - name: Publish to Amplify
-        run: |
-          set -euo pipefail
-          app_id=$(aws ssm get-parameter --name /nortly-vestibular/config/amplify-app-id --query Parameter.Value --output text)
-          (cd site && zip -qr ../site.zip .)
-          created=$(aws amplify create-deployment --app-id "$app_id" --branch-name main)
-          job_id=$(echo "$created" | jq -r .jobId)
-          upload_url=$(echo "$created" | jq -r .zipUploadUrl)
-          curl -fsS --retry 3 -H 'Content-Type: application/zip' --upload-file site.zip "$upload_url"
-          aws amplify start-deployment --app-id "$app_id" --branch-name main --job-id "$job_id" >/dev/null
-          for _ in $(seq 1 60); do
-            status=$(aws amplify get-job --app-id "$app_id" --branch-name main --job-id "$job_id" --query job.summary.status --output text)
-            echo "amplify ${status}"
-            case "$status" in
-              SUCCEED) exit 0 ;;
-              FAILED|CANCELLED) exit 1 ;;
-            esac
-            sleep 10
-          done
-          echo 'amplify deploy timed out' >&2
-          exit 1

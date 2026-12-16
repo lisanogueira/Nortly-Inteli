@@ -95,6 +95,33 @@ else
   echo 'rollback: skipping migrations and catalog seed'
 fi
 
+if aws s3 cp "s3://${BUCKET}/deploy/web/site.zip" /tmp/site.zip; then
+  python3 - <<'PY'
+import shutil
+import zipfile
+from pathlib import Path
+
+dest = Path("/opt/nortly/web")
+staging = Path("/tmp/web-new")
+shutil.rmtree(staging, ignore_errors=True)
+staging.mkdir()
+with zipfile.ZipFile("/tmp/site.zip") as bundle:
+    bundle.extractall(staging)
+dest.mkdir(parents=True, exist_ok=True)
+for child in dest.iterdir():
+    if child.is_dir():
+        shutil.rmtree(child)
+    else:
+        child.unlink()
+for child in staging.iterdir():
+    shutil.move(str(child), dest / child.name)
+PY
+  chmod -R a+rX /opt/nortly/web
+  echo "web files updated"
+else
+  echo "no web bundle at deploy/web/site.zip" >&2
+fi
+
 docker compose up -d --quiet-pull --remove-orphans
 
 api_ok=0
