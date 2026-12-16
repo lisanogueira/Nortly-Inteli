@@ -7,8 +7,8 @@ export interface DecisionNotice {
 
 const notices: Record<NoticeKind, DecisionNotice> = {
   verified: {
-    title: 'Você agora é mentor verificado',
-    body: 'Sua candidatura foi aprovada. O selo já aparece no seu perfil.',
+    title: 'Você agora é mentor(a) da Wave no Nortly',
+    body: 'Sua participação na Comunidade Wave foi confirmada. O selo já aparece no seu perfil.',
   },
   refused: {
     title: 'Sua candidatura a mentor foi recusada',

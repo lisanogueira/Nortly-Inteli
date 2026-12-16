@@ -516,6 +516,7 @@ model Profile {
   showRanking     Boolean  @default(true) @map("show_ranking")
   situation       String?
   jobTitle        String   @default("") @map("job_title")
+  targetCourse    String?  @map("target_course")
   linkedin        String?
   github          String?
   avatarKey       String?  @map("avatar_key")

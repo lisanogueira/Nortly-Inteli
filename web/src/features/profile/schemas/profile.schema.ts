@@ -22,6 +22,15 @@ export const privacySettingsSchema = z.object({
 
 export const situationSchema = z.enum(['studying', 'other-area', 'restarting', 'first-contact']);
 
+export const targetCourseSchema = z.enum([
+  'adm-tech',
+  'ciencia-computacao',
+  'engenharia-computacao',
+  'engenharia-software',
+  'sistemas-informacao',
+  'undecided',
+]);
+
 export const githubConnectFormSchema = z.object({
   handle: z
     .string()
@@ -48,6 +57,7 @@ export const profileOverviewSchema = z.object({
   }),
   situation: situationSchema.nullable(),
   jobTitle: z.string(),
+  targetCourse: targetCourseSchema.nullable().catch(null),
   connections: connectionsSchema,
   maxNotificationsPerDay: z.number(),
 }) satisfies z.ZodType<ProfileOverview>;
@@ -57,6 +67,7 @@ export const avatarSchema = z.object({ avatarUrl: z.string().nullable() });
 export const aboutFormSchema = z.object({
   situation: situationSchema.nullable().refine((value) => value !== null, 'Escolha uma opção.'),
   jobTitle: z.string().trim().max(80, 'Use até 80 caracteres.'),
+  targetCourse: targetCourseSchema.nullable(),
 }) satisfies z.ZodType<AboutFormValues>;
 
 const albumResponseSchema = z.object({

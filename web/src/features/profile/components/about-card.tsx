@@ -5,14 +5,24 @@ import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { TextField } from '@/shared/ui/text-field';
 import type { AboutFormController } from '../hooks/use-about-form';
-import type { SituationId } from '../interfaces/profile.interface';
+import type { SituationId, TargetCourseId } from '../interfaces/profile.interface';
 
 const situationIds: SituationId[] = ['studying', 'other-area', 'restarting', 'first-contact'];
+
+const courseIds: TargetCourseId[] = [
+  'ciencia-computacao',
+  'engenharia-computacao',
+  'engenharia-software',
+  'sistemas-informacao',
+  'adm-tech',
+  'undecided',
+];
 
 export interface AboutCardProps {
   about: AboutFormController;
   situationId: SituationId | null;
   jobTitle: string;
+  targetCourse: TargetCourseId | null;
 }
 
 function AboutRow({ label, value }: { label: string; value: string }) {
@@ -24,7 +34,7 @@ function AboutRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function AboutCard({ about, situationId, jobTitle }: AboutCardProps) {
+export function AboutCard({ about, situationId, jobTitle, targetCourse }: AboutCardProps) {
   const { t } = useTranslation('profile');
   const { form, situation } = about;
   return (
@@ -74,6 +84,32 @@ export function AboutCard({ about, situationId, jobTitle }: AboutCardProps) {
               </button>
             ))}
           </div>
+          <div
+            role="radiogroup"
+            aria-label={t('about.courseLabel')}
+            className="flex flex-col gap-2"
+          >
+            <span className="text-sm font-bold">{t('about.courseLabel')}</span>
+            <div className="flex flex-wrap gap-2">
+              {courseIds.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={about.targetCourse === id}
+                  onClick={() => {
+                    about.pickCourse(id);
+                  }}
+                  className={cn(
+                    'box-border min-h-11 cursor-pointer rounded-full border-[3px] border-solid bg-sunken px-4 text-btn-sm font-bold text-ink',
+                    about.targetCourse === id ? 'border-ink' : 'border-sunken',
+                  )}
+                >
+                  {t(`about.courses.${id}`)}
+                </button>
+              ))}
+            </div>
+          </div>
           <TextField
             label={t('about.jobTitle')}
             placeholder={t('about.jobTitlePlaceholder')}
@@ -96,6 +132,10 @@ export function AboutCard({ about, situationId, jobTitle }: AboutCardProps) {
           <AboutRow
             label={t('about.situationLabel')}
             value={situationId ? t(`about.situations.${situationId}.title`) : t('about.empty')}
+          />
+          <AboutRow
+            label={t('about.courseLabel')}
+            value={targetCourse ? t(`about.courses.${targetCourse}`) : t('about.empty')}
           />
           <AboutRow label={t('about.jobTitle')} value={jobTitle || t('about.empty')} />
         </div>

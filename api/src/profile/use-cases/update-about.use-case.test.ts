@@ -24,6 +24,25 @@ it('stores the trimmed job title', async () => {
   });
 });
 
+it('stores the course the candidate wants', async () => {
+  const { useCase, profileRepository } = await setup();
+  await useCase.execute('u1', {
+    situation: 'studying',
+    jobTitle: '3º ano',
+    targetCourse: 'engenharia-software',
+  });
+  expect(profileRepository.records.get('u1')).toMatchObject({
+    targetCourse: 'engenharia-software',
+  });
+});
+
+it('keeps the course when the request leaves it out', async () => {
+  const { useCase, profileRepository } = await setup();
+  await useCase.execute('u1', { situation: 'studying', jobTitle: 'x', targetCourse: 'adm-tech' });
+  await useCase.execute('u1', { situation: 'restarting', jobTitle: 'y' });
+  expect(profileRepository.records.get('u1')).toMatchObject({ targetCourse: 'adm-tech' });
+});
+
 it('requires onboarding', async () => {
   const { useCase } = await setup(false);
   await expect(

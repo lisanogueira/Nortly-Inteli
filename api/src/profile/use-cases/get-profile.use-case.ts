@@ -12,11 +12,15 @@ import { DatabaseService } from '../../database/database.service';
 import { StudyDays, XpLedger } from '../../progress';
 import { Trails } from '../../trail';
 import { Avatars } from '../avatars';
-import { situationValues, type ProfileOverview } from '../dtos/profile.dto';
+import { situationValues, targetCourseValues, type ProfileOverview } from '../dtos/profile.dto';
 import { Profiles } from '../profiles';
 
 function knownSituation(value: string | null): ProfileOverview['situation'] {
   return situationValues.find((situation) => situation === value) ?? null;
+}
+
+function knownCourse(value: string | null): ProfileOverview['targetCourse'] {
+  return targetCourseValues.find((course) => course === value) ?? null;
 }
 
 @Injectable()
@@ -58,6 +62,7 @@ export class GetProfileUseCase {
         },
         situation: knownSituation(record.situation),
         jobTitle: record.jobTitle,
+        targetCourse: knownCourse(record.targetCourse),
         connections: record.connections,
         maxNotificationsPerDay: productRules.pushPerDay,
       };

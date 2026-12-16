@@ -18,6 +18,7 @@ export class UpdateAboutUseCase {
       await this.profiles.saveAbout(tx, userId, {
         situation: about.situation,
         jobTitle: about.jobTitle.trim(),
+        ...(about.targetCourse === undefined ? {} : { targetCourse: about.targetCourse }),
       });
     });
   }

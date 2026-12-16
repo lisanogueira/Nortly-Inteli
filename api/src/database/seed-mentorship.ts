@@ -1,5 +1,5 @@
 import { FakeConnectionProvider } from '../profile/services/fake-connection-provider';
-import type { SeedMentor } from './seed-mentors';
+import { mentorEmailOf, type SeedMentor } from './seed-mentors';
 import type { SeedKit } from './seed-progress';
 import type { SocialSeedKit } from './seed-social-kit';
 import type { Tx } from './tx';
@@ -19,25 +19,25 @@ interface MentorProfile {
   github: boolean;
 }
 
-const profiles: Record<string, MentorProfile> = {
+export const mentorProfiles: Record<string, MentorProfile> = {
   'Carla Menezes': {
-    title: 'Aluna do Inteli, Engenharia de Software',
-    bio: 'Passei no vestibular do Inteli na segunda tentativa. Ajudo com redação e storytelling.',
+    title: 'Engenharia de Software · Comunidade Wave',
+    bio: 'Passei no vestibular do Inteli na segunda tentativa e hoje sou mentora do Eixo Perfil na Wave. Ajudo com redação e storytelling.',
     github: true,
   },
   'Rafael Lima': {
-    title: 'Aluno do Inteli, Ciência da Computação',
-    bio: 'Fui monitor de matemática no ensino médio. Gosto de explicar a resolução passo a passo.',
+    title: 'Ciência da Computação · Comunidade Wave',
+    bio: 'Cuido do Eixo Prova na Wave. Gosto de explicar a resolução passo a passo.',
     github: false,
   },
   'Júlia Prado': {
-    title: 'Aluna do Inteli, ADM Tech',
-    bio: 'Treino candidatos para a dinâmica do Eixo Projeto.',
+    title: 'ADM Tech · Comunidade Wave',
+    bio: 'Na Wave, treino candidatos para a dinâmica do Eixo Projeto.',
     github: true,
   },
   'Diego Santos': {
-    title: 'Aluno do Inteli, Sistemas de Informação',
-    bio: 'Vim de escola pública e entrei com bolsa. Respondo dúvidas sobre o processo e as bolsas.',
+    title: 'Sistemas de Informação · Comunidade Wave',
+    bio: 'Vim de escola pública e entrei com bolsa. Na Wave, respondo dúvidas sobre o processo e as bolsas.',
     github: false,
   },
 };
@@ -62,6 +62,20 @@ const trails: Record<
   },
 };
 
+export async function refreshMentorTexts(tx: Tx): Promise<number> {
+  let updated = 0;
+  for (const [name, profile] of Object.entries(mentorProfiles)) {
+    const user = await tx.user.findUnique({ where: { email: mentorEmailOf(name) } });
+    if (!user) continue;
+    const result = await tx.mentorship.updateMany({
+      where: { userId: user.id },
+      data: { jobTitle: profile.title, bio: profile.bio },
+    });
+    updated += result.count;
+  }
+  return updated;
+}
+
 function daysBefore(now: Date, days: number): Date {
   return new Date(now.getTime() - days * millisecondsPerDay);
 }
@@ -75,13 +89,13 @@ export async function seedMentorship(
 ): Promise<void> {
   const linkedin = new FakeConnectionProvider({ NODE_ENV: 'development' });
   for (const mentor of mentors) {
-    const profile = profiles[mentor.name];
+    const profile = mentorProfiles[mentor.name];
     if (!profile) throw new Error(`Mentor ${mentor.name} has no seed profile`);
     kit.clock.set(daysBefore(now, applicationDaysAgo));
     await social.applyMentorship.execute(mentor.id, {
       linkedinUrl: await linkedin.connect('linkedin', mentor),
       jobTitle: profile.title,
-      reason: 'Quero ajudar quem está começando a entrar na área.',
+      reason: 'Sou da Comunidade Wave e quero ajudar quem vai prestar o vestibular do Inteli.',
       consent: true,
     });
     await social.decisions.decideApplication(
