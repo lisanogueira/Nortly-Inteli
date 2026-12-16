@@ -385,8 +385,12 @@ Resources:
                   - !Sub ${BackupBucket.Arn}/deploy/*
                   - !Sub ${BackupBucket.Arn}/postgres/*
               - Effect: Allow
-                Action: s3:PutObject
-                Resource: !Sub ${BackupBucket.Arn}/postgres/*
+                Action:
+                  - s3:PutObject
+                  - s3:AbortMultipartUpload
+                Resource:
+                  - !Sub ${BackupBucket.Arn}/postgres/*
+                  - !Sub ${BackupBucket.Arn}/deploy/ssm-logs/*
               - Effect: Allow
                 Action:
                   - ec2:DescribeVolumes
