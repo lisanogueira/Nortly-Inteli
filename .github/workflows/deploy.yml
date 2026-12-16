@@ -144,8 +144,11 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          import os
           from pathlib import Path
-          path = Path.home() / ".docker" / "config.json"
+          base = Path(os.environ.get("DOCKER_CONFIG") or (Path.home() / ".docker"))
+          path = base / "config.json"
+          print(f"docker config {path} exists={path.exists()}")
           if not path.exists():
               raise SystemExit(0)
           cfg = json.loads(path.read_text())
@@ -156,8 +159,14 @@ jobs:
               for registry, helper in helpers.items()
               if "amazonaws.com" in registry
           }
+          auths = cfg.get("auths") or {}
+          cfg["auths"] = {
+              registry: auth
+              for registry, auth in auths.items()
+              if "amazonaws.com" in registry
+          }
           path.write_text(json.dumps(cfg))
-          print("docker credentials limited to ECR")
+          print("registries", sorted(cfg["credHelpers"]) + sorted(cfg["auths"]))
           PY
       - name: Read stack config
         id: config
@@ -192,6 +201,8 @@ jobs:
         if: env.ROLLBACK != '1'
       - uses: docker/setup-buildx-action@v3
         if: env.ROLLBACK != '1'
+        with:
+          driver: docker
       - name: Build and push API image
         if: env.ROLLBACK != '1'
         uses: docker/build-push-action@v6
@@ -205,8 +216,6 @@ jobs:
           tags: |
             ${{ steps.config.outputs.repository }}:${{ env.IMAGE_TAG }}
             ${{ steps.config.outputs.repository }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
       - uses: actions/download-artifact@v4
         if: env.ROLLBACK != '1'
         with:
