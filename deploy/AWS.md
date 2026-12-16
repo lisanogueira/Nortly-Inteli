@@ -77,6 +77,8 @@ Não mude o nome da stack. Os scripts procuram os parâmetros `/nortly-vestibula
 
 O workflow do GitHub não altera esta stack. Ele só lê os parâmetros que ela gravou, entre eles `app-url` e `cors-origins`, e na publicação seguinte regrava o ambiente da API com esses valores. Quando `cloudformation.yml` mudar, rode o mesmo `aws cloudformation deploy` de novo.
 
+A AMI ARM está fixa (`ami-0a4f5cb3e01fbae04`). Não troque `ArmAmi` pelo parâmetro SSM da "última Amazon Linux": cada update da stack passaria a trocar o servidor e apagaria o disco do Postgres e dos avatares. O parâmetro `GitHubOidcSubject` é o subject imutável deste repositório (`repo:lisanogueira@119270950/Nortly-Inteli@1496716522:ref:refs/heads/main`). O papel também aceita `repo:owner/nome:ref:refs/heads/main`.
+
 O comando leva uns 10 minutos. No fim, a seção **Outputs** mostra:
 
 - `SiteUrl`: o site (ainda vazio até o primeiro deploy)
@@ -199,7 +201,8 @@ Os snapshots do disco estão em **EC2 → Snapshots**, com a tag `Project=nortly
 ## Se algo falhar
 
 - O job **Deploy** ficou cinza (skipped): a variável `AWS_DEPLOY_ROLE_ARN` não está na aba **Variables**, ou não está na `main`.
-- `Could not assume role with OIDC` / `Not authorized to perform sts:AssumeRoleWithWebIdentity`: o papel só confia no público `sts.amazonaws.com` e no subject `repo:<owner>/<repo>:ref:refs/heads/main`. O IAM não avalia `job_workflow_ref`. Se a stack foi criada com o template antigo, rode de novo o `aws cloudformation deploy` desta página. O push na `main` não atualiza a stack, então o Deploy seguinte falha até esse comando.
+- `Could not assume role with OIDC` / `Not authorized to perform sts:AssumeRoleWithWebIdentity`: o papel confia no público `sts.amazonaws.com` e no subject da `main`, nas duas formas (`repo:owner/nome:...` e `repo:owner@id/nome@id:...`, o parâmetro `GitHubOidcSubject`). O IAM não avalia `job_workflow_ref`. Se a stack está antiga, rode de novo o `aws cloudformation deploy`. O push na `main` não atualiza a stack.
+- `401 Unauthorized` ao enviar a imagem para o ECR: o job precisa do login `aws-actions/amazon-ecr-login` depois de assumir o papel. Isso já está no workflow; atualize a `main` e rode o Deploy de novo.
 - A stack reclama que o provedor OIDC já existe: a conta já tem o provedor do GitHub. Apague o recurso `GitHubOidc` de uma cópia do template, troque o `Principal.Federated` do `DeployRole` pelo ARN do provedor existente e rode o `deploy` de novo. Numa conta nova isso não acontece.
 - A instância não aparece no Session Manager: espere o fim do user-data (alguns minutos) e leia `/var/log/nortly-bootstrap.log` quando a sessão abrir.
 - `https://<ip>.sslip.io/health` não abre: as portas 80 e 443 precisam estar abertas (a stack faz isso) e o nome sslip.io precisa resolver para o IP fixo. Rode o workflow outra vez; o Caddy tenta o certificado de novo.

@@ -11,6 +11,7 @@ Metadata:
           default: Repositorio GitHub
         Parameters:
           - GitHubRepository
+          - GitHubOidcSubject
       - Label:
           default: Servidor
         Parameters:
@@ -33,7 +34,14 @@ Parameters:
     Type: String
     Default: lisanogueira/Nortly-Inteli
     AllowedPattern: '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'
-    Description: owner/nome. So a branch main deste repositorio pode publicar.
+    Description: owner/nome. Entra no subject OIDC no formato repo:owner/nome:ref:refs/heads/main.
+  GitHubOidcSubject:
+    Type: String
+    Default: 'repo:lisanogueira@119270950/Nortly-Inteli@1496716522:ref:refs/heads/main'
+    AllowedPattern: '^repo:[A-Za-z0-9_.@/-]+:ref:refs/heads/main$'
+    Description: >-
+      Subject OIDC imutavel (repo:owner@id/nome@id:ref:refs/heads/main).
+      O papel aceita este valor e tambem repo:owner/nome:ref:refs/heads/main.
   InstanceType:
     Type: String
     Default: t4g.small
@@ -63,12 +71,18 @@ Parameters:
     Default: https://virada.heloisanogueira.com
     AllowedPattern: '^$|^https://[A-Za-z0-9.-]+$'
     Description: Origem extra liberada no CORS, alem da URL do Amplify.
+  # Pin the ARM image. Resolving the latest AL2023 SSM parameter on every
+  # update replaces the instance and deletes the Postgres and MinIO volume.
   ArmAmi:
-    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
-    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64
+    Type: AWS::EC2::Image::Id
+    Default: ami-0a4f5cb3e01fbae04
+    Description: AMI ARM64 fixa da instancia que ja esta no ar. Nao volte para o parametro SSM latest.
+  # Only used if InstanceType is t3. Still the moving SSM latest image, so
+  # switching to it or updating while that path changes replaces the instance.
   X64Ami:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: So para t3.micro ou t3.small. Aponta para a AMI mais nova e troca a instancia no update.
 
 Conditions:
   HasAlertEmail: !Not [!Equals [!Ref AlertEmail, '']]
@@ -242,7 +256,10 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepository}:ref:refs/heads/main
+              StringLike:
+                token.actions.githubusercontent.com:sub:
+                  - !Sub 'repo:${GitHubRepository}:ref:refs/heads/main'
+                  - !Ref GitHubOidcSubject
       Policies:
         - PolicyName: deploy
           PolicyDocument:
