@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Roll out the API image already in ECR. Migrate, then seed the catalog once.
-set -euo pipefail
+set -Eeuo pipefail
 umask 077
+trap 'echo "remote-deploy failed at line $LINENO: $BASH_COMMAND (exit $?)" >&2' ERR
 
 ROOT=/opt/nortly
 cd "$ROOT"
@@ -39,7 +40,7 @@ fi
 
 restore_previous() {
   local status=$?
-  trap - EXIT
+  trap - EXIT ERR
   if [ "$status" -ne 0 ] && [ -f /tmp/nortly.env.prev ] && [ -f /tmp/nortly.api.env.prev ]; then
     echo 'deploy failed; restoring the previous release' >&2
     cp /tmp/nortly.env.prev "$ROOT/.env"
@@ -51,13 +52,19 @@ restore_previous() {
 trap restore_previous EXIT
 
 python3 "$ROOT/render-env.py"
-grep -E '^(APP_URL|CORS_ORIGIN)=' "$ROOT/api.env"
+grep -E '^(APP_URL|CORS_ORIGIN)=' "$ROOT/api.env" || echo 'warning: APP_URL or CORS_ORIGIN missing from api.env' >&2
 REGISTRY=${API_IMAGE%%/*}
-aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
+export DOCKER_CLI_HINTS=false
+login_status=0
+aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY" || login_status=$?
+if [ "$login_status" -ne 0 ]; then
+  echo "docker login failed (exit ${login_status})" >&2
+  exit "$login_status"
+fi
 
 echo "pulling ${API_IMAGE}"
-docker compose pull api
-docker compose up -d postgres minio
+docker compose pull -q api
+docker compose up -d --quiet-pull postgres minio
 
 for _ in $(seq 1 30); do
   if docker compose exec -T postgres pg_isready -U nortly -d nortly; then
@@ -75,10 +82,10 @@ docker compose exec -T postgres pg_dump -U nortly --no-owner --no-acl nortly \
 echo "backup s3://${BUCKET}/${DUMP_KEY}"
 
 if [ "${ROLLBACK:-0}" != '1' ]; then
-  docker compose run --rm --no-deps api npx prisma migrate deploy
+  docker compose run --rm --quiet-pull --no-deps api npx prisma migrate deploy
   SEEDED=$(aws ssm get-parameter --region "$REGION" --name /nortly-vestibular/state/catalog-seeded --query Parameter.Value --output text 2>/dev/null || true)
   if [ "$SEEDED" != 'true' ]; then
-    docker compose run --rm --no-deps api node dist/database/seed-catalog.js
+    docker compose run --rm --quiet-pull --no-deps api node dist/database/seed-catalog.js
     aws ssm put-parameter --region "$REGION" --name /nortly-vestibular/state/catalog-seeded --type String --value true --overwrite >/dev/null
     echo 'catalog seeded'
   else
@@ -88,31 +95,40 @@ else
   echo 'rollback: skipping migrations and catalog seed'
 fi
 
-docker compose up -d --remove-orphans
+docker compose up -d --quiet-pull --remove-orphans
 
+api_ok=0
 for _ in $(seq 1 36); do
   if docker compose exec -T api node -e "fetch('http://127.0.0.1:3333/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then
+    api_ok=1
     break
   fi
   sleep 5
 done
-docker compose exec -T api node -e "fetch('http://127.0.0.1:3333/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+test "$api_ok" = 1
 
 API_HOST=$(aws ssm get-parameter --region "$REGION" --name /nortly-vestibular/config/api-host --query Parameter.Value --output text)
+https_ok=0
 for _ in $(seq 1 36); do
   if curl -fsS --resolve "${API_HOST}:443:127.0.0.1" "https://${API_HOST}/health"; then
     echo
     echo "https://${API_HOST}/health ok"
+    https_ok=1
     break
   fi
   sleep 5
 done
-curl -fsS --resolve "${API_HOST}:443:127.0.0.1" "https://${API_HOST}/health" >/dev/null
+test "$https_ok" = 1
 
+mkdir -p /etc/cron.d
 cat >/etc/cron.d/nortly-backup <<'EOF'
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 15 4 * * * root /opt/nortly/backup.sh >> /var/log/nortly-backup.log 2>&1
 EOF
 chmod 644 /etc/cron.d/nortly-backup
+if ! systemctl enable --now crond >/dev/null 2>&1; then
+  dnf install -y cronie >/dev/null && systemctl enable --now crond >/dev/null 2>&1 \
+    || echo 'daily backup cron file written but crond is not running' >&2
+fi
 echo "deployed ${API_IMAGE}"
