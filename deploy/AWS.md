@@ -119,7 +119,7 @@ Se a `main` já tinha sido atualizada antes da variável, o workflow só roda os
 
 A primeira vez demora mais: a imagem da API é compilada para ARM e o Caddy pede o certificado. Quando o job **deploy-api** ficar verde, abra https://nortly.com.br (depois do DNS abaixo), crie uma conta e confira se as trilhas aparecem. No log deve existir a linha `catalog seeded` e `web files updated`.
 
-O site e a API saem do mesmo servidor. O Caddy pede certificado Let's Encrypt para `api.nortly.com.br`, `nortly.com.br` e `www.nortly.com.br`. O web chama `https://api.nortly.com.br`. O Amplify não entra mais no deploy.
+O site e a API saem do mesmo servidor. O Caddy pede certificado para `api.nortly.com.br`, `nortly.com.br` e `www.nortly.com.br` (Let's Encrypt e, se esse recusar, ZeroSSL). Os certificados ficam em `/opt/nortly/caddy-data` no disco da instância, então um redeploy não apaga. O web chama `https://api.nortly.com.br`. O Amplify não entra mais no deploy.
 
 ## DNS de nortly.com.br
 
