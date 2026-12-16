@@ -89,13 +89,11 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - /opt/nortly/web:/srv/web:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      - /opt/nortly/caddy-data:/data
+      - /opt/nortly/caddy-config:/config
     mem_limit: 96m
     logging: *logging
 
 volumes:
   postgres-data:
   minio-data:
-  caddy_data:
-  caddy_config:

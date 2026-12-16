@@ -20,6 +20,12 @@ REGION=$(cat "$ROOT/region")
 export AWS_DEFAULT_REGION="$REGION"
 BUCKET=$(aws ssm get-parameter --region "$REGION" --name /nortly-vestibular/config/backup-bucket --query Parameter.Value --output text)
 
+if [ -f "$ROOT/Caddyfile" ]; then
+  cp "$ROOT/Caddyfile" /tmp/nortly.Caddyfile.prev
+fi
+if [ -f "$ROOT/docker-compose.yml" ]; then
+  cp "$ROOT/docker-compose.yml" /tmp/nortly.compose.prev
+fi
 aws s3 cp "s3://${BUCKET}/deploy/docker-compose.yml" "$ROOT/docker-compose.yml"
 aws s3 cp "s3://${BUCKET}/deploy/Caddyfile" "$ROOT/Caddyfile"
 aws s3 cp "s3://${BUCKET}/deploy/render-env.py" "$ROOT/render-env.py"
@@ -45,7 +51,13 @@ restore_previous() {
     echo 'deploy failed; restoring the previous release' >&2
     cp /tmp/nortly.env.prev "$ROOT/.env"
     cp /tmp/nortly.api.env.prev "$ROOT/api.env"
-    docker compose up -d || true
+    if [ -f /tmp/nortly.Caddyfile.prev ]; then
+      cp /tmp/nortly.Caddyfile.prev "$ROOT/Caddyfile"
+    fi
+    if [ -f /tmp/nortly.compose.prev ]; then
+      cp /tmp/nortly.compose.prev "$ROOT/docker-compose.yml"
+    fi
+    docker compose up -d --quiet-pull || true
   fi
   exit "$status"
 }
@@ -122,6 +134,23 @@ else
   echo "no web bundle at deploy/web/site.zip" >&2
 fi
 
+mkdir -p /opt/nortly/caddy-data /opt/nortly/caddy-config
+if [ -z "$(ls -A /opt/nortly/caddy-data 2>/dev/null || true)" ]; then
+  vol=$(docker volume ls -q | grep '_caddy_data$' | head -n 1 || true)
+  if [ -n "$vol" ]; then
+    echo "copying certificates from volume ${vol}"
+    docker run --rm -v "${vol}:/from:ro" -v /opt/nortly/caddy-data:/to caddy:2.10-alpine \
+      sh -c 'cp -a /from/. /to/' || echo 'certificate copy failed' >&2
+  fi
+fi
+echo "--- certificates before reload ---"
+find /opt/nortly/caddy-data -type f -name '*.crt' 2>/dev/null | head -n 40 || true
+set -a
+# shellcheck disable=SC1091
+. /opt/nortly/.env
+set +a
+docker run --rm -e API_HOST -v /opt/nortly/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2.10-alpine \
+  caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 docker compose up -d --quiet-pull --remove-orphans
 
 api_ok=0
@@ -134,18 +163,23 @@ for _ in $(seq 1 36); do
 done
 test "$api_ok" = 1
 
-API_HOST=$(aws ssm get-parameter --region "$REGION" --name /nortly-vestibular/config/api-host --query Parameter.Value --output text)
 https_ok=0
 for _ in $(seq 1 36); do
-  if curl -fsS --resolve "${API_HOST}:443:127.0.0.1" "https://${API_HOST}/health"; then
-    echo
-    echo "https://${API_HOST}/health ok"
+  if curl -fsS --resolve api.nortly.com.br:443:127.0.0.1 https://api.nortly.com.br/health >/dev/null \
+    && curl -fsS --resolve nortly.com.br:443:127.0.0.1 https://nortly.com.br/ >/dev/null \
+    && curl -fsS --resolve www.nortly.com.br:443:127.0.0.1 https://www.nortly.com.br/ >/dev/null; then
+    echo "tls ok for api.nortly.com.br, nortly.com.br and www.nortly.com.br"
     https_ok=1
     break
   fi
   sleep 5
 done
-test "$https_ok" = 1
+if [ "$https_ok" != 1 ]; then
+  echo "--- caddy errors ---" >&2
+  docker compose logs --tail 120 caddy 2>&1 | grep -Ei 'error|acme|certificate|rate|obtain|challenge|zerossl' >&2 || true
+  echo 'tls not ready for api, apex and www' >&2
+  exit 1
+fi
 
 mkdir -p /etc/cron.d
 cat >/etc/cron.d/nortly-backup <<'EOF'

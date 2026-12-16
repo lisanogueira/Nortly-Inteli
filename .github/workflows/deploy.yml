@@ -10,17 +10,68 @@ on:
         required: false
         default: ''
         type: string
+      diagnose:
+        description: So le os logs do Caddy. Nao publica.
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 concurrency:
-  group: production-deploy
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.diagnose && 'diagnose-caddy' || 'production-deploy' }}
   cancel-in-progress: false
 
 jobs:
+  diagnose:
+    if: github.event_name == 'workflow_dispatch' && inputs.diagnose
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION != '' && vars.AWS_REGION || 'us-east-1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-duration-seconds: 3600
+      - name: Caddy status over SSM
+        run: |
+          set -euo pipefail
+          instance_id=$(aws ssm get-parameter --name /nortly-vestibular/config/instance-id --query Parameter.Value --output text)
+          b64=$(python3 -c 'import base64,pathlib; print(base64.b64encode(pathlib.Path("deploy/diagnose.sh").read_bytes()).decode())')
+          params=$(jq -n --arg b64 "$b64" '{commands: ["echo \($b64) | base64 -d | bash"]}')
+          command_id=$(aws ssm send-command \
+            --instance-ids "$instance_id" \
+            --document-name AWS-RunShellScript \
+            --timeout-seconds 120 \
+            --comment diagnose-caddy \
+            --query Command.CommandId \
+            --output text \
+            --parameters "$params")
+          echo "command ${command_id}"
+          status=Pending
+          for _ in $(seq 1 30); do
+            status=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$instance_id" --query Status --output text 2>/dev/null || true)
+            case "$status" in
+              Success|Failed|Cancelled|TimedOut) break ;;
+              *) sleep 5 ;;
+            esac
+          done
+          aws ssm get-command-invocation \
+            --command-id "$command_id" \
+            --instance-id "$instance_id" \
+            --query '[Status,StandardOutputContent,StandardErrorContent]' \
+            --output text
+          test "$status" = Success
+
   checks:
-    if: github.event_name != 'workflow_dispatch' || inputs.image_tag == ''
+    if: (github.event_name != 'workflow_dispatch' || inputs.image_tag == '') && inputs.diagnose != true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -65,6 +116,7 @@ jobs:
     needs: checks
     if: >-
       always() &&
+      inputs.diagnose != true &&
       github.ref == 'refs/heads/main' &&
       vars.AWS_DEPLOY_ROLE_ARN != '' &&
       (needs.checks.result == 'success' || needs.checks.result == 'skipped')

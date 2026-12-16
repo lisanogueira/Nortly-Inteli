@@ -1,3 +1,8 @@
+{
+	cert_issuer acme
+	cert_issuer zerossl
+}
+
 {$API_HOST} {
 	encode zstd gzip
 	header {
