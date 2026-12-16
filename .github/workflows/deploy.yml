@@ -140,6 +140,25 @@ jobs:
           role-duration-seconds: 7200
       - uses: aws-actions/amazon-ecr-login@v2
         id: ecr
+      - name: Keep Docker Hub anonymous
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path.home() / ".docker" / "config.json"
+          if not path.exists():
+              raise SystemExit(0)
+          cfg = json.loads(path.read_text())
+          cfg.pop("credsStore", None)
+          helpers = cfg.get("credHelpers") or {}
+          cfg["credHelpers"] = {
+              registry: helper
+              for registry, helper in helpers.items()
+              if "amazonaws.com" in registry
+          }
+          path.write_text(json.dumps(cfg))
+          print("docker credentials limited to ECR")
+          PY
       - name: Read stack config
         id: config
         run: |
