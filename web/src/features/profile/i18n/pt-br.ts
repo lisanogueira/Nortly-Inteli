@@ -84,7 +84,7 @@ export const profilePtBr = {
       'Elas aparecem no seu perfil só se você ligar em Privacidade e dados. Nada é publicado em seu nome.',
     linkedin: {
       title: 'LinkedIn',
-      body: 'Confirma o link do seu perfil e é o primeiro passo para quem é da Comunidade Wave virar mentor(a). Não traz outros dados seus.',
+      body: 'Confirma o link do seu perfil e é o primeiro passo para veteranos do Inteli virarem mentores. Não traz outros dados seus.',
     },
     github: {
       title: 'GitHub',

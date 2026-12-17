@@ -119,7 +119,7 @@ export const shellPtBr = {
       },
       communityTabs: {
         title: 'Três jeitos de participar',
-        body: 'Conversas para dúvidas, Salas para estudar junto com timer e Mentores para pedir ajuda ao pessoal da Comunidade Wave, que já passou pelo processo seletivo.',
+        body: 'Conversas para dúvidas, Salas para estudar junto com timer e Mentores para pedir ajuda a veteranos do Inteli, que já passaram pelo processo seletivo.',
       },
       communityContent: {
         title: 'Tudo sem áudio nem vídeo',

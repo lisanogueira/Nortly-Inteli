@@ -12,7 +12,7 @@ export const communityPtBr = {
     mentores: 'Mentores',
   },
   tags: { duvida: 'Dúvida', conquista: 'Conquista' },
-  mentorBadge: 'Mentoria Wave',
+  mentorBadge: 'Mentoria veterana',
   you: 'Você',
   feed: {
     composerLabel: 'Pergunte ou compartilhe',
@@ -72,7 +72,7 @@ export const communityPtBr = {
     ruleRooms: 'Salas de até 8 pessoas, sem áudio e sem vídeo.',
     rulePosts: 'Posts de até 1.000 caracteres, só com links.',
     ruleKind: 'Seja gentil. Denúncias são analisadas em até 48 h.',
-    mentorTitle: 'É da Comunidade Wave?',
+    mentorTitle: 'Já estuda no Inteli?',
     mentorBody: 'Seja mentor(a) e ganhe o selo depois que a equipe confirmar.',
   },
   report: {
@@ -195,13 +195,13 @@ export const communityPtBr = {
   },
   mentors: {
     intro:
-      'Os mentores são o pessoal da Comunidade Wave: estudantes do Inteli que já passaram pelo processo seletivo. Eles recomendam conteúdos nas etapas e respondem dúvidas aqui.',
+      'Os mentores são veteranos do Inteli: estudantes que já passaram pelo processo seletivo. Eles recomendam conteúdos nas etapas e respondem dúvidas aqui.',
     open: 'Ver perfil de {{name}}',
     helped: '{{career}} · {{helped}} “ajudou”',
     helpedOnly: '{{helped}} “ajudou”',
     emptyTitle: 'Nenhum mentor por aqui ainda',
     emptyBody:
-      'Quando alguém da Wave for confirmado como mentor(a) do seu eixo, aparece nesta lista.',
+      'Quando um veterano do Inteli for confirmado como mentor(a) do seu eixo, aparece nesta lista.',
   },
   room: roomPtBr,
   errors: {
