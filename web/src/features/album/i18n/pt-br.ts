@@ -65,7 +65,7 @@ export const albumPtBr = {
     'with-mentor': {
       title: 'Com mentor',
       rule: 'Tarefa de mentor',
-      detail: 'Conclua uma tarefa recomendada por um(a) mentor(a) da Comunidade Wave.',
+      detail: 'Conclua uma tarefa recomendada por um(a) mentor(a) veterano(a) do Inteli.',
     },
     resume: {
       title: 'Primeira revisão',

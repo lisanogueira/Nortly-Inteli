@@ -27,7 +27,7 @@ export const mentorsPtBr = {
   required: 'Os dois primeiros são obrigatórios para aprovar.',
   check: {
     linkedinMatches: 'O LinkedIn público confere com o pedido',
-    roleConfirmed: 'Estuda no Inteli e faz parte da Comunidade Wave',
+    roleConfirmed: 'Estuda no Inteli (curso e semestre se confirmam)',
     motivationAdequate: 'A motivação é adequada',
   },
   decision: 'Decisão',

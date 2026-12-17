@@ -15,13 +15,13 @@ export const mentorshipPtBr = {
       refused: 'Não aprovada',
     },
     body: {
-      none: 'Faz parte da Comunidade Wave? Ajude quem está se preparando para o vestibular e ganhe o selo de mentor(a) depois que a equipe confirmar sua participação.',
+      none: 'Já estuda no Inteli? Ajude quem está se preparando para o vestibular e ganhe o selo de mentor(a) depois que a equipe confirmar que você é do Inteli.',
       pending:
-        'Estamos confirmando sua participação na Wave. A revisão leva até {{days}} dias úteis e você recebe uma notificação.',
+        'Estamos confirmando que você estuda no Inteli. A revisão leva até {{days}} dias úteis e você recebe uma notificação.',
       verified:
-        'O selo de mentor(a) da Wave aparece nas suas recomendações e respostas. Você pode criar trilhas próprias, depois de revisão.',
+        'O selo de mentor(a) veterano(a) aparece nas suas recomendações e respostas. Você pode criar trilhas próprias, depois de revisão.',
       refused:
-        'Não conseguimos confirmar sua participação na Wave. Dá para corrigir e pedir de novo depois de {{days}} dias.',
+        'Não conseguimos confirmar que você estuda no Inteli. Dá para corrigir e pedir de novo depois de {{days}} dias.',
     },
     cta: {
       none: 'Quero ser mentor(a)',
@@ -32,29 +32,29 @@ export const mentorshipPtBr = {
     },
   },
   intro: {
-    title: 'Mentoria da Comunidade Wave',
-    kicker: 'Para quem é da Wave e já estuda no Inteli',
-    lead: 'Quem passou pelo processo seletivo ajuda quem vem agora. Peça o selo e a equipe confirma sua participação na Wave.',
+    title: 'Mentoria de veteranos',
+    kicker: 'Para quem já estuda no Inteli',
+    lead: 'Quem passou pelo processo seletivo ajuda quem vem agora. Peça o selo e a equipe confirma que você é do Inteli.',
     whatTitle: 'O que você pode fazer',
     benefits: {
       recommend: 'Recomendar materiais dentro das etapas de cada eixo',
       answer: 'Responder dúvidas sobre a prova, as redações e a dinâmica',
       create: 'Criar trilhas próprias, depois de revisão',
     },
-    note: 'O selo só aparece depois que a equipe confere seu LinkedIn e sua participação na Wave. Recomendações de mentor sempre mostram quem recomendou.',
+    note: 'O selo só aparece depois que a equipe confere seu LinkedIn e seu curso no Inteli. Recomendações de mentor sempre mostram quem recomendou.',
     connect: 'Conectar meu LinkedIn',
     connectError: 'Não deu para conectar o LinkedIn. Tente de novo.',
   },
   form: {
     chip: 'Verificação',
     title: 'Conectar LinkedIn',
-    lead: 'Usamos o link do seu perfil só para conferir que você estuda no Inteli e faz parte da Wave. Não publicamos nada em seu nome.',
+    lead: 'Usamos o link do seu perfil só para conferir que você estuda no Inteli. Não publicamos nada em seu nome.',
     linkedin: 'Link do perfil no LinkedIn',
     linkedinPlaceholder: 'linkedin.com/in/seu-nome',
-    jobTitle: 'Curso, semestre e papel na Wave',
-    jobTitlePlaceholder: 'Ex.: Engenharia de Software, 3º semestre, mentora do Eixo Perfil',
+    jobTitle: 'Curso e semestre no Inteli',
+    jobTitlePlaceholder: 'Ex.: Engenharia de Software, 3º semestre',
     jobTitleHint:
-      'Mentores são estudantes do Inteli que fazem parte da Comunidade Wave. A equipe confere antes de liberar o selo.',
+      'Mentores são veteranos do Inteli, que já passaram pelo processo seletivo. A equipe confere antes de liberar o selo.',
     reason: 'Por que quer ser mentor?',
     reasonPlaceholder: 'Conte em que eixo você pode ajudar e como foi o seu processo',
     consent: 'Concordo que o Nortly confira meu perfil público para validar a solicitação.',
@@ -67,16 +67,16 @@ export const mentorshipPtBr = {
   pending: {
     chip: 'Pendente',
     title: 'Estamos conferindo seu perfil.',
-    lead: 'A equipe confirma sua participação na Wave em até {{days}} dias úteis. Você recebe uma notificação quando houver resposta. Enquanto isso, o app segue normal.',
+    lead: 'A equipe confirma que você estuda no Inteli em até {{days}} dias úteis. Você recebe uma notificação quando houver resposta. Enquanto isso, o app segue normal.',
     sent: 'Solicitação enviada',
     reviewing: 'Em análise',
-    reviewingDetail: 'A equipe confere o perfil e a participação na Wave',
+    reviewingDetail: 'A equipe confere o perfil e o curso no Inteli',
     result: 'Resultado',
     resultDetail: 'Aviso por notificação',
     back: 'Voltar ao app',
   },
   verified: {
-    title: 'Você é mentor(a) da Wave no Nortly.',
+    title: 'Você é mentor(a) veterano(a) no Nortly.',
     lead: 'O selo aparece nas suas recomendações e respostas. Quem lê sabe quem recomendou.',
     chips: { recommend: 'Recomendar recursos em etapas', create: 'Criar trilhas (com revisão)' },
     createTrail: 'Criar minha trilha',
@@ -84,7 +84,7 @@ export const mentorshipPtBr = {
   },
   bio: {
     title: 'Sua bio',
-    lead: 'Aparece no seu perfil público, para quem procura mentoria da Wave.',
+    lead: 'Aparece no seu perfil público, para quem procura mentoria de veteranos.',
     placeholder: 'Conte seu curso, como foi o seu processo seletivo e em que eixo você ajuda.',
     counter: '{{count}}/600',
     save: 'Salvar bio',
@@ -94,7 +94,7 @@ export const mentorshipPtBr = {
   refused: {
     chip: 'Não aprovada',
     title: 'Não conseguimos confirmar seu perfil.',
-    lead: 'Não encontramos informações suficientes para confirmar que você estuda no Inteli e faz parte da Wave. Você pode corrigir os dados e pedir uma nova análise.',
+    lead: 'Não encontramos informações suficientes para confirmar que você estuda no Inteli. Você pode corrigir os dados e pedir uma nova análise.',
     retryRule: 'Dá para pedir de novo depois de {{days}} dias.',
     retryOn: 'Você poderá pedir de novo em {{date}}.',
     retry: 'Corrigir e enviar de novo',
@@ -104,7 +104,7 @@ export const mentorshipPtBr = {
     title: 'Trilha de mentor',
     gate: {
       title: 'Só mentores verificados criam trilhas',
-      body: 'Peça o selo de mentor(a) da Wave. Depois da aprovação, você cria sua trilha e ela passa por revisão antes de aparecer para outras pessoas.',
+      body: 'Peça o selo de mentor(a) veterano(a). Depois da aprovação, você cria sua trilha e ela passa por revisão antes de aparecer para outras pessoas.',
       cta: 'Ir para a verificação',
     },
     form: {

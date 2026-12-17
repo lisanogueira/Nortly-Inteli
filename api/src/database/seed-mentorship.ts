@@ -21,23 +21,23 @@ interface MentorProfile {
 
 export const mentorProfiles: Record<string, MentorProfile> = {
   'Carla Menezes': {
-    title: 'Engenharia de Software · Comunidade Wave',
-    bio: 'Passei no vestibular do Inteli na segunda tentativa e hoje sou mentora do Eixo Perfil na Wave. Ajudo com redação e storytelling.',
+    title: 'Veterana do Inteli, Engenharia de Software',
+    bio: 'Passei no vestibular do Inteli na segunda tentativa e hoje ajudo no Eixo Perfil. Ajudo com redação e storytelling.',
     github: true,
   },
   'Rafael Lima': {
-    title: 'Ciência da Computação · Comunidade Wave',
-    bio: 'Cuido do Eixo Prova na Wave. Gosto de explicar a resolução passo a passo.',
+    title: 'Veterano do Inteli, Ciência da Computação',
+    bio: 'Ajudo no Eixo Prova. Gosto de explicar a resolução passo a passo.',
     github: false,
   },
   'Júlia Prado': {
-    title: 'ADM Tech · Comunidade Wave',
-    bio: 'Na Wave, treino candidatos para a dinâmica do Eixo Projeto.',
+    title: 'Veterana do Inteli, ADM Tech',
+    bio: 'Treino candidatos para a dinâmica do Eixo Projeto.',
     github: true,
   },
   'Diego Santos': {
-    title: 'Sistemas de Informação · Comunidade Wave',
-    bio: 'Vim de escola pública e entrei com bolsa. Na Wave, respondo dúvidas sobre o processo e as bolsas.',
+    title: 'Veterano do Inteli, Sistemas de Informação',
+    bio: 'Vim de escola pública e entrei com bolsa. Respondo dúvidas sobre o processo e as bolsas.',
     github: false,
   },
 };
@@ -95,7 +95,7 @@ export async function seedMentorship(
     await social.applyMentorship.execute(mentor.id, {
       linkedinUrl: await linkedin.connect('linkedin', mentor),
       jobTitle: profile.title,
-      reason: 'Sou da Comunidade Wave e quero ajudar quem vai prestar o vestibular do Inteli.',
+      reason: 'Já passei pelo processo e quero ajudar quem vai prestar o vestibular do Inteli.',
       consent: true,
     });
     await social.decisions.decideApplication(
