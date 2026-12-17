@@ -131,7 +131,7 @@ export const shellPtBr = {
       },
       profileAbout: {
         title: 'Sobre você',
-        body: 'Conte em que ponto da preparação você está para ordenar a trilha, e conecte LinkedIn ou GitHub se quiser.',
+        body: 'Conte em que ponto da preparação você está para ordenar a trilha, e veja o que conta como extracurricular no Eixo Perfil.',
       },
       profileSettings: {
         title: 'Configurações',

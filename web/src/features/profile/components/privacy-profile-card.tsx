@@ -25,10 +25,16 @@ const rows: { key: PrivacyKey; icon: IconName }[] = [
 export interface PrivacyProfileCardProps {
   privacy: PrivacySettings;
   preview: PrivacyPreview;
+  hasLinkedin: boolean;
   onToggle: (change: PrivacyChange) => void;
 }
 
-export function PrivacyProfileCard({ privacy, preview, onToggle }: PrivacyProfileCardProps) {
+export function PrivacyProfileCard({
+  privacy,
+  preview,
+  hasLinkedin,
+  onToggle,
+}: PrivacyProfileCardProps) {
   const { t } = useTranslation('profile');
   const bodies: Record<PrivacyKey, string> = {
     showAvatar: t('privacy.profile.showAvatar.body'),
@@ -47,22 +53,24 @@ export function PrivacyProfileCard({ privacy, preview, onToggle }: PrivacyProfil
     <Card padding="none" className="gap-0 px-7 py-3">
       <h2 className="pt-3.5 pb-0.5 text-t3 font-extrabold">{t('privacy.profile.title')}</h2>
       <p className="pb-1.5 text-sm text-muted">{t('privacy.profile.intro')}</p>
-      {rows.map((row) => (
-        <div key={row.key} className={listRowClass}>
-          <IconTile icon={row.icon} />
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-lab font-bold">{t(`privacy.profile.${row.key}.title`)}</span>
-            <span className="text-sm text-muted">{bodies[row.key]}</span>
-          </span>
-          <Toggle
-            checked={privacy[row.key]}
-            label={t(`privacy.profile.${row.key}.title`)}
-            onChange={(value) => {
-              onToggle({ key: row.key, value });
-            }}
-          />
-        </div>
-      ))}
+      {rows
+        .filter((row) => hasLinkedin || row.key !== 'showLinkedin')
+        .map((row) => (
+          <div key={row.key} className={listRowClass}>
+            <IconTile icon={row.icon} />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-lab font-bold">{t(`privacy.profile.${row.key}.title`)}</span>
+              <span className="text-sm text-muted">{bodies[row.key]}</span>
+            </span>
+            <Toggle
+              checked={privacy[row.key]}
+              label={t(`privacy.profile.${row.key}.title`)}
+              onChange={(value) => {
+                onToggle({ key: row.key, value });
+              }}
+            />
+          </div>
+        ))}
     </Card>
   );
 }
