@@ -51,6 +51,7 @@ it('builds the overview with defaults and a fresh preview', async () => {
     preview: { careerName: 'Back-end', level: 1, streakDays: 0, xpTotal: 0, xpToNextLevel: 100 },
     situation: null,
     jobTitle: '',
+    targetCourse: null,
     connections: { linkedin: null, github: null },
     maxNotificationsPerDay: 2,
   });
@@ -74,4 +75,22 @@ it('keeps a valid situation', async () => {
     situation: 'other-area',
     jobTitle: 'Analista',
   });
+});
+
+it('shows a known course and drops an unknown one', async () => {
+  const { useCase, profileRepository } = await setup();
+  await profileRepository.saveAbout(null, 'u1', {
+    situation: 'studying',
+    jobTitle: '',
+    targetCourse: 'sistemas-informacao',
+  });
+  await expect(useCase.execute('u1')).resolves.toMatchObject({
+    targetCourse: 'sistemas-informacao',
+  });
+  await profileRepository.saveAbout(null, 'u1', {
+    situation: 'studying',
+    jobTitle: '',
+    targetCourse: 'medicina',
+  });
+  await expect(useCase.execute('u1')).resolves.toMatchObject({ targetCourse: null });
 });

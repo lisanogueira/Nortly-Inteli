@@ -23,14 +23,21 @@ export interface ProfileRecord {
   privacy: PrivacySettings;
   situation: string | null;
   jobTitle: string;
+  targetCourse: string | null;
   connections: ProfileConnections;
+}
+
+export interface AboutRecord {
+  situation: string;
+  jobTitle: string;
+  targetCourse?: string | null;
 }
 
 export interface ProfileRepository {
   find(tx: Tx, userId: string): Promise<ProfileRecord>;
   findMany(tx: Tx, userIds: readonly string[]): Promise<Map<string, ProfileRecord>>;
   savePrivacy(tx: Tx, userId: string, patch: Partial<PrivacySettings>): Promise<PrivacySettings>;
-  saveAbout(tx: Tx, userId: string, about: { situation: string; jobTitle: string }): Promise<void>;
+  saveAbout(tx: Tx, userId: string, about: AboutRecord): Promise<void>;
   lockAvatar(tx: Tx, userId: string): Promise<void>;
   findAvatarKey(tx: Tx, userId: string): Promise<string | null>;
   saveAvatarKey(tx: Tx, userId: string, key: string | null, at?: Date): Promise<void>;

@@ -3,6 +3,7 @@ import { MentorshipSection } from '@/features/mentorship';
 import { AppPage } from '@/features/shell';
 import { AboutCard } from '../components/about-card';
 import { AccountLinksCard } from '../components/account-links-card';
+import { CandidacyLinksCard } from '../components/candidacy-links-card';
 import { ConnectionsCard } from '../components/connections-card';
 import { LevelBlock } from '../components/level-block';
 import { ProfileError } from '../components/profile-error';
@@ -39,9 +40,15 @@ function ProfileView({ profile, stickers }: ProfileViewProps) {
         <LevelBlock preview={profile.preview} stickerCount={stickers?.unlocked.length ?? 0} />
       </div>
       <div data-tour="profile-about" className="grid items-start gap-5 lg:grid-cols-2">
-        <AboutCard about={about} situationId={profile.situation} jobTitle={profile.jobTitle} />
+        <AboutCard
+          about={about}
+          situationId={profile.situation}
+          jobTitle={profile.jobTitle}
+          targetCourse={profile.targetCourse}
+        />
         <ConnectionsCard connections={profile.connections} controller={connections} />
       </div>
+      <CandidacyLinksCard />
       <MentorshipSection />
       <div data-tour="profile-settings">
         <AccountLinksCard maxNotificationsPerDay={profile.maxNotificationsPerDay} />

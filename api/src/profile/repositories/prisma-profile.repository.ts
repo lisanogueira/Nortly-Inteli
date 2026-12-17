@@ -3,6 +3,7 @@ import { lockFor } from '../../database/advisory-lock';
 import type { Tx } from '../../database/tx';
 import type { ConnectionKind } from '../interfaces/connection-provider';
 import type {
+  AboutRecord,
   PrivacySettings,
   ProfileConnections,
   ProfileRecord,
@@ -33,6 +34,7 @@ interface ProfileRow {
   showRanking: boolean;
   situation: string | null;
   jobTitle: string;
+  targetCourse: string | null;
   linkedin: string | null;
   github: string | null;
 }
@@ -56,6 +58,7 @@ function recordOf(
     },
     situation: row?.situation ?? startingPoint ?? null,
     jobTitle: row?.jobTitle ?? '',
+    targetCourse: row?.targetCourse ?? null,
     connections: { linkedin: row?.linkedin ?? null, github: row?.github ?? null },
   };
 }
@@ -98,11 +101,7 @@ export class PrismaProfileRepository implements ProfileRepository {
     return row;
   }
 
-  async saveAbout(
-    tx: Tx,
-    userId: string,
-    about: { situation: string; jobTitle: string },
-  ): Promise<void> {
+  async saveAbout(tx: Tx, userId: string, about: AboutRecord): Promise<void> {
     await tx.profile.upsert({
       where: { userId },
       create: { userId, ...about },

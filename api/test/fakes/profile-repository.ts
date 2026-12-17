@@ -35,7 +35,7 @@ export class FakeProfileRepository implements ProfileRepository {
   saveAbout(
     _tx: unknown,
     userId: string,
-    about: { situation: string; jobTitle: string },
+    about: { situation: string; jobTitle: string; targetCourse?: string | null },
   ): Promise<void> {
     Object.assign(this.recordOf(userId), about);
     return Promise.resolve();
@@ -78,6 +78,7 @@ export class FakeProfileRepository implements ProfileRepository {
       privacy: { ...defaultPrivacy },
       situation: null,
       jobTitle: '',
+      targetCourse: null,
       connections: { linkedin: null, github: null },
     };
     this.records.set(userId, created);

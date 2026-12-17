@@ -19,6 +19,19 @@ export const situationValues = ['studying', 'other-area', 'restarting', 'first-c
 
 export const situationSchema = z.enum(situationValues);
 
+export const targetCourseValues = [
+  'adm-tech',
+  'ciencia-computacao',
+  'engenharia-computacao',
+  'engenharia-software',
+  'sistemas-informacao',
+  'undecided',
+] as const;
+
+export const targetCourseSchema = z.enum(targetCourseValues);
+
+export type TargetCourse = z.output<typeof targetCourseSchema>;
+
 const githubHandlePattern = /^(@|(https?:\/\/)?(www\.)?(github\.com\/)?)[A-Za-z0-9-]{1,39}\/?$/;
 const githubHandlePrefix = /^(@|(https?:\/\/)?(www\.)?(github\.com\/)?)/;
 
@@ -51,6 +64,7 @@ export const profileOverviewSchema = z.object({
   }),
   situation: situationSchema.nullable(),
   jobTitle: z.string(),
+  targetCourse: targetCourseSchema.nullable(),
   connections: connectionsSchema,
   maxNotificationsPerDay: z.number(),
 });
@@ -60,6 +74,7 @@ export type ProfileOverview = z.output<typeof profileOverviewSchema>;
 export const aboutBodySchema = z.object({
   situation: situationSchema,
   jobTitle: z.string().trim().max(80),
+  targetCourse: targetCourseSchema.nullable().optional(),
 });
 
 export const avatarBodySchema = z.object({ image: z.string() });

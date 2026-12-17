@@ -35,6 +35,14 @@ export interface PrivacyPreview {
   xpToNextLevel: number;
 }
 
+export type TargetCourseId =
+  | 'adm-tech'
+  | 'ciencia-computacao'
+  | 'engenharia-computacao'
+  | 'engenharia-software'
+  | 'sistemas-informacao'
+  | 'undecided';
+
 export interface ProfileOverview {
   name: string;
   avatarUrl: string | null;
@@ -43,6 +51,7 @@ export interface ProfileOverview {
   preview: PrivacyPreview;
   situation: SituationId | null;
   jobTitle: string;
+  targetCourse: TargetCourseId | null;
   connections: ProfileConnections;
   maxNotificationsPerDay: number;
 }
@@ -55,11 +64,13 @@ export interface PrivacyChange {
 export interface AboutInput {
   situation: SituationId;
   jobTitle: string;
+  targetCourse: TargetCourseId | null;
 }
 
 export interface AboutFormValues {
   situation: SituationId | null;
   jobTitle: string;
+  targetCourse: TargetCourseId | null;
 }
 
 export type StickerGroup = 'habit' | 'study' | 'community' | 'ai';
