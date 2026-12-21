@@ -1,26 +1,22 @@
 export const simuladoPtBr = {
   kicker: 'Eixo Prova',
-  title: 'Simulado de quatro blocos',
-  lead: 'Treine no formato da prova adaptativa do Inteli: 24 questões em quatro blocos, com descarte e trilhas de dificuldade.',
+  title: 'Simulado',
+  lead: 'Treine no formato da prova do Inteli, com tempo e descarte de verdade.',
   back: 'Voltar ao simulado',
   rules: {
-    title: 'Como funciona',
-    items: {
-      blocks:
-        'São quatro blocos com 8, 6, 6 e 4 questões de múltipla escolha (A a E): 24 no total.',
-      discard:
-        'Em cada bloco, descarte exatamente uma questão. Você responde 7, 5, 5 e 3: 20 respostas.',
-      penalty:
-        'Se você responder todas as questões de um bloco sem descartar nenhuma, uma resposta certa daquele bloco é desconsiderada.',
-      adaptive:
-        'O primeiro bloco é introdutório e o segundo é mais difícil. Acertar mais da metade de um bloco leva a uma trilha mais difícil no seguinte; acertar menos, a uma trilha mais fácil.',
-      noBack: 'Depois de enviar um bloco, não dá para voltar a ele.',
-      time: 'São 120 minutos para a prova toda. Quando o tempo acaba, o simulado é encerrado com o que foi enviado.',
-      tools:
-        'Como na prova: vale calculadora simples e rascunho, sem calculadora científica, celular ou segunda tela.',
+    title: 'Antes de começar',
+    facts: {
+      questions: { value: '24', label: 'questões em 4 blocos' },
+      discard: { value: '1', label: 'descarte por bloco' },
+      time: { value: '120 min', label: 'para a prova toda' },
+      adaptive: { value: 'Adaptativa', label: 'o bloco seguinte se ajusta' },
     },
-    estimate:
-      'A nota é uma estimativa na escala da plataforma: blocos 1 e 2 pesam mais, e questões de trilhas mais difíceis valem mais. Os parâmetros oficiais do Inteli não são públicos, então ela não prevê a sua nota oficial.',
+    items: {
+      penalty: 'Sem descartar, uma resposta certa do bloco não conta',
+      noBack: 'Bloco enviado não volta',
+      tools: 'Só calculadora simples e rascunho',
+    },
+    estimate: 'A nota é uma estimativa da plataforma, não a oficial.',
     start: 'Começar simulado',
     resume: 'Continuar simulado em andamento',
   },
