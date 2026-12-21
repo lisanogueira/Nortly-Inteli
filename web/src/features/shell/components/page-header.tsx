@@ -39,17 +39,17 @@ export interface PageHeaderProps {
 export function PageHeader({ kicker, title, summary }: PageHeaderProps) {
   const { t } = useTranslation('shell');
   return (
-    <div className="flex flex-none flex-wrap items-end justify-between gap-4 md:flex-nowrap">
+    <div className="flex flex-none flex-wrap items-end justify-between gap-4">
       {title ? (
-        <div className="flex min-w-0 flex-col">
+        <div className="flex min-w-[14rem] flex-1 flex-col">
           <span className="text-kick font-semibold text-muted">{kicker}</span>
-          <h1 className="text-page font-extrabold tracking-[-0.02em]">{title}</h1>
+          <h1 className="text-page font-extrabold tracking-[-0.02em] text-balance">{title}</h1>
         </div>
       ) : (
         <span />
       )}
       {summary ? (
-        <div data-tour="stats" className="flex items-center gap-2.5">
+        <div data-tour="stats" className="flex flex-wrap items-center gap-2.5">
           <MethodologyLink />
           <Link
             to="/perfil/notificacoes"
