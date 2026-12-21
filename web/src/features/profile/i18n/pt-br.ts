@@ -79,22 +79,26 @@ export const profilePtBr = {
     album: 'Ver álbum · {{count}} de {{total}}',
   },
   connections: {
-    title: 'Conexões',
+    title: 'Extracurriculares',
     intro:
-      'Elas aparecem no seu perfil só se você ligar em Privacidade e dados. Nada é publicado em seu nome.',
+      'Até 3 atividades de 2024 a 2026 valem até 20 pontos no Eixo Perfil. Muita gente deixa esses pontos na mesa.',
+    ideas: {
+      title: 'O que conta',
+      body: 'Projetos próprios, voluntariado, olimpíadas, competições, cursos e trabalho. Descreva seu papel, o que entregou e um resultado.',
+      cta: 'Ver no checklist',
+    },
     linkedin: {
       title: 'LinkedIn',
-      body: 'Confirma o link do seu perfil e é o primeiro passo para quem é da Comunidade Wave virar mentor(a). Não traz outros dados seus.',
+      body: 'Usado para confirmar sua mentoria. Não traz outros dados seus.',
     },
     github: {
       title: 'GitHub',
-      body: 'Mostra os seus projetos, que contam como experiência no Eixo Perfil. Não lemos repositórios privados.',
+      body: 'Tem projetos de código? Mostre no perfil. Eles podem virar uma das suas extracurriculares. Não lemos repositórios privados.',
       label: 'Seu usuário no GitHub',
       placeholder: 'usuario',
       notFound: 'Não encontramos esse usuário no GitHub.',
       invalid: 'Usuário inválido.',
     },
-    comingSoon: 'Em breve',
     connect: 'Conectar',
     disconnect: 'Desconectar',
     connectedAs: 'Conectado: {{handle}}',

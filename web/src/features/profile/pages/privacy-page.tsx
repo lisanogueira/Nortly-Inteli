@@ -24,7 +24,12 @@ function PrivacyView({ page }: { page: PrivacyReady }) {
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
       <div className="flex min-w-0 flex-1 flex-col gap-5">
-        <PrivacyProfileCard privacy={page.privacy} preview={page.preview} onToggle={toggle} />
+        <PrivacyProfileCard
+          privacy={page.privacy}
+          preview={page.preview}
+          hasLinkedin={page.hasLinkedin}
+          onToggle={toggle}
+        />
         <DeleteAccountBanner onStart={deletion.start} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-5">

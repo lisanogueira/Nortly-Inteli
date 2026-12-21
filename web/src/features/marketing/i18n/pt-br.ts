@@ -147,7 +147,7 @@ export const marketingPtBr = {
       },
       mentor: {
         q: 'Quem são os mentores?',
-        a: 'O pessoal da Comunidade Wave: estudantes do Inteli que já passaram pelo processo seletivo e topam ajudar. Eles recomendam materiais e respondem dúvidas na comunidade.',
+        a: 'Veteranos do Inteli: estudantes que já passaram pelo processo seletivo e topam ajudar. Eles recomendam materiais e respondem dúvidas na comunidade.',
       },
     },
   },

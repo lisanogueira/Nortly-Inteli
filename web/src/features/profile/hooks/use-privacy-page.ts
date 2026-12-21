@@ -10,6 +10,7 @@ export type PrivacyPageState =
       status: 'success';
       privacy: PrivacySettings;
       preview: ProfileOverview['preview'];
+      hasLinkedin: boolean;
       account: AccountInfo;
     };
 
@@ -30,6 +31,7 @@ export function usePrivacyPage(): PrivacyPageState {
     status: 'success',
     privacy: overview.data.privacy,
     preview: overview.data.preview,
+    hasLinkedin: overview.data.connections.linkedin !== null,
     account: account.data,
   };
 }
