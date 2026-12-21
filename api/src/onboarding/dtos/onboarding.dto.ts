@@ -6,7 +6,14 @@ const maxNicknameLength = 24;
 const maxEmailLength = 254;
 const maxPasswordLength = 1024;
 
-const levelIds = ['never-studied', 'tried-alone', 'courses', 'works-in-tech'] as const;
+const levelIds = [
+  'knows-inteli',
+  'new-to-inteli',
+  'never-studied',
+  'tried-alone',
+  'courses',
+  'works-in-tech',
+] as const;
 const startingPointIds = ['studying', 'other-area', 'restarting', 'first-contact'] as const;
 
 const phoneSchema = z.string().transform((value, context) => {

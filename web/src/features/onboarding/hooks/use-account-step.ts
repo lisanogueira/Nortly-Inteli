@@ -14,6 +14,7 @@ import { authService } from '@/features/auth/services/auth.service';
 export interface AccountStepOptions {
   legacy: boolean;
   phone: string;
+  knowsInteli: boolean;
   answersFor: () => OnboardingAnswers | null;
   onEmailTaken: () => void;
   onPhoneTaken: () => void;
@@ -38,6 +39,7 @@ interface PendingRegistration {
 export function useAccountStep({
   legacy,
   phone,
+  knowsInteli,
   answersFor,
   onEmailTaken,
   onPhoneTaken,
@@ -49,6 +51,7 @@ export function useAccountStep({
     defaultValues: { email: '', password: '' },
   });
   const finish = useFinishOnboarding({
+    destination: knowsInteli ? '/' : '/metodologia',
     onEmailTaken: () => {
       form.setError('email', { message: t('account.emailTaken') });
       onEmailTaken();

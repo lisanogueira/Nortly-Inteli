@@ -1,10 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import {
-  goalIds,
-  levelIds,
+  familiarityIds,
   startingPointIds,
-  type GoalId,
-  type LevelId,
+  type FamiliarityId,
   type StartingPointId,
 } from '../interfaces/onboarding.interface';
 import { ChoiceQuestion } from './choice-question';
@@ -16,17 +14,17 @@ interface ProfileQuestionProps<Id extends string> {
   onBack: (() => void) | undefined;
 }
 
-export function LevelQuestion(props: ProfileQuestionProps<LevelId>) {
+export function FamiliarityQuestion(props: ProfileQuestionProps<FamiliarityId>) {
   const { t } = useTranslation('onboarding');
   return (
     <ChoiceQuestion
       {...props}
-      title={t('level.title')}
-      lead={t('level.lead')}
-      options={levelIds.map((id) => ({
+      title={t('familiarity.title')}
+      lead={t('familiarity.lead')}
+      options={familiarityIds.map((id) => ({
         id,
-        title: t(`level.options.${id}.title`),
-        description: t(`level.options.${id}.description`),
+        title: t(`familiarity.options.${id}.title`),
+        description: t(`familiarity.options.${id}.description`),
       }))}
     />
   );
@@ -43,22 +41,6 @@ export function StartQuestion(props: ProfileQuestionProps<StartingPointId>) {
         id,
         title: t(`start.options.${id}.title`),
         description: t(`start.options.${id}.description`),
-      }))}
-    />
-  );
-}
-
-export function GoalQuestion(props: ProfileQuestionProps<GoalId>) {
-  const { t } = useTranslation('onboarding');
-  return (
-    <ChoiceQuestion
-      {...props}
-      title={t('goal.title')}
-      lead={t('goal.lead')}
-      options={goalIds.map((id) => ({
-        id,
-        title: t(`goal.options.${id}.title`),
-        description: t(`goal.options.${id}.description`),
       }))}
     />
   );

@@ -1,14 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { AccountStep } from '../components/account-step';
-import { CareerDetails } from '../components/career-details';
-import { CareerList } from '../components/career-list';
-import { CareerPreparing } from '../components/career-preparing';
-import { DiscoveryQuestion } from '../components/discovery-question';
-import { DiscoveryResult } from '../components/discovery-result';
 import { NicknameStep } from '../components/nickname-step';
 import { OnboardingFrame } from '../components/onboarding-frame';
 import { OnboardingPreview } from '../components/onboarding-preview';
-import { GoalQuestion, LevelQuestion, StartQuestion } from '../components/profile-questions';
+import { FamiliarityQuestion, StartQuestion } from '../components/profile-questions';
 import { ReminderStep } from '../components/reminder-step';
 import { useOnboardingFlow, type OnboardingSession } from '../hooks/use-onboarding-flow';
 import { usePointerTilt } from '../hooks/use-pointer-tilt';
@@ -29,59 +24,10 @@ function StepContent({ view, onBack }: StepContentProps) {
   switch (view.kind) {
     case 'nickname':
       return <NicknameStep {...view} onBack={onBack} />;
-    case 'level':
-      return <LevelQuestion onBack={onBack} {...choiceProps(view)} />;
+    case 'familiarity':
+      return <FamiliarityQuestion onBack={onBack} {...choiceProps(view)} />;
     case 'start':
       return <StartQuestion onBack={onBack} {...choiceProps(view)} />;
-    case 'goal':
-      return <GoalQuestion onBack={onBack} {...choiceProps(view)} />;
-    case 'careers':
-      return (
-        <CareerList
-          careers={view.careers}
-          selected={view.selected}
-          onSelect={view.select}
-          onContinue={view.next}
-          onDiscover={view.discover}
-          onBack={onBack}
-        />
-      );
-    case 'career':
-      return view.career.published ? (
-        <CareerDetails career={view.career} onChoose={view.choose} onBack={view.back} />
-      ) : (
-        <CareerPreparing
-          career={view.career}
-          joined={view.waitlistJoined}
-          joining={view.waitlistPending}
-          onJoin={view.joinWaitlist}
-          onBack={view.back}
-        />
-      );
-    case 'discovery':
-      return (
-        <DiscoveryQuestion
-          question={view.question}
-          index={view.index}
-          total={view.total}
-          isLast={view.isLast}
-          selected={view.selected}
-          submitting={view.submitting}
-          onSelect={view.select}
-          onContinue={view.next}
-          onBack={onBack}
-        />
-      );
-    case 'suggestions':
-      return (
-        <DiscoveryResult
-          suggestions={view.suggestions}
-          onOpen={view.open}
-          onRedo={view.redo}
-          onSeeAll={view.seeAll}
-          onBack={onBack}
-        />
-      );
     case 'reminder':
       return (
         <ReminderStep

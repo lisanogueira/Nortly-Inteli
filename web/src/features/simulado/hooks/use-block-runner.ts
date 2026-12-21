@@ -14,6 +14,7 @@ export function useBlockRunner(attempt: RunningAttempt) {
   const [choices, setChoices] = useState<Record<string, number>>({});
   const [discardedId, setDiscardedId] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const { questions, number } = attempt.block;
   const submit = useMutation({
     mutationFn: () =>
@@ -43,8 +44,22 @@ export function useBlockRunner(attempt: RunningAttempt) {
   const answered = questions.filter(
     (question) => question.id !== discardedId && choices[question.id] !== undefined,
   ).length;
+  const lastIndex = questions.length - 1;
+  const goTo = (index: number) => {
+    setConfirming(false);
+    setCurrentIndex(Math.max(0, Math.min(lastIndex, index)));
+  };
   return {
     number,
+    currentIndex,
+    isLastQuestion: currentIndex === lastIndex,
+    goTo,
+    next: () => {
+      goTo(currentIndex + 1);
+    },
+    previous: () => {
+      goTo(currentIndex - 1);
+    },
     total: attempt.block.total,
     questions,
     remainingMs,

@@ -4,7 +4,6 @@ import type { OAuthProvider } from '../interfaces/user.interface';
 
 export interface OAuthLabels {
   google: string;
-  github: string;
   email: string;
 }
 
@@ -34,18 +33,6 @@ export function OAuthButtons({ labels, pendingProvider, onContinue, onEmail }: O
           </span>
         )}
         {labels.google}
-      </Button>
-      <Button
-        variant="secondary"
-        block
-        loading={pendingProvider === 'github'}
-        disabled={busy}
-        onClick={() => {
-          onContinue('github');
-        }}
-      >
-        {pendingProvider === 'github' ? null : <Icon name="github" size={22} />}
-        {labels.github}
       </Button>
       <Button variant="secondary" block disabled={busy} onClick={onEmail}>
         <Icon name="document" size={22} />

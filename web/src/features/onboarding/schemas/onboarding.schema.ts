@@ -1,15 +1,12 @@
 import { z } from 'zod';
 import { userSchema } from '@/features/auth';
 import {
-  goalIds,
-  levelIds,
+  familiarityIds,
   startingPointIds,
-  type CareerSuggestion,
   type CompleteOnboardingInput,
   type CompleteOnboardingResult,
   type RegisterInput,
   type RegisterResult,
-  type DiscoveryQuestion,
   type OnboardingCareer,
 } from '../interfaces/onboarding.interface';
 import { phoneSchema } from './onboarding-forms.schema';
@@ -37,31 +34,12 @@ export const onboardingCareerSchema = z.object({
 
 export const careersResponseSchema = z.object({ careers: z.array(onboardingCareerSchema) });
 
-export const discoveryQuestionSchema = z.object({
-  id: z.string(),
-  prompt: z.string(),
-  options: z.array(z.object({ id: z.string(), label: z.string() })),
-}) satisfies z.ZodType<DiscoveryQuestion>;
-
-export const discoveryQuestionsResponseSchema = z.object({
-  questions: z.array(discoveryQuestionSchema),
-});
-
 const discoveryAnswerSchema = z.object({ questionId: z.string(), optionId: z.string() });
-
-export const discoveryRequestSchema = z.object({ answers: z.array(discoveryAnswerSchema) });
-
-export const careerSuggestionSchema = z.object({
-  careerId: z.string(),
-  reasons: z.array(z.string()),
-}) satisfies z.ZodType<CareerSuggestion>;
-
-export const discoveryResponseSchema = z.object({ suggestions: z.array(careerSuggestionSchema) });
 
 const answersShape = {
   nickname: z.string().trim().min(2).max(24),
   phone: phoneSchema,
-  level: z.enum(levelIds),
+  level: z.enum(familiarityIds),
   startingPoint: z.enum(startingPointIds),
   knowsGoal: z.boolean(),
   careerId: z.string(),
@@ -96,34 +74,17 @@ export const completeOnboardingResultSchema = z.object({
 
 const stepSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('nickname') }),
-  z.object({ kind: z.literal('level') }),
+  z.object({ kind: z.literal('familiarity') }),
   z.object({ kind: z.literal('start') }),
-  z.object({ kind: z.literal('goal') }),
-  z.object({ kind: z.literal('careers') }),
-  z.object({ kind: z.literal('career'), careerId: z.string() }),
-  z.object({ kind: z.literal('discovery'), index: z.number().int().min(0) }),
-  z.object({ kind: z.literal('suggestions') }),
-  z.object({ kind: z.literal('summary') }),
   z.object({ kind: z.literal('reminder') }),
   z.object({ kind: z.literal('account') }),
 ]);
 
-export const onboardingDraftSchema = z
-  .object({
-    history: z.array(stepSchema).min(1),
-    nickname: z.string(),
-    phone: z.string().default(''),
-    level: z.enum(levelIds).nullable(),
-    startingPoint: z.enum(startingPointIds).nullable(),
-    goal: z.enum(goalIds).nullable(),
-    discoveryAnswers: z.record(z.string(), z.string()),
-    suggestions: z.array(careerSuggestionSchema).nullable(),
-    careerId: z.string().nullable(),
-    reminderTime: z.string().nullable(),
-  })
-  .transform(({ history, ...draft }) => ({
-    ...draft,
-    history: history.filter(
-      (step): step is Exclude<typeof step, { kind: 'summary' }> => step.kind !== 'summary',
-    ),
-  })) satisfies z.ZodType<OnboardingDraft>;
+export const onboardingDraftSchema = z.object({
+  history: z.array(stepSchema).min(1),
+  nickname: z.string(),
+  phone: z.string().default(''),
+  familiarity: z.enum(familiarityIds).nullable(),
+  startingPoint: z.enum(startingPointIds).nullable(),
+  reminderTime: z.string().nullable(),
+}) satisfies z.ZodType<OnboardingDraft>;

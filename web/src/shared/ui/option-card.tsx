@@ -41,7 +41,7 @@ export function OptionCard({
       disabled={disabled}
       onClick={onSelect}
       className={cn(
-        'box-border flex min-h-[74px] flex-none cursor-pointer items-center gap-4 rounded-22 border-2 border-solid px-[22px] py-3 text-left text-[19px] leading-[26px] font-semibold text-ink transition-colors disabled:cursor-default',
+        'box-border flex min-h-[62px] flex-none cursor-pointer items-center gap-4 rounded-22 border-2 border-solid px-5 py-2.5 text-left text-[18px] leading-[25px] font-semibold text-ink transition-colors disabled:cursor-default',
         stateClass[state],
         className,
       )}
@@ -49,7 +49,7 @@ export function OptionCard({
       {marker ? (
         <span
           className={cn(
-            'flex size-11 flex-none items-center justify-center rounded-14 font-display text-[18px] font-extrabold',
+            'flex size-10 flex-none items-center justify-center rounded-14 font-display text-[18px] font-extrabold',
             state === 'selected' ? 'bg-ink text-surface' : 'bg-sunken text-ink',
             state === 'correct' && 'bg-teal-deep text-surface',
             state === 'wrong' && 'bg-erro-deep text-surface',

@@ -1,4 +1,5 @@
-export type OnboardingLevel = 'never-studied' | 'tried-alone' | 'courses' | 'works-in-tech';
+export type OnboardingLevel =
+  'knows-inteli' | 'new-to-inteli' | 'never-studied' | 'tried-alone' | 'courses' | 'works-in-tech';
 
 export type OnboardingStartingPoint = 'studying' | 'other-area' | 'restarting' | 'first-contact';
 

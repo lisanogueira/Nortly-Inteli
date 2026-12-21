@@ -33,8 +33,7 @@ export const simuladoPtBr = {
     open: 'Ver relatório',
   },
   runner: {
-    title: 'Simulado em andamento',
-    lead: 'Marque uma resposta em cada questão e descarte uma por bloco.',
+    title: 'Simulado',
     block: 'Bloco {{number}} de {{total}}',
     question: 'Questão {{number}}',
     options: 'Alternativas',
@@ -52,6 +51,12 @@ export const simuladoPtBr = {
     blankWarning_one: 'Ainda falta {{count}} resposta em branco.',
     blankWarning_other: 'Ainda faltam {{count}} respostas em branco.',
     keepEditing: 'Continuar revisando',
+    navigator: 'Questões do bloco',
+    statusAnswered: 'respondida',
+    statusBlank: 'em branco',
+    statusDiscarded: 'descartada',
+    previousQuestion: 'Anterior',
+    nextQuestion: 'Próxima questão',
   },
   report: {
     title: 'Relatório do simulado',

@@ -34,11 +34,16 @@ async function send(request: FinishRequest): Promise<FinishOutcome> {
 }
 
 export interface FinishOnboardingHandlers {
+  destination: '/' | '/metodologia';
   onEmailTaken: () => void;
   onPhoneTaken: () => void;
 }
 
-export function useFinishOnboarding({ onEmailTaken, onPhoneTaken }: FinishOnboardingHandlers) {
+export function useFinishOnboarding({
+  destination,
+  onEmailTaken,
+  onPhoneTaken,
+}: FinishOnboardingHandlers) {
   const { t } = useTranslation('onboarding');
   const toast = useToast();
   const queryClient = useQueryClient();
@@ -55,7 +60,7 @@ export function useFinishOnboarding({ onEmailTaken, onPhoneTaken }: FinishOnboar
       void queryClient.invalidateQueries({
         predicate: (query) => !keptQueryRoots.has(query.queryKey[0]),
       });
-      void navigate({ to: '/' });
+      void navigate({ to: destination });
     },
     onError: (error) => {
       if (error instanceof ApiError && error.code === 'email_taken') {

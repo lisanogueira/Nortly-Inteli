@@ -21,7 +21,10 @@ O Nortly original não foi alterado.
 - Documentos e prazos (`/edital`): checklist por etapa (salvo no navegador) e a linha do tempo do edital 2027.
 - Onboarding, landing (com roadmap das 4 fases) e textos revisados para o processo seletivo. As ferramentas de currículo e entrevista saíram da navegação.
 - Tela de login e perfil com textos do vestibular.
-- Tudo gratuito: a etapa de planos saiu do onboarding (agora são 10 passos) e não há mais telas de plano, pagamento ou limite pago.
+- Tudo gratuito: não há telas de plano, pagamento ou limite pago.
+- Onboarding em 5 passos: nome e celular, "Você já conhece o Inteli?", situação escolar, lembrete e conta. Ninguém escolhe eixo no cadastro: todo mundo começa pela trilha do Eixo Prova (dá para trocar em Trilha → Trocar de trilha). Quem responde que ainda não conhece o Inteli cai direto em `/metodologia` depois de criar a conta.
+- Conheça a metodologia (`/metodologia`, botão no topo de todas as páginas): Prova, Perfil e Projeto em três passos, com o que cai, como a nota se divide e onde treinar no Nortly. O botão fica destacado até a pessoa chegar ao terceiro eixo.
+- Telas de resposta sem rolagem: o quiz da tarefa mostra a explicação na barra de baixo, e o simulado mostra uma questão por vez com os números do bloco para navegar.
 - Figurinhas e tarefas só contam como concluídas com pelo menos dois terços do quiz certos. Figurinhas dadas por engano antes são retiradas.
 - Leitura das tarefas: fórmulas renderizadas com KaTeX, títulos, fórmulas em destaque, listas e caixas de Exemplo, Atenção e Dica.
   As 12 tarefas de matemática do Eixo Prova ganharam leituras novas.
@@ -46,6 +49,27 @@ Depois da primeira vez, para atualizar o código rode `npm ci` (em api e em web)
 
 O `.env.example` já vem com um JWT_SECRET de desenvolvimento (ele precisa ter pelo menos 32 caracteres).
 Em produção, gere outro, por exemplo com `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
+
+## Login com Google
+
+O código do login com Google já está pronto na API e no site. O botão só funciona depois de criar a credencial no Google e colocar duas chaves no `.env` da API (local) ou no overrides da AWS (produção). Sem elas, o botão volta para a tela de login com erro e o cadastro por e-mail continua funcionando.
+
+1. Abra https://console.cloud.google.com, crie um projeto (por exemplo, "Nortly") e entre em **Google Auth Platform** (no menu antigo: APIs e serviços → Tela de consentimento OAuth).
+2. **Branding**: nome do app "Nortly", e-mail de suporte e o domínio do site. **Audience**: tipo "Externo". Enquanto estiver em "Teste", só os e-mails que você adicionar em "Usuários de teste" conseguem entrar; quando for abrir para os alunos, clique em **Publicar app**. Os escopos usados (`openid`, `email`, `profile`) são básicos e não pedem verificação do Google.
+3. **Clients → Create client → Aplicativo da Web**. Em **URIs de redirecionamento autorizados**, adicione os dois:
+   - local: `http://127.0.0.1:5180/api/auth/oauth/google/callback`
+   - produção: `https://<domínio do site>/api/auth/oauth/google/callback` (o site chama a API pelo `/api` do mesmo domínio).
+4. Copie o **Client ID** e o **Client secret**.
+5. Local: no `api/.env`, preencha `GOOGLE_CLIENT_ID=` e `GOOGLE_CLIENT_SECRET=` e reinicie o `npm run dev`. O `GOOGLE_REDIRECT_URI` do `.env.example` já aponta para o endereço local.
+6. Produção: grave as chaves no parâmetro de overrides (veja `deploy/AWS.md`). O comando troca o parâmetro inteiro, então repita as linhas que já existem nele (por exemplo, as do Bedrock):
+
+        aws ssm put-parameter --region us-east-1 --name /nortly-vestibular/api/overrides \
+          --type SecureString --overwrite \
+          --value $'GOOGLE_CLIENT_ID=...\nGOOGLE_CLIENT_SECRET=...\nGOOGLE_REDIRECT_URI=https://<domínio do site>/api/auth/oauth/google/callback'
+
+   Depois rode o workflow de deploy de novo.
+
+O botão do GitHub saiu da tela: quem presta vestibular quase nunca tem conta lá.
 
 ## Produção (mesmo desenho do Nortly)
 

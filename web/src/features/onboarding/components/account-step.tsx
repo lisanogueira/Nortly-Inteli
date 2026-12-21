@@ -66,7 +66,6 @@ export function AccountStep({ account, onBack }: AccountStepProps) {
           <OAuthButtons
             labels={{
               google: t('account.google'),
-              github: t('account.github'),
               email: t('account.emailOption'),
             }}
             pendingProvider={pending}

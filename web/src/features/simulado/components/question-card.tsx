@@ -18,7 +18,7 @@ export function QuestionCard(props: QuestionCardProps) {
   const { t } = useTranslation('simulado');
   const { question, discarded } = props;
   return (
-    <Card padding="md" tone={discarded ? 'sunken' : 'default'}>
+    <Card padding="sm" tone={discarded ? 'sunken' : 'default'}>
       <div className="flex items-center justify-between gap-3">
         <span className="text-lab font-bold text-ink-2">
           {t('runner.question', { number: props.index + 1 })}
@@ -52,7 +52,7 @@ export function QuestionCard(props: QuestionCardProps) {
                 props.onChoose(index);
               }}
               className={cn(
-                'flex cursor-pointer items-start gap-3 rounded-16 border-2 border-solid px-4 py-3 text-left text-body disabled:cursor-not-allowed disabled:opacity-60',
+                'flex cursor-pointer items-start gap-3 rounded-16 border-2 border-solid px-4 py-2.5 text-left text-body disabled:cursor-not-allowed disabled:opacity-60',
                 selected ? 'border-teal-deep bg-teal-tint' : 'border-control bg-surface',
               )}
             >

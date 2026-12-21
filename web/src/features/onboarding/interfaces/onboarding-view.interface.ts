@@ -2,14 +2,11 @@ import type { OnboardingStep } from './onboarding-step.interface';
 import type { BaseSyntheticEvent } from 'react';
 import type { UseFormRegisterReturn } from 'react-hook-form';
 import type {
-  DiscoveryQuestion,
-  GoalId,
-  LevelId,
+  FamiliarityId,
   OnboardingCareer,
   RegisterMethod,
   ReminderPreset,
   StartingPointId,
-  SuggestedCareer,
 } from './onboarding.interface';
 
 export interface NicknameController {
@@ -45,9 +42,8 @@ export interface PreviewModel {
   stepIndex: number;
   nickname: string;
   greeting: GreetingPeriod;
-  level: LevelId | null;
+  familiarity: FamiliarityId | null;
   startingPoint: StartingPointId | null;
-  goal: GoalId | null;
   career: OnboardingCareer | null;
   reminderTime: string | null;
   locked: boolean;
@@ -77,41 +73,8 @@ export interface ChoiceView<Id extends string> {
 
 export type OnboardingView =
   | ({ kind: 'nickname' } & NicknameController)
-  | ({ kind: 'level' } & ChoiceView<LevelId>)
+  | ({ kind: 'familiarity' } & ChoiceView<FamiliarityId>)
   | ({ kind: 'start' } & ChoiceView<StartingPointId>)
-  | ({ kind: 'goal' } & ChoiceView<GoalId>)
-  | {
-      kind: 'careers';
-      careers: OnboardingCareer[];
-      selected: string | null;
-      select: (id: string) => void;
-      next: () => void;
-      discover: () => void;
-    }
-  | {
-      kind: 'career';
-      career: OnboardingCareer;
-      choose: () => void;
-      back: () => void;
-      waitlistJoined: boolean;
-      waitlistPending: boolean;
-      joinWaitlist: () => void;
-    }
-  | ({
-      kind: 'discovery';
-      question: DiscoveryQuestion;
-      index: number;
-      total: number;
-      isLast: boolean;
-      submitting: boolean;
-    } & ChoiceView<string>)
-  | {
-      kind: 'suggestions';
-      suggestions: SuggestedCareer[];
-      open: (id: string) => void;
-      redo: () => void;
-      seeAll: () => void;
-    }
   | { kind: 'reminder'; reminder: ReminderController }
   | { kind: 'account'; account: AccountController };
 

@@ -2,9 +2,7 @@ import type { OnboardingCatalog } from '../interfaces/onboarding.interface';
 import type { OnboardingStep } from '../interfaces/onboarding-step.interface';
 import type { OnboardingFlow, OnboardingView } from '../interfaces/onboarding-view.interface';
 import { useState } from 'react';
-import { answersFrom, buildPreview, greetingOf, orderedAnswers } from './use-preview-model';
-import { useCareerWaitlist } from './use-career-waitlist';
-import { useDiscoverySuggestions } from './use-discovery-suggestions';
+import { answersFrom, buildPreview, greetingOf, startingCareer } from './use-preview-model';
 import { useAccountStep } from './use-account-step';
 import { useNicknameStep } from './use-nickname-step';
 import { useOnboardingDraft } from './use-onboarding-draft';
@@ -23,12 +21,8 @@ export function useOnboardingFlow(
   const { draft, patch, push, pop, rewindTo, setHistory } = useOnboardingDraft(session?.name ?? '');
   const [greeting] = useState(() => greetingOf(new Date().getHours()));
   const [resumeHistory, setResumeHistory] = useState<OnboardingStep[] | null>(null);
-  const { careers, questions } = catalog;
+  const career = startingCareer(catalog.careers);
   const step = draft.history.at(-1) ?? { kind: 'nickname' };
-  const waitlist = useCareerWaitlist();
-  const discovery = useDiscoverySuggestions((suggestions) => {
-    push({ kind: 'suggestions' }, { suggestions });
-  });
   const nickname = useNicknameStep({
     nickname: draft.nickname,
     phone: draft.phone,
@@ -42,13 +36,14 @@ export function useOnboardingFlow(
         setHistory(target, { nickname: value, phone });
         return;
       }
-      push({ kind: 'level' }, { nickname: value, phone });
+      push({ kind: 'familiarity' }, { nickname: value, phone });
     },
   });
   const account = useAccountStep({
     legacy: session !== null,
     phone: draft.phone,
-    answersFor: () => answersFrom(draft, questions),
+    knowsInteli: draft.familiarity === 'knows-inteli',
+    answersFor: () => answersFrom(draft, career),
     onEmailTaken: pop,
     onPhoneTaken: () => {
       nickname.rejectTakenPhone();
@@ -66,39 +61,19 @@ export function useOnboardingFlow(
     },
   });
 
-  const findCareer = (id: string | null) => careers.find((career) => career.id === id) ?? null;
-  const openCareer = (careerId: string) => {
-    push({ kind: 'career', careerId });
-  };
-  const startDiscovery = () => {
-    push({ kind: 'discovery', index: 0 }, { goal: 'discover' });
-  };
-  const careersView: OnboardingView = {
-    kind: 'careers',
-    careers,
-    selected: draft.careerId,
-    select: (careerId) => {
-      patch({ careerId });
-    },
-    next: () => {
-      if (draft.careerId) openCareer(draft.careerId);
-    },
-    discover: startDiscovery,
-  };
-
   function resolveView(current: OnboardingStep): OnboardingView {
     switch (current.kind) {
       case 'nickname':
         return { kind: 'nickname', ...nickname };
-      case 'level':
+      case 'familiarity':
         return {
-          kind: 'level',
-          selected: draft.level,
-          select: (level) => {
-            patch({ level });
+          kind: 'familiarity',
+          selected: draft.familiarity,
+          select: (familiarity) => {
+            patch({ familiarity });
           },
           next: () => {
-            if (draft.level) push({ kind: 'start' });
+            if (draft.familiarity) push({ kind: 'start' });
           },
         };
       case 'start':
@@ -109,96 +84,14 @@ export function useOnboardingFlow(
             patch({ startingPoint });
           },
           next: () => {
-            if (draft.startingPoint) push({ kind: 'goal' });
+            if (draft.startingPoint) push({ kind: 'reminder' });
           },
         };
-      case 'goal':
-        return {
-          kind: 'goal',
-          selected: draft.goal,
-          select: (goal) => {
-            patch({ goal });
-          },
-          next: () => {
-            if (draft.goal === 'knows') push({ kind: 'careers' });
-            if (draft.goal === 'discover') startDiscovery();
-          },
-        };
-      case 'careers':
-        return careersView;
-      case 'career': {
-        const career = findCareer(current.careerId);
-        if (!career) return careersView;
-        return {
-          kind: 'career',
-          career,
-          choose: () => {
-            if (career.published) push({ kind: 'reminder' }, { careerId: career.id });
-          },
-          back: pop,
-          waitlistJoined: waitlist.isJoined(career.id),
-          waitlistPending: waitlist.pendingCareerId === career.id,
-          joinWaitlist: () => {
-            waitlist.join(career);
-          },
-        };
-      }
-      case 'discovery':
-        return discoveryView(current.index);
-      case 'suggestions': {
-        const suggestions = (draft.suggestions ?? []).flatMap((suggestion) => {
-          const career = findCareer(suggestion.careerId);
-          return career ? [{ career, reasons: suggestion.reasons }] : [];
-        });
-        if (suggestions.length === 0) return discoveryView(0);
-        return {
-          kind: 'suggestions',
-          suggestions,
-          open: openCareer,
-          redo: () => {
-            rewindTo((entry) => entry.kind === 'discovery' && entry.index === 0, {
-              discoveryAnswers: {},
-              suggestions: null,
-            });
-          },
-          seeAll: () => {
-            push({ kind: 'careers' });
-          },
-        };
-      }
       case 'reminder':
         return { kind: 'reminder', reminder };
       case 'account':
         return { kind: 'account', account };
     }
-  }
-
-  function discoveryView(rawIndex: number): OnboardingView {
-    const index = Math.min(rawIndex, questions.length - 1);
-    const question = questions[index];
-    if (!question) return careersView;
-    const isLast = index === questions.length - 1;
-    const selected = draft.discoveryAnswers[question.id] ?? null;
-    return {
-      kind: 'discovery',
-      question,
-      index,
-      total: questions.length,
-      isLast,
-      submitting: discovery.submitting,
-      selected,
-      select: (optionId) => {
-        patch({ discoveryAnswers: { ...draft.discoveryAnswers, [question.id]: optionId } });
-      },
-      next: () => {
-        if (!selected) return;
-        if (!isLast) {
-          push({ kind: 'discovery', index: index + 1 });
-          return;
-        }
-        discovery.submit(orderedAnswers(questions, draft.discoveryAnswers));
-      },
-    };
   }
 
   return {
@@ -211,7 +104,7 @@ export function useOnboardingFlow(
       draft,
       step,
       greeting,
-      career: findCareer(draft.careerId),
+      career,
       liveReminderTime: reminder.validTime,
     }),
     canGoBack: draft.history.length > 1 && !account.finishing,
