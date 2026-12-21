@@ -19,7 +19,6 @@ export const taskPtBr = {
     options: 'Opções de resposta',
     kicker: '{{title}} · pergunta {{index}} de {{total}}',
     hint: 'Escolha uma resposta e confirme.',
-    hintChecked: 'Confira a explicação e siga em frente.',
     verify: 'Verificar',
     next: 'Próxima pergunta',
     finish: 'Ver resultado',

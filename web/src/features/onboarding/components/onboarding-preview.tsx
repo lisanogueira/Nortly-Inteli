@@ -74,9 +74,10 @@ function Chips({ model }: { model: PreviewModel }) {
       <Chip tone="teal" icon="bolt">
         {t('preview.xpTotal', { xp: 0 })}
       </Chip>
-      {model.level ? <Chip tone="violet">{t(`preview.level.${model.level}`)}</Chip> : null}
+      {model.familiarity ? (
+        <Chip tone="violet">{t(`preview.familiarity.${model.familiarity}`)}</Chip>
+      ) : null}
       {model.startingPoint ? <Chip>{t(`preview.start.${model.startingPoint}`)}</Chip> : null}
-      {model.goal ? <Chip tone="azul">{t(`preview.goal.${model.goal}`)}</Chip> : null}
     </div>
   );
 }

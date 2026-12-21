@@ -20,25 +20,17 @@ export const onboardingPtBr = {
     phonePlaceholder: '(11) 91234-5678',
     phoneTaken: 'Esse celular já está em outra conta. Use outro número ou entre na sua conta.',
   },
-  level: {
-    title: 'Em que ponto da preparação você está?',
-    lead: 'Sem certo ou errado. Isso ajuda a montar a sua trilha até o vestibular do Inteli.',
+  familiarity: {
+    title: 'Você já conhece o Inteli?',
+    lead: 'Sem certo ou errado. Se ainda não conhece, a gente te mostra como funciona antes de você começar.',
     options: {
-      'never-studied': {
-        title: 'Vou prestar o Inteli pela primeira vez',
-        description: 'Ainda estou conhecendo o processo seletivo',
+      'knows-inteli': {
+        title: 'Sim, já conheço',
+        description: 'Sei como são a Prova, o Perfil e o Projeto',
       },
-      'tried-alone': {
-        title: 'Já estudei um pouco sozinho(a)',
-        description: 'Revisei matemática ou li sobre as redações',
-      },
-      courses: {
-        title: 'Já fiz cursinho ou simulados',
-        description: 'Sei o conteúdo, falta treinar no formato do Inteli',
-      },
-      'works-in-tech': {
-        title: 'Já prestei o Inteli antes',
-        description: 'Quero corrigir o que faltou da última vez',
+      'new-to-inteli': {
+        title: 'Ainda não, quero conhecer',
+        description: 'Te mostramos a metodologia e os 3 eixos em poucos minutos',
       },
     },
   },
@@ -63,67 +55,6 @@ export const onboardingPtBr = {
         description: 'Quero mudar para o Inteli',
       },
     },
-  },
-  goal: {
-    title: 'Você já sabe por qual eixo começar?',
-    lead: 'O processo tem três eixos: Prova, Perfil e Projeto. Se não souber, um diagnóstico rápido indica por onde começar.',
-    options: {
-      knows: {
-        title: 'Sim, já sei',
-        description: 'Quero escolher o eixo agora',
-      },
-      discover: {
-        title: 'Ainda não sei',
-        description: 'Quero fazer o diagnóstico de 6 perguntas',
-      },
-    },
-  },
-  careers: {
-    title: 'Escolha o eixo da sua trilha principal',
-    lead: 'Você pode estudar os três eixos. O que você escolher aqui vira a sua trilha do dia a dia.',
-    preparing: 'Em preparação',
-    details: 'Ver detalhes',
-    discover: 'Prefiro fazer o diagnóstico',
-  },
-  details: {
-    kicker: 'Detalhes do eixo',
-    title: 'Antes de confirmar',
-    reviewed: 'Trilha revisada pela equipe',
-    dayToDay: 'Como este eixo funciona no processo',
-    trail: 'A trilha em {{count}} etapas',
-    stageTasks: '{{count}} tarefas curtas',
-    stageReview: 'Em revisão pela equipe',
-    moreStages: 'Mais {{count}} etapas liberam conforme você avança.',
-    choose: 'Começar por este eixo',
-    backToList: 'Voltar e ver os outros eixos',
-    reviewing: 'Revisão da equipe em andamento',
-    reviewNote:
-      'Só publicamos uma trilha depois de revisar cada questão e cada gabarito. Isso evita conteúdo errado no seu caminho.',
-    notifyTitle: 'Quer saber quando abrir?',
-    notifyBody: 'Avisamos por notificação. Você não precisa fazer mais nada.',
-    notify: 'Avisar quando abrir',
-    notified: 'Aviso combinado',
-    notifiedToast: 'Combinado! Avisamos quando {{career}} abrir.',
-    chooseOther: 'Escolher outro eixo',
-  },
-  discovery: {
-    kicker: 'Diagnóstico',
-    counter: 'Diagnóstico · pergunta {{index}} de {{total}}',
-    progressLabel: 'Progresso do diagnóstico',
-    lead: 'Responda com sinceridade sobre a sua preparação. Dá para voltar e mudar.',
-    seeResult: 'Ver por onde começar',
-    error: 'Não conseguimos montar as sugestões agora. Tente de novo.',
-  },
-  suggestions: {
-    kicker: 'Resultado do diagnóstico',
-    title: 'Por aqui você ganha mais pontos agora',
-    lead: 'Veja como cada eixo pesa no processo antes de escolher. Dá para trocar depois.',
-    top: 'Mais combina',
-    because: 'Porque você respondeu',
-    details: 'Ver detalhes',
-    pickTop: 'Começar por {{career}}',
-    redo: 'Refazer diagnóstico',
-    seeAll: 'Ver os três eixos',
   },
   reminder: {
     kicker: 'Proteja o seu streak',
@@ -156,7 +87,6 @@ export const onboardingPtBr = {
     emailOption: 'Criar com e-mail e senha',
     emailTitle: 'Crie com e-mail e senha',
     google: 'Continuar com Google',
-    github: 'Continuar com GitHub',
     email: 'E-mail',
     emailPlaceholder: 'voce@email.com',
     password: 'Senha',
@@ -181,11 +111,9 @@ export const onboardingPtBr = {
     streak: '{{count}} dias de streak',
     xpTotal: '{{xp}} XP',
     xp: '{{xp}} XP',
-    level: {
-      'never-studied': 'Primeira vez no Inteli',
-      'tried-alone': 'Estudando sozinho(a)',
-      courses: 'Com cursinho e simulados',
-      'works-in-tech': 'Segunda tentativa',
+    familiarity: {
+      'knows-inteli': 'Já conhece o Inteli',
+      'new-to-inteli': 'Conhecendo o Inteli',
     },
     start: {
       studying: 'Último ano do ensino médio',
@@ -193,12 +121,8 @@ export const onboardingPtBr = {
       restarting: 'Ensino médio concluído',
       'first-contact': 'Vindo de outra faculdade',
     },
-    goal: {
-      knows: 'Eixo escolhido',
-      discover: 'Fazendo o diagnóstico',
-    },
-    stageEmptyTitle: 'Seu eixo aparece aqui',
-    stageEmptyBody: 'Escolha um eixo e a primeira etapa da trilha se monta sozinha.',
+    stageEmptyTitle: 'Sua trilha aparece aqui',
+    stageEmptyBody: 'Todo mundo começa pela Prova, a primeira etapa do processo.',
     stageKicker: 'Etapa 1 de {{total}} · {{career}}',
     stageTasks_one: '{{count}} tarefa curta',
     stageTasks_other: '{{count}} tarefas curtas',
@@ -209,19 +133,14 @@ export const onboardingPtBr = {
     lockBody: 'Crie sua conta para guardar o progresso e começar a primeira tarefa.',
     captions: {
       nickname: 'Seu Nortly começa a ganhar a sua cara.',
-      level: 'Vamos montar a trilha a partir de onde você está.',
-      start: 'Treineiro ou regular, a trilha se ajusta a você.',
-      goal: 'Prova, Perfil ou Projeto: a trilha acompanha você.',
-      careers: 'A primeira etapa do eixo aparece aqui.',
-      career: 'Veja como será o começo da sua trilha.',
-      discovery: 'Suas respostas mostram onde você ganha mais pontos agora.',
-      suggestions: 'Escolha um eixo e veja a trilha se montar.',
+      familiarity: 'Conhecendo ou não, a trilha começa do seu jeito.',
+      start: 'Todo mundo começa pela Prova, a primeira etapa do processo.',
       reminder: 'Um lembrete no horário certo protege o seu streak.',
       account: 'Falta salvar para ela ser sua.',
     },
   },
   loading: 'Preparando suas perguntas',
   error: {
-    body: 'Não conseguimos carregar os eixos. Suas respostas estão salvas neste navegador.',
+    body: 'Não conseguimos carregar a trilha. Suas respostas estão salvas neste navegador.',
   },
 } as const;

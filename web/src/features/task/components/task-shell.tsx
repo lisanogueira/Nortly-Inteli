@@ -18,8 +18,8 @@ export function TaskShell({ progressPercent, xp, exitLabel, footer, children }: 
   const clamped =
     progressPercent === null ? null : Math.min(100, Math.max(0, Math.round(progressPercent)));
   return (
-    <div className="flex min-h-screen flex-col bg-bg">
-      <header className="flex flex-none items-center gap-8 px-6 pt-7 lg:px-14">
+    <div className="flex min-h-dvh flex-col bg-bg">
+      <header className="flex flex-none items-center gap-8 px-6 pt-5 lg:px-14">
         <Link to="/" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
           <Icon name="close" size={20} />
           {exitLabel ?? t('shell.exit')}
@@ -47,10 +47,10 @@ export function TaskShell({ progressPercent, xp, exitLabel, footer, children }: 
           </Chip>
         )}
       </header>
-      <main className="flex min-h-0 flex-1 flex-col items-center px-6 pt-10 pb-10">
+      <main className="flex min-h-0 flex-1 flex-col items-center px-6 pt-7 pb-7">
         <div className="flex w-[1040px] max-w-full flex-col gap-[22px]">{children}</div>
       </main>
-      {footer}
+      {footer ? <div className="sticky bottom-0 z-10">{footer}</div> : null}
     </div>
   );
 }

@@ -30,6 +30,7 @@ export const shellPtBr = {
     streakAtRisk: 'Streak em risco',
     profile: 'Abrir perfil de {{name}}',
     notifications: 'Notificações',
+    methodology: 'Conheça a metodologia',
     notificationsUnread_one: 'Notificações, {{count}} nova',
     notificationsUnread_other: 'Notificações, {{count}} novas',
   },

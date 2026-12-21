@@ -50,7 +50,7 @@ export function TaskFlow({ task }: TaskFlowProps) {
       footer={
         <QuizFooter
           hasSelection={view.selectedOptionId !== null}
-          checked={view.check !== null}
+          check={view.check}
           checking={view.checking}
           isLast={view.isLast}
           onVerify={view.verify}

@@ -6,7 +6,6 @@ export const authPtBr = {
   },
   oauth: {
     google: 'Continuar com Google',
-    github: 'Continuar com GitHub',
     email: 'Entrar com e-mail',
   },
   fields: {

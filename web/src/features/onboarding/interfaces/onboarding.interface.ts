@@ -1,13 +1,11 @@
 import type { User } from '@/features/auth';
 
-export const levelIds = ['never-studied', 'tried-alone', 'courses', 'works-in-tech'] as const;
+export const familiarityIds = ['knows-inteli', 'new-to-inteli'] as const;
 export const startingPointIds = ['studying', 'other-area', 'restarting', 'first-contact'] as const;
-export const goalIds = ['knows', 'discover'] as const;
 export const reminderPresets = ['07:00', '12:30', '19:30', '21:00'] as const;
 
-export type LevelId = (typeof levelIds)[number];
+export type FamiliarityId = (typeof familiarityIds)[number];
 export type StartingPointId = (typeof startingPointIds)[number];
-export type GoalId = (typeof goalIds)[number];
 export type ReminderPreset = (typeof reminderPresets)[number];
 
 export interface OnboardingTaskPreview {
@@ -34,30 +32,13 @@ export interface OnboardingCareer {
   firstTask: OnboardingTaskPreview | null;
 }
 
-export interface DiscoveryOption {
-  id: string;
-  label: string;
-}
-
-export interface DiscoveryQuestion {
-  id: string;
-  prompt: string;
-  options: DiscoveryOption[];
-}
-
 export interface DiscoveryAnswer {
   questionId: string;
   optionId: string;
 }
 
-export interface CareerSuggestion {
-  careerId: string;
-  reasons: string[];
-}
-
 export interface OnboardingCatalog {
   careers: OnboardingCareer[];
-  questions: DiscoveryQuestion[];
 }
 
 export type RegisterMethod = 'email' | 'google' | 'github';
@@ -65,7 +46,7 @@ export type RegisterMethod = 'email' | 'google' | 'github';
 export interface OnboardingAnswers {
   nickname: string;
   phone: string;
-  level: LevelId;
+  level: FamiliarityId;
   startingPoint: StartingPointId;
   knowsGoal: boolean;
   careerId: string;
@@ -88,9 +69,4 @@ export interface CompleteOnboardingResult {
 
 export interface RegisterResult extends CompleteOnboardingResult {
   user: User;
-}
-
-export interface SuggestedCareer {
-  career: OnboardingCareer;
-  reasons: string[];
 }

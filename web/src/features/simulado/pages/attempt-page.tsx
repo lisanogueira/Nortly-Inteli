@@ -50,7 +50,7 @@ export function AttemptPage({ attemptId }: { attemptId: string }) {
   const { attempt } = state;
   if (attempt.status === 'running') {
     return (
-      <AppPage kicker={kicker} title={t('runner.title')} lead={t('runner.lead')}>
+      <AppPage kicker={kicker} title={t('runner.title')}>
         <BlockRunner key={attempt.block.number} attempt={attempt} />
       </AppPage>
     );

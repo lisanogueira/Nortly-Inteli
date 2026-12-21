@@ -5,6 +5,7 @@ import { communityPtBr } from '@/features/community/i18n/pt-br';
 import { statesPtBr } from '@/features/general-states/i18n/pt-br';
 import { marketingPtBr } from '@/features/marketing/i18n/pt-br';
 import { mentorshipPtBr } from '@/features/mentorship/i18n/pt-br';
+import { methodologyPtBr } from '@/features/methodology/i18n/pt-br';
 import { onboardingPtBr } from '@/features/onboarding/i18n/pt-br';
 import { profilePtBr } from '@/features/profile/i18n/pt-br';
 import { progressPtBr } from '@/features/progress/i18n/pt-br';
@@ -37,5 +38,6 @@ export const appResources = {
     edital: editalPtBr,
     projectLab: projectLabPtBr,
     simulado: simuladoPtBr,
+    methodology: methodologyPtBr,
   },
 } as const;

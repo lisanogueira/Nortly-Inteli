@@ -27,7 +27,7 @@ export function OnboardingFrame({
   const { t } = useTranslation('onboarding');
   const bars = Array.from({ length: stepTotal }, (_, index) => `step-${String(index)}`);
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-bg px-14 pt-7 max-[1040px]:px-6 max-[1040px]:pt-5">
+    <div className="flex min-h-dvh flex-col bg-bg px-14 pt-7 max-[1040px]:px-6 max-[1040px]:pt-5">
       <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between">
         <Logo />
         <span className="font-mono text-mono text-muted tabular-nums">
@@ -54,10 +54,7 @@ export function OnboardingFrame({
         ))}
       </div>
       <div className="mx-auto grid min-h-0 w-full max-w-[1320px] flex-1 grid-cols-2 gap-14 max-[1040px]:grid-cols-1">
-        <div
-          key={stepKey}
-          className="flex min-h-0 [scrollbar-width:thin] flex-col overflow-y-auto pr-1"
-        >
+        <div key={stepKey} className="flex flex-col">
           <div className="mx-auto my-auto flex w-full max-w-[640px] animate-sheet flex-col gap-5 py-8">
             {children}
           </div>

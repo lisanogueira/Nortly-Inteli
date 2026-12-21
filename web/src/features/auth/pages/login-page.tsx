@@ -75,7 +75,6 @@ export function LoginPage({ passwordReset }: LoginPageProps) {
       <OAuthButtons
         labels={{
           google: t('oauth.google'),
-          github: t('oauth.github'),
           email: t('oauth.email'),
         }}
         pendingProvider={page.oauth.pendingProvider}

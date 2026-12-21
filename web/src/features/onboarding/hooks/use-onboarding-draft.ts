@@ -19,12 +19,8 @@ function initialDraft(nickname: string): OnboardingDraft {
     history: [{ kind: 'nickname' }],
     nickname,
     phone: '',
-    level: null,
+    familiarity: null,
     startingPoint: null,
-    goal: null,
-    discoveryAnswers: {},
-    suggestions: null,
-    careerId: null,
     reminderTime: null,
   };
 }

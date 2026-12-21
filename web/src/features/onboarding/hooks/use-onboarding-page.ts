@@ -1,9 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import type { OnboardingCatalog } from '../interfaces/onboarding.interface';
-import {
-  discoveryQuestionsQueryOptions,
-  onboardingCareersQueryOptions,
-} from '../services/onboarding.queries';
+import { onboardingCareersQueryOptions } from '../services/onboarding.queries';
 import type { OnboardingSession } from './use-onboarding-flow';
 
 export type OnboardingPageState =
@@ -13,21 +10,15 @@ export type OnboardingPageState =
 
 export function useOnboardingPage(session: OnboardingSession | null): OnboardingPageState {
   const careers = useQuery(onboardingCareersQueryOptions());
-  const questions = useQuery(discoveryQuestionsQueryOptions());
 
-  if (careers.isPending || questions.isPending) return { status: 'loading' };
-  if (careers.isError || questions.isError) {
+  if (careers.isPending) return { status: 'loading' };
+  if (careers.isError) {
     return {
       status: 'error',
       retry: () => {
         void careers.refetch();
-        void questions.refetch();
       },
     };
   }
-  return {
-    status: 'success',
-    catalog: { careers: careers.data, questions: questions.data },
-    session,
-  };
+  return { status: 'success', catalog: { careers: careers.data }, session };
 }

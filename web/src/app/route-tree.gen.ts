@@ -22,6 +22,7 @@ import { Route as AppIndexRouteImport } from './../routes/_app/index'
 import { Route as AppSplatRouteImport } from './../routes/_app/$'
 import { Route as AppAlbumRouteImport } from './../routes/_app/album'
 import { Route as AppEditalRouteImport } from './../routes/_app/edital'
+import { Route as AppMetodologiaRouteImport } from './../routes/_app/metodologia'
 import { Route as AppProgressoRouteImport } from './../routes/_app/progresso'
 import { Route as AppRankingRouteImport } from './../routes/_app/ranking'
 import { Route as AppTimerRouteImport } from './../routes/_app/timer'
@@ -113,6 +114,11 @@ const AppAlbumRoute = AppAlbumRouteImport.update({
 const AppEditalRoute = AppEditalRouteImport.update({
   id: '/edital',
   path: '/edital',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMetodologiaRoute = AppMetodologiaRouteImport.update({
+  id: '/metodologia',
+  path: '/metodologia',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProgressoRoute = AppProgressoRouteImport.update({
@@ -269,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/$': typeof AppSplatRoute
   '/album': typeof AppAlbumRoute
   '/edital': typeof AppEditalRoute
+  '/metodologia': typeof AppMetodologiaRoute
   '/progresso': typeof AppProgressoRoute
   '/ranking': typeof AppRankingRoute
   '/timer': typeof AppTimerRoute
@@ -310,6 +317,7 @@ export interface FileRoutesByTo {
   '/$': typeof AppSplatRoute
   '/album': typeof AppAlbumRoute
   '/edital': typeof AppEditalRoute
+  '/metodologia': typeof AppMetodologiaRoute
   '/progresso': typeof AppProgressoRoute
   '/ranking': typeof AppRankingRoute
   '/timer': typeof AppTimerRoute
@@ -354,6 +362,7 @@ export interface FileRoutesById {
   '/_app/$': typeof AppSplatRoute
   '/_app/album': typeof AppAlbumRoute
   '/_app/edital': typeof AppEditalRoute
+  '/_app/metodologia': typeof AppMetodologiaRoute
   '/_app/progresso': typeof AppProgressoRoute
   '/_app/ranking': typeof AppRankingRoute
   '/_app/timer': typeof AppTimerRoute
@@ -399,6 +408,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/album'
     | '/edital'
+    | '/metodologia'
     | '/progresso'
     | '/ranking'
     | '/timer'
@@ -440,6 +450,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/album'
     | '/edital'
+    | '/metodologia'
     | '/progresso'
     | '/ranking'
     | '/timer'
@@ -483,6 +494,7 @@ export interface FileRouteTypes {
     | '/_app/$'
     | '/_app/album'
     | '/_app/edital'
+    | '/_app/metodologia'
     | '/_app/progresso'
     | '/_app/ranking'
     | '/_app/timer'
@@ -618,6 +630,13 @@ declare module '@tanstack/react-router' {
       path: '/edital'
       fullPath: '/edital'
       preLoaderRoute: typeof AppEditalRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/metodologia': {
+      id: '/_app/metodologia'
+      path: '/metodologia'
+      fullPath: '/metodologia'
+      preLoaderRoute: typeof AppMetodologiaRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/progresso': {
@@ -823,6 +842,7 @@ interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   AppAlbumRoute: typeof AppAlbumRoute
   AppEditalRoute: typeof AppEditalRoute
+  AppMetodologiaRoute: typeof AppMetodologiaRoute
   AppProgressoRoute: typeof AppProgressoRoute
   AppRankingRoute: typeof AppRankingRoute
   AppTimerRoute: typeof AppTimerRoute
@@ -857,6 +877,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   AppAlbumRoute: AppAlbumRoute,
   AppEditalRoute: AppEditalRoute,
+  AppMetodologiaRoute: AppMetodologiaRoute,
   AppProgressoRoute: AppProgressoRoute,
   AppRankingRoute: AppRankingRoute,
   AppTimerRoute: AppTimerRoute,
