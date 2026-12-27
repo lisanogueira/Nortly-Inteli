@@ -1,0 +1,118 @@
+import { useTranslation } from 'react-i18next';
+import { Icon } from '@/shared/ui/icon';
+
+const blockSizes = [8, 6, 6, 4];
+const veteranFills = ['bg-teal', 'bg-ouro', 'bg-violet', 'bg-brasa'] as const;
+
+function SimuladoMock() {
+  return (
+    <div aria-hidden="true" className="mt-auto flex flex-wrap gap-2.5">
+      {blockSizes.map((size, block) => (
+        <div key={block} className="flex gap-1.5 rounded-16 bg-surface p-2 outline-ink">
+          {Array.from({ length: size }, (_, index) => (
+            <span
+              key={index}
+              className={
+                index === 0 && block === 0
+                  ? 'size-6 rounded-[7px] bg-brasa'
+                  : index < size - 1
+                    ? 'size-6 rounded-[7px] bg-teal'
+                    : 'size-6 rounded-[7px] bg-sunken'
+              }
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function WritingMock() {
+  const { t } = useTranslation('marketing');
+  return (
+    <div aria-hidden="true" className="flex flex-col gap-2 rounded-20 bg-surface p-4 outline-ink">
+      <span className="h-2.5 w-full rounded-full bg-sunken" />
+      <span className="h-2.5 w-11/12 rounded-full bg-sunken" />
+      <span className="h-2.5 w-4/5 rounded-full bg-violet-tint" />
+      <div className="mt-2 flex items-center gap-3">
+        <span className="h-3 flex-1 overflow-hidden rounded-full bg-sunken">
+          <span className="block h-full w-[85%] rounded-full bg-violet" />
+        </span>
+        <span className="text-chip font-bold text-ink">{t('inside.writing.counter')}</span>
+      </div>
+    </div>
+  );
+}
+
+function BadgeRow() {
+  const { t } = useTranslation('marketing');
+  return (
+    <div aria-hidden="true" className="flex flex-wrap gap-2">
+      <span className="flex -rotate-3 items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-chip font-bold outline-ink">
+        <Icon name="flame" size={16} />
+        {t('inside.rewards.streak')}
+      </span>
+      <span className="flex rotate-2 items-center gap-1.5 rounded-full bg-ouro px-3 py-1.5 text-chip font-bold outline-ink">
+        <Icon name="bolt" size={16} />
+        {t('inside.rewards.xp')}
+      </span>
+      <span className="flex -rotate-1 items-center gap-1.5 rounded-full bg-teal px-3 py-1.5 text-chip font-bold outline-ink">
+        <Icon name="album" size={16} />
+        {t('inside.rewards.sticker')}
+      </span>
+    </div>
+  );
+}
+
+export function LandingInside() {
+  const { t } = useTranslation('marketing');
+  return (
+    <section id="recursos" className="py-16 sm:py-24">
+      <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+        <h2 className="m-0 font-display text-[34px] leading-[1.02] font-black tracking-[-0.025em] text-ink sm:text-[48px]">
+          {t('inside.title')}
+        </h2>
+        <div className="mt-10 grid gap-6 lg:grid-cols-6">
+          <article className="flex flex-col gap-4 rounded-[28px] bg-ouro p-6 pop-ink sm:p-8 lg:col-span-4">
+            <h3 className="m-0 font-display text-t1 font-black tracking-[-0.02em]">
+              {t('inside.simulado.title')}
+            </h3>
+            <p className="m-0 max-w-[520px] text-body text-ink">{t('inside.simulado.text')}</p>
+            <SimuladoMock />
+          </article>
+          <article className="flex flex-col gap-4 rounded-[28px] bg-violet-tint p-6 pop-ink sm:p-8 lg:col-span-2">
+            <h3 className="m-0 font-display text-t2 font-black tracking-[-0.02em]">
+              {t('inside.writing.title')}
+            </h3>
+            <p className="m-0 text-body text-ink">{t('inside.writing.text')}</p>
+            <WritingMock />
+          </article>
+          <article className="flex flex-col gap-4 rounded-[28px] bg-rosa-tint p-6 pop-ink sm:p-8 lg:col-span-3">
+            <h3 className="m-0 font-display text-t2 font-black tracking-[-0.02em]">
+              {t('inside.rewards.title')}
+            </h3>
+            <p className="m-0 text-body text-ink">{t('inside.rewards.text')}</p>
+            <BadgeRow />
+          </article>
+          <article className="flex flex-col gap-4 rounded-[28px] bg-azul-tint p-6 pop-ink sm:p-8 lg:col-span-3">
+            <h3 className="m-0 font-display text-t2 font-black tracking-[-0.02em]">
+              {t('inside.veterans.title')}
+            </h3>
+            <p className="m-0 text-body text-ink">{t('inside.veterans.text')}</p>
+            <div aria-hidden="true" className="flex items-center">
+              {veteranFills.map((fill, index) => (
+                <span
+                  key={fill}
+                  className={`-ml-2 flex size-12 items-center justify-center rounded-full first:ml-0 ${fill} outline-ink`}
+                >
+                  <Icon name="user" size={22} />
+                  <span className="sr-only">{index}</span>
+                </span>
+              ))}
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}

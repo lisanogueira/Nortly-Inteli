@@ -12,8 +12,8 @@ const links = [
 export function LandingFooter() {
   const { t } = useTranslation('marketing');
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-5 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-8">
+    <footer className="border-t-[2.5px] border-ink bg-surface">
+      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8 px-5 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-8">
         <div className="flex max-w-[320px] flex-col gap-3">
           <Logo />
           <p className="text-body text-ink-2">{t('footer.tagline')}</p>
@@ -39,7 +39,7 @@ export function LandingFooter() {
         </nav>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto w-full max-w-[1120px] px-5 py-5 text-sm text-muted sm:px-8">
+        <p className="mx-auto w-full max-w-[1180px] px-5 py-5 text-sm text-muted sm:px-8">
           {t('footer.rights')}
         </p>
       </div>

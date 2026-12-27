@@ -187,3 +187,12 @@
     animation: none;
   }
 }
+
+@utility outline-ink {
+  border: 2.5px solid var(--color-ink);
+}
+
+@utility pop-ink {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}

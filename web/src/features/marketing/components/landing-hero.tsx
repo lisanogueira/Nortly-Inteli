@@ -2,55 +2,73 @@ import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { buttonVariants } from '@/shared/ui/button-variants';
 import { Icon } from '@/shared/ui/icon';
+import { AxisSticker } from './axis-sticker';
 
-const roles = ['adm', 'cc', 'ec', 'es', 'si'] as const;
+function StickerCluster() {
+  const { t } = useTranslation('marketing');
+  return (
+    <div
+      aria-hidden="true"
+      className="relative mx-auto h-[420px] w-full max-w-[460px] sm:h-[480px]"
+    >
+      <AxisSticker kind="prova" className="absolute top-2 left-0 -rotate-6 sm:left-4" />
+      <AxisSticker kind="perfil" className="absolute top-24 right-0 rotate-[5deg] sm:right-2" />
+      <AxisSticker kind="projeto" className="absolute bottom-0 left-12 -rotate-2 sm:left-24" />
+      <span className="absolute top-0 right-6 flex size-24 rotate-12 flex-col items-center justify-center rounded-full bg-ouro text-center pop-ink">
+        <Icon name="star" size={22} />
+        <span className="font-display text-t4 leading-none font-black text-ink">
+          {t('hero.badges.free')}
+        </span>
+      </span>
+      <span className="absolute bottom-24 left-0 flex -rotate-6 items-center gap-1.5 rounded-full bg-rosa px-4 py-2 text-chip font-bold text-ink outline-ink">
+        <Icon name="flame" size={18} />
+        {t('hero.badges.streak')}
+      </span>
+      <span className="absolute right-0 bottom-10 flex rotate-3 items-center gap-1.5 rounded-full bg-surface px-4 py-2 text-chip font-bold text-ink outline-ink">
+        <Icon name="timer" size={18} />
+        {t('hero.badges.time')}
+      </span>
+    </div>
+  );
+}
 
 export function LandingHero() {
   const { t } = useTranslation('marketing');
   return (
-    <section id="topo" className="relative overflow-hidden">
-      <div className="mx-auto flex w-full max-w-[880px] flex-col items-center gap-6 px-5 pt-14 pb-14 text-center sm:px-8 sm:pt-24 sm:pb-20">
-        <span className="inline-flex items-center gap-2 rounded-full bg-teal-tint px-4 py-1.5 text-kick font-bold text-teal-deep">
-          <Icon name="book" size={16} />
-          {t('hero.kicker')}
-        </span>
-        <h1 className="font-display text-t1 font-extrabold text-balance text-ink sm:text-score lg:text-hero">
-          {t('hero.title')}
-        </h1>
-        <p className="max-w-[620px] text-lead text-pretty text-ink-2 sm:text-t4">
-          {t('hero.lead')}
-        </p>
-        <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
-          <Link
-            to="/onboarding"
-            className={buttonVariants({ variant: 'primary', block: true, className: 'sm:w-auto' })}
-          >
-            {t('hero.start')}
-            <Icon name="chevronRight" size={20} />
-          </Link>
-          <Link
-            to="/entrar"
-            className={buttonVariants({
-              variant: 'secondary',
-              block: true,
-              className: 'sm:w-auto',
-            })}
-          >
-            {t('hero.login')}
-          </Link>
-        </div>
-        <span className="text-sm text-muted">{t('hero.note')}</span>
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          <span className="text-sm font-semibold text-muted">{t('hero.rolesLabel')}</span>
-          {roles.map((role) => (
-            <span
-              key={role}
-              className="rounded-full bg-sunken px-3 py-1 text-chip font-semibold text-ink-2"
+    <section id="topo" className="overflow-hidden">
+      <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 px-5 pt-10 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-16 lg:pb-24">
+        <div className="flex flex-col items-start gap-6">
+          <h1 className="m-0 font-display text-[44px] leading-[0.98] font-black tracking-[-0.03em] text-balance text-ink sm:text-[64px] lg:text-[76px]">
+            {t('hero.title')}
+          </h1>
+          <p className="m-0 max-w-[520px] text-lead text-pretty text-ink-2 sm:text-t4 sm:leading-[30px]">
+            {t('hero.lead')}
+          </p>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link
+              to="/onboarding"
+              className={buttonVariants({
+                variant: 'ink',
+                block: true,
+                className: 'sm:w-auto',
+              })}
             >
-              {t(`hero.roles.${role}`)}
-            </span>
-          ))}
+              {t('hero.start')}
+            </Link>
+            <Link
+              to="/entrar"
+              className={buttonVariants({
+                variant: 'white',
+                block: true,
+                className: 'outline-ink sm:w-auto',
+              })}
+            >
+              {t('hero.login')}
+            </Link>
+          </div>
+          <span className="text-sm text-muted">{t('hero.note')}</span>
         </div>
+        <StickerCluster />
       </div>
     </section>
   );
