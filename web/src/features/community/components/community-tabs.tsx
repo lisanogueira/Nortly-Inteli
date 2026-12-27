@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Segmented } from '@/shared/ui/segmented';
 import type { CommunityTab } from '../interfaces/community-tab.interface';
 
-const tabs: CommunityTab[] = ['conversas', 'salas', 'mentores'];
+const tabs: CommunityTab[] = ['conversas', 'salas'];
 
 export interface CommunityTabsProps {
   tab: CommunityTab;

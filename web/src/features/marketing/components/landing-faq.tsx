@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/shared/ui/icon';
 
-const questions = ['gratis', 'zero', 'xp', 'celular', 'mentor'] as const;
+const questions = ['gratis', 'zero', 'xp', 'celular'] as const;
 
 export function LandingFaq() {
   const { t } = useTranslation('marketing');

@@ -2,7 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/shared/ui/icon';
 
 const blockSizes = [8, 6, 6, 4];
-const veteranFills = ['bg-teal', 'bg-ouro', 'bg-violet', 'bg-brasa'] as const;
+const timeline = [
+  { key: 'inscricao', fill: 'bg-surface' },
+  { key: 'prova', fill: 'bg-teal' },
+  { key: 'perfil', fill: 'bg-violet' },
+  { key: 'projeto', fill: 'bg-brasa' },
+] as const;
 
 function SimuladoMock() {
   return (
@@ -96,20 +101,22 @@ export function LandingInside() {
           </article>
           <article className="flex flex-col gap-4 rounded-[28px] bg-azul-tint p-6 pop-ink sm:p-8 lg:col-span-3">
             <h3 className="m-0 font-display text-t2 font-black tracking-[-0.02em]">
-              {t('inside.veterans.title')}
+              {t('inside.docs.title')}
             </h3>
-            <p className="m-0 text-body text-ink">{t('inside.veterans.text')}</p>
-            <div aria-hidden="true" className="flex items-center">
-              {veteranFills.map((fill, index) => (
-                <span
-                  key={fill}
-                  className={`-ml-2 flex size-12 items-center justify-center rounded-full first:ml-0 ${fill} outline-ink`}
+            <p className="m-0 text-body text-ink">{t('inside.docs.text')}</p>
+            <ol
+              aria-hidden="true"
+              className="m-0 mt-auto flex list-none flex-wrap items-center gap-2 p-0"
+            >
+              {timeline.map((step) => (
+                <li
+                  key={step.key}
+                  className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${step.fill} outline-ink`}
                 >
-                  <Icon name="user" size={22} />
-                  <span className="sr-only">{index}</span>
-                </span>
+                  {t(`inside.docs.steps.${step.key}`)}
+                </li>
               ))}
-            </div>
+            </ol>
           </article>
         </div>
       </div>

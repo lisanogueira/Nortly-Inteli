@@ -120,7 +120,7 @@ export const shellPtBr = {
       },
       communityTabs: {
         title: 'Três jeitos de participar',
-        body: 'Conversas para dúvidas, Salas para estudar junto com timer e Mentores para pedir ajuda a veteranos do Inteli, que já passaram pelo processo seletivo.',
+        body: 'Conversas para tirar dúvidas e Salas para estudar junto com timer.',
       },
       communityContent: {
         title: 'Tudo sem áudio nem vídeo',

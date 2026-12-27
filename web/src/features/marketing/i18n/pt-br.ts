@@ -61,9 +61,15 @@ export const marketingPtBr = {
       xp: '+40 XP',
       sticker: 'Figurinha nova',
     },
-    veterans: {
-      title: 'Veteranos do Inteli',
-      text: 'Gente que já passou pelo processo responde dúvidas e indica materiais na comunidade.',
+    docs: {
+      title: 'Documentos e prazos',
+      text: 'Checklist da inscrição e a linha do tempo do processo, para não perder nenhuma data.',
+      steps: {
+        inscricao: 'Inscrição',
+        prova: 'Prova',
+        perfil: 'Perfil',
+        projeto: 'Projeto',
+      },
     },
   },
   roadmap: {
@@ -77,7 +83,7 @@ export const marketingPtBr = {
       redacao: 'Laboratório de redação',
       dinamica: 'Treino de dinâmica em grupo',
       documentos: 'Documentos e prazos do edital',
-      comunidade: 'Comunidade com veteranos',
+      comunidade: 'Comunidade e salas de estudo',
     },
     next: {
       portfolio: 'Organizador de atividades extracurriculares',
@@ -104,10 +110,6 @@ export const marketingPtBr = {
       celular: {
         q: 'A IA escreve a minha redação?',
         a: 'Não. O Writing Lab aponta trechos do seu texto e faz perguntas sobre clareza, argumentação e estrutura, mas nunca escreve nem reescreve por você. A redação precisa ser sua.',
-      },
-      mentor: {
-        q: 'Quem são os mentores?',
-        a: 'Veteranos do Inteli: estudantes que já passaram pelo processo seletivo e topam ajudar. Eles recomendam materiais e respondem dúvidas na comunidade.',
       },
     },
   },

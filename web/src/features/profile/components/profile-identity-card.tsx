@@ -31,7 +31,7 @@ export function ProfileIdentityCard({
   const pickLabel = avatarUrl ? t('avatar.change') : t('avatar.add');
   return (
     <Card padding="lg" className="gap-6 pop-ink">
-      <div className="flex items-center gap-5">
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
         <div className="relative flex-none">
           <Avatar name={name} src={avatarUrl} size="xl" />
           <label

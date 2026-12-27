@@ -1,9 +1,6 @@
-import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
-import { cardVariants } from '@/shared/ui/card-variants';
-import { Icon } from '@/shared/ui/icon';
 import type { LiveRoomView } from '../hooks/use-community-rail';
 
 export interface CommunityRailProps {
@@ -46,18 +43,6 @@ export function CommunityRail({ liveRoom }: CommunityRailProps) {
           <li>{t('rail.ruleKind')}</li>
         </ul>
       </Card>
-      <Link
-        to="/perfil/mentoria"
-        className={cardVariants({
-          className: 'flex-row items-center gap-3.5 hover:bg-sunken',
-        })}
-      >
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="text-lab font-bold">{t('rail.mentorTitle')}</span>
-          <span className="text-sm text-muted">{t('rail.mentorBody')}</span>
-        </span>
-        <Icon name="chevronRight" size={20} className="text-muted" />
-      </Link>
     </aside>
   );
 }
