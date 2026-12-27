@@ -48,9 +48,13 @@ export function TrailPage() {
   return (
     <AppPage kicker={page.kicker} title={t('title')}>
       <div data-tour="stage">
-        <StageBanner careerName={page.trail.career.name} stage={page.stage} />
+        <StageBanner
+          careerId={page.trail.career.id}
+          careerName={page.trail.career.name}
+          stage={page.stage}
+        />
       </div>
-      <div data-tour="path">
+      <div data-tour="path" data-ink-cards="">
         <PathCard
           trail={page.trail}
           regionRef={scroll.regionRef}

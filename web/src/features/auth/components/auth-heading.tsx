@@ -6,7 +6,9 @@ export interface AuthHeadingProps {
 export function AuthHeading({ title, lead }: AuthHeadingProps) {
   return (
     <>
-      <h1 className="text-[40px] leading-[48px] font-extrabold tracking-[-0.02em]">{title}</h1>
+      <h1 className="font-display text-[40px] leading-[1.05] font-black tracking-[-0.03em]">
+        {title}
+      </h1>
       {lead ? <p className="text-lead text-ink-2">{lead}</p> : null}
     </>
   );

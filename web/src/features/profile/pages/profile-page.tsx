@@ -25,7 +25,7 @@ function visibleItems(profile: ProfileOverview): number {
 function ProfileView({ profile, stickers }: ProfileViewProps) {
   const { about, connections, avatar } = useProfileView(profile);
   return (
-    <div className="flex flex-col gap-6">
+    <div data-ink-cards="" className="flex flex-col gap-6">
       <div className="grid gap-5 lg:grid-cols-3">
         <div data-tour="profile-photo" className="lg:col-span-2">
           <ProfileIdentityCard

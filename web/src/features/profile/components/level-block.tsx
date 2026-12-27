@@ -15,9 +15,9 @@ export function LevelBlock({ preview, stickerCount }: LevelBlockProps) {
   const { t } = useTranslation('profile');
   const percent = useLevelProgress(preview);
   return (
-    <Card tone="brasa" padding="lg" className="justify-center gap-2">
+    <Card tone="brasa" padding="lg" className="justify-center gap-2 pop-ink">
       <span className="text-kick font-bold">{t('level.kicker', { level: preview.level })}</span>
-      <span className="font-display text-t1 font-extrabold">{formatXp(preview.xpTotal)}</span>
+      <span className="font-display text-t1 font-black">{formatXp(preview.xpTotal)}</span>
       <ProgressBar
         value={percent}
         tone="ink"

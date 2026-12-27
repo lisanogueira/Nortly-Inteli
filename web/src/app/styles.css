@@ -196,3 +196,7 @@
   border: 2.5px solid var(--color-ink);
   box-shadow: 5px 5px 0 var(--color-ink);
 }
+
+[data-ink-cards] [data-card] {
+  border: 2.5px solid var(--color-ink);
+}
