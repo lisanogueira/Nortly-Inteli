@@ -8,7 +8,7 @@ export const stickerIds = [
   'stage-closed',
   'in-group',
   'first-post',
-  'with-mentor',
+  'first-simulado',
   'resume',
   'interview',
   'trail-complete',
@@ -25,7 +25,7 @@ export interface StickerFacts {
   completedTask: boolean;
   perfectQuiz: boolean;
   closedStage: boolean;
-  completedMentorTask: boolean;
+  finishedSimulado: boolean;
   completedTrail: boolean;
   joinedStudyRoom: boolean;
   publishedPost: boolean;
@@ -56,7 +56,7 @@ export const stickerGroups: Record<StickerId, StickerGroup> = {
   'stage-closed': 'study',
   'in-group': 'community',
   'first-post': 'community',
-  'with-mentor': 'community',
+  'first-simulado': 'study',
   resume: 'ai',
   interview: 'ai',
   'trail-complete': 'ai',
@@ -75,18 +75,13 @@ const rules: Record<StickerId, (facts: StickerFacts) => boolean> = {
   'stage-closed': (facts) => facts.closedStage,
   'in-group': (facts) => facts.joinedStudyRoom,
   'first-post': (facts) => facts.publishedPost,
-  'with-mentor': (facts) => facts.completedMentorTask,
+  'first-simulado': (facts) => facts.finishedSimulado,
   resume: (facts) => facts.usedResume,
   interview: (facts) => facts.usedInterview,
   'trail-complete': (facts) => facts.completedTrail,
 };
 
-const progressStickers: readonly StickerId[] = [
-  'first-task',
-  'stage-closed',
-  'with-mentor',
-  'trail-complete',
-];
+const progressStickers: readonly StickerId[] = ['first-task', 'stage-closed', 'trail-complete'];
 
 export function revokedBy(facts: StickerFacts, unlocked: readonly string[]): StickerId[] {
   const stale: StickerId[] = [];

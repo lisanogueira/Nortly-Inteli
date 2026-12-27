@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { USER_REPOSITORY, type UserRepository } from '../auth';
 import type { Tx } from '../database/tx';
 import { StudyDays } from '../progress';
+import { SimuladoFacts } from '../simulado';
 import { Trails } from '../trail';
 import {
   stickerGroups,
@@ -30,6 +31,7 @@ export class AlbumBuilder {
     @Inject(STICKER_UNLOCK_REPOSITORY) private readonly unlocks: StickerUnlockRepository,
     @Inject(COMMUNITY_FACTS_READER) private readonly community: CommunityFactsReader,
     @Inject(AI_USAGE_FACTS_READER) private readonly ai: AiUsageFactsReader,
+    @Inject(SimuladoFacts) private readonly simulado: Pick<SimuladoFacts, 'hasFinished'>,
   ) {}
 
   async sync(tx: Tx, userId: string, at: Date): Promise<Album> {
@@ -72,6 +74,7 @@ export class AlbumBuilder {
       bestStreak: streak.record,
       completedTask: attempted.some((progress) => progress.passed),
       perfectQuiz: attempted.some((progress) => progress.perfect),
+      finishedSimulado: await this.simulado.hasFinished(tx, userId),
       ...achievements,
       ...community,
       ...ai,

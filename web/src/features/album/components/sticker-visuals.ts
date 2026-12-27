@@ -2,7 +2,7 @@ import type { IconName } from '@/shared/ui/icon-registry';
 import type { Sticker, StickerGroup, StickerId } from '../interfaces/album.interface';
 import { stickerIdSchema } from '../schemas/album.schema';
 
-export type StickerCta = 'trail' | 'community' | 'rooms' | 'resume' | 'interview';
+export type StickerCta = 'trail' | 'simulado' | 'community' | 'rooms' | 'resume' | 'interview';
 
 export const stickerIcons: Record<StickerId, IconName> = {
   welcome: 'gift',
@@ -14,7 +14,7 @@ export const stickerIcons: Record<StickerId, IconName> = {
   'stage-closed': 'trophy',
   'in-group': 'users',
   'first-post': 'chat',
-  'with-mentor': 'shield',
+  'first-simulado': 'timer',
   resume: 'document',
   interview: 'microphone',
   'trail-complete': 'star',
@@ -30,7 +30,7 @@ export const stickerCtas: Record<StickerId, StickerCta> = {
   'stage-closed': 'trail',
   'in-group': 'rooms',
   'first-post': 'community',
-  'with-mentor': 'trail',
+  'first-simulado': 'simulado',
   resume: 'resume',
   interview: 'interview',
   'trail-complete': 'trail',
@@ -48,7 +48,7 @@ export const stickerRarity: Record<StickerId, StickerRarity> = {
   'stage-closed': 'rare',
   'in-group': 'common',
   'first-post': 'common',
-  'with-mentor': 'rare',
+  'first-simulado': 'rare',
   resume: 'rare',
   interview: 'rare',
   'trail-complete': 'ultra',
@@ -66,7 +66,7 @@ export const stickerGroups: Record<StickerId, StickerGroup> = {
   'stage-closed': 'study',
   'in-group': 'community',
   'first-post': 'community',
-  'with-mentor': 'community',
+  'first-simulado': 'study',
   resume: 'ai',
   interview: 'ai',
   'trail-complete': 'ai',

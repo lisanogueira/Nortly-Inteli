@@ -26,6 +26,7 @@ export function albumKit(onboardingCompletedAt: Date | null = new Date('2026-10-
   const studyDays = new StudyDays(activities, ledger);
   const community = { facts: { joinedStudyRoom: false, publishedPost: false } };
   const ai = { facts: { usedResume: false, usedInterview: false } };
+  const simulado = { finished: false };
   const builder = new AlbumBuilder(
     users,
     kit.trails,
@@ -33,6 +34,7 @@ export function albumKit(onboardingCompletedAt: Date | null = new Date('2026-10-
     unlocks,
     { factsOf: () => Promise.resolve(community.facts) },
     { factsOf: () => Promise.resolve(ai.facts) },
+    { hasFinished: () => Promise.resolve(simulado.finished) },
   );
-  return { ...kit, ledger, users, unlocks, activities, community, ai, builder };
+  return { ...kit, ledger, users, unlocks, activities, community, ai, simulado, builder };
 }

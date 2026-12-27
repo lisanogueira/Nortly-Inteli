@@ -10,7 +10,7 @@ export const stickerIdSchema = z.enum([
   'stage-closed',
   'in-group',
   'first-post',
-  'with-mentor',
+  'first-simulado',
   'resume',
   'interview',
   'trail-complete',

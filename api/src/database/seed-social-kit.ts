@@ -55,6 +55,8 @@ import { RecordRoomMinutesUseCase } from '../rooms/use-cases/record-room-minutes
 import { ToggleRoomReminderUseCase } from '../rooms/use-cases/toggle-room-reminder.use-case';
 import { FeatureFlags } from '../settings/feature-flags';
 import { PrismaFeatureFlagRepository } from '../settings/repositories/prisma-feature-flag.repository';
+import { SimuladoFacts } from '../simulado';
+import { PrismaSimuladoRepository } from '../simulado/repositories/prisma-simulado.repository';
 import type { ObjectStorage } from '../storage';
 import type { DatabaseService } from './database.service';
 import type { SeedMentor } from './seed-mentors';
@@ -151,6 +153,7 @@ export function createSocialSeedKit(tx: Tx, kit: SeedKit): SocialSeedKit {
     new MeteredAiUsageFacts(
       new PlanUsage(new PrismaSubscriptionRepository(), new PrismaAiUsageRepository()),
     ),
+    new SimuladoFacts(new PrismaSimuladoRepository()),
   );
   return {
     profiles,

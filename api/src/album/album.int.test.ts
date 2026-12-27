@@ -78,7 +78,6 @@ it('unlocks study stickers as tasks are completed', async () => {
     'first-task',
     'first-try',
     'stage-closed',
-    'with-mentor',
   ]);
 });
 
