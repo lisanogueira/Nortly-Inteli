@@ -1,20 +1,20 @@
+import { LandingAxes } from '../components/landing-axes';
 import { LandingCta } from '../components/landing-cta';
 import { LandingFaq } from '../components/landing-faq';
-import { LandingFeatures } from '../components/landing-features';
 import { LandingFooter } from '../components/landing-footer';
 import { LandingHero } from '../components/landing-hero';
-import { LandingHow } from '../components/landing-how';
+import { LandingInside } from '../components/landing-inside';
 import { LandingNav } from '../components/landing-nav';
 import { LandingRoadmap } from '../components/landing-roadmap';
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-screen bg-violet-tint/50">
       <LandingNav />
       <main>
         <LandingHero />
-        <LandingHow />
-        <LandingFeatures />
+        <LandingAxes />
+        <LandingInside />
         <LandingRoadmap />
         <LandingFaq />
         <LandingCta />

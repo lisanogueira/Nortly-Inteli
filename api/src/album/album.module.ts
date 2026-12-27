@@ -5,6 +5,7 @@ import { CLOCK, systemClock } from '../common/clock';
 import { CommunityModule } from '../community';
 import { ProgressModule } from '../progress';
 import { RoomsModule } from '../rooms';
+import { SimuladoModule } from '../simulado';
 import { TrailModule } from '../trail';
 import { MeteredAiUsageFacts } from './ai-usage-facts';
 import { AlbumBuilder } from './album-builder';
@@ -19,7 +20,15 @@ import { MarkStickerSeenUseCase } from './use-cases/mark-sticker-seen.use-case';
 import { ShareStickerUseCase } from './use-cases/share-sticker.use-case';
 
 @Module({
-  imports: [AuthModule, TrailModule, ProgressModule, CommunityModule, RoomsModule, BillingModule],
+  imports: [
+    AuthModule,
+    TrailModule,
+    ProgressModule,
+    CommunityModule,
+    RoomsModule,
+    BillingModule,
+    SimuladoModule,
+  ],
   controllers: [AlbumController],
   providers: [
     { provide: STICKER_UNLOCK_REPOSITORY, useClass: PrismaStickerUnlockRepository },

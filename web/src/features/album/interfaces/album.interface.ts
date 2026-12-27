@@ -10,7 +10,7 @@ export type StickerId =
   | 'stage-closed'
   | 'in-group'
   | 'first-post'
-  | 'with-mentor'
+  | 'first-simulado'
   | 'resume'
   | 'interview'
   | 'trail-complete';

@@ -61,7 +61,6 @@ it('derives study stickers from the trail', async () => {
     'first-task',
     'first-try',
     'stage-closed',
-    'with-mentor',
   ]);
 });
 
@@ -126,7 +125,7 @@ it('keeps the task stickers of attempts made on another trail', async () => {
   expect(ids).not.toContain('stage-closed');
 });
 
-it('keeps the stage, mentor and trail stickers after switching trails before opening the album', async () => {
+it('keeps the stage and trail stickers after switching trails before opening the album', async () => {
   const kit = albumKit();
   await kit.database.transaction((tx) => kit.trails.enroll(tx, 'u1', 'eixo-perfil', at));
   kit.attempts.pass('u1', 'cl-t1', 3);
@@ -134,15 +133,14 @@ it('keeps the stage, mentor and trail stickers after switching trails before ope
   await kit.database.transaction((tx) => kit.trails.enroll(tx, 'u1', 'eixo-prova', at));
   const ids = unlockedIds((await sync(kit)).album);
   expect(ids).toEqual(expect.arrayContaining(['stage-closed', 'trail-complete']));
-  expect(ids).not.toContain('with-mentor');
 });
 
-it('keeps the mentor sticker when the mentor task was passed on another trail', async () => {
+it('unlocks the simulado sticker after a finished simulado', async () => {
   const kit = albumKit();
-  await kit.database.transaction((tx) => kit.trails.enroll(tx, 'u1', 'eixo-perfil', at));
-  kit.attempts.pass('u1', 'be-t1', 3);
-  kit.attempts.pass('u1', 'be-t2', 3);
-  expect(unlockedIds((await sync(kit)).album)).toContain('with-mentor');
+  await kit.database.transaction((tx) => kit.trails.enroll(tx, 'u1', 'eixo-prova', at));
+  expect(unlockedIds((await sync(kit)).album)).not.toContain('first-simulado');
+  kit.simulado.finished = true;
+  expect(unlockedIds((await sync(kit)).album)).toContain('first-simulado');
 });
 
 it('does not unlock the stage sticker without a stage reward', async () => {

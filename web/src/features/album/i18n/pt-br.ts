@@ -62,10 +62,10 @@ export const albumPtBr = {
       rule: 'Publicar na comunidade',
       detail: 'Publique sua primeira conversa na comunidade. Dúvidas contam.',
     },
-    'with-mentor': {
-      title: 'Com mentor',
-      rule: 'Tarefa de mentor',
-      detail: 'Conclua uma tarefa recomendada por um(a) mentor(a) veterano(a) do Inteli.',
+    'first-simulado': {
+      title: 'Primeiro simulado',
+      rule: 'Terminar um simulado',
+      detail: 'Faça um simulado completo, com os quatro blocos, até o fim.',
     },
     resume: {
       title: 'Primeira revisão',
@@ -127,6 +127,7 @@ export const albumPtBr = {
     howTo: 'Como ganhar',
     close: 'Fechar',
     goTrail: 'Ir para a trilha',
+    goSimulado: 'Ir para o simulado',
     goCommunity: 'Ir para a comunidade',
     goRooms: 'Ver salas de estudo',
     goResume: 'Ir para o Writing Lab',

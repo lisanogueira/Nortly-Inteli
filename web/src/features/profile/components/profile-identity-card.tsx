@@ -30,8 +30,8 @@ export function ProfileIdentityCard({
   const { t } = useTranslation('profile');
   const pickLabel = avatarUrl ? t('avatar.change') : t('avatar.add');
   return (
-    <Card padding="lg" className="gap-6">
-      <div className="flex items-center gap-5">
+    <Card padding="lg" className="gap-6 pop-ink">
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
         <div className="relative flex-none">
           <Avatar name={name} src={avatarUrl} size="xl" />
           <label
@@ -54,7 +54,7 @@ export function ProfileIdentityCard({
           </label>
         </div>
         <div className="flex min-w-0 flex-col gap-2">
-          <h2 className="font-display text-t1 font-extrabold">{name}</h2>
+          <h2 className="font-display text-t1 font-black tracking-[-0.02em]">{name}</h2>
           <div className="flex flex-wrap gap-2">
             <Chip tone="neutral" icon="lock">
               {visibleCount > 0 ? t('identity.partial') : t('identity.private')}

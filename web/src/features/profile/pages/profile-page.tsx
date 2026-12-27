@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { MentorshipSection } from '@/features/mentorship';
 import { AppPage } from '@/features/shell';
 import { AboutCard } from '../components/about-card';
 import { AccountLinksCard } from '../components/account-links-card';
@@ -25,8 +24,8 @@ function visibleItems(profile: ProfileOverview): number {
 function ProfileView({ profile, stickers }: ProfileViewProps) {
   const { about, connections, avatar } = useProfileView(profile);
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid gap-5 lg:grid-cols-3">
+    <div data-ink-cards="" className="flex flex-col gap-6">
+      <div className="grid gap-5 *:min-w-0 lg:grid-cols-3">
         <div data-tour="profile-photo" className="lg:col-span-2">
           <ProfileIdentityCard
             name={profile.name}
@@ -39,7 +38,7 @@ function ProfileView({ profile, stickers }: ProfileViewProps) {
         </div>
         <LevelBlock preview={profile.preview} stickerCount={stickers?.unlocked.length ?? 0} />
       </div>
-      <div data-tour="profile-about" className="grid items-start gap-5 lg:grid-cols-2">
+      <div data-tour="profile-about" className="grid items-start gap-5 *:min-w-0 lg:grid-cols-2">
         <AboutCard
           about={about}
           situationId={profile.situation}
@@ -49,7 +48,6 @@ function ProfileView({ profile, stickers }: ProfileViewProps) {
         <ConnectionsCard connections={profile.connections} controller={connections} />
       </div>
       <CandidacyLinksCard />
-      <MentorshipSection />
       <div data-tour="profile-settings">
         <AccountLinksCard maxNotificationsPerDay={profile.maxNotificationsPerDay} />
       </div>

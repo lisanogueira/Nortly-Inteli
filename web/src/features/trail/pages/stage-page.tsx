@@ -5,7 +5,6 @@ import { buttonVariants } from '@/shared/ui/button-variants';
 import { Icon } from '@/shared/ui/icon';
 import { StatePanel } from '@/shared/ui/state-panel';
 import { StageHero } from '../components/stage-hero';
-import { StageRecommendationCard } from '../components/stage-recommendation-card';
 import { StageResourcesCard } from '../components/stage-resources-card';
 import { StageSkeleton } from '../components/stage-skeleton';
 import { StageTasksCard } from '../components/stage-tasks-card';
@@ -60,15 +59,6 @@ export function StagePage({ stageId }: StagePageProps) {
         <StageTasksCard tasks={stage.tasks} />
         <div className="flex min-w-0 flex-1 flex-col gap-5 self-stretch">
           <StageResourcesCard stage={stage} tab={actions.tab} onTabChange={actions.selectTab} />
-          {stage.recommendation ? (
-            <StageRecommendationCard
-              recommendation={stage.recommendation}
-              helpedPending={actions.helpedPending}
-              reportPending={actions.reportPending}
-              onToggleHelped={actions.toggleHelped}
-              onReport={actions.sendReport}
-            />
-          ) : null}
         </div>
       </div>
     </AppPage>

@@ -35,6 +35,12 @@ export function StickerCtaLink({ cta }: StickerCtaLinkProps) {
           {t('dialog.goInterview')}
         </Link>
       );
+    case 'simulado':
+      return (
+        <Link to="/simulado" className={className}>
+          {t('dialog.goSimulado')}
+        </Link>
+      );
     case 'trail':
       return (
         <Link to="/" className={className}>
