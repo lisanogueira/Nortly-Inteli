@@ -23,8 +23,8 @@ export async function createUser(
     rest.passwordHash === undefined
       ? await nest.get<PasswordHasher>(PASSWORD_HASHER).hash(password)
       : rest.passwordHash;
-  return nest.get(DatabaseService).transaction((tx) =>
-    nest.get<UserRepository>(USER_REPOSITORY).create(tx, {
+  return nest.get(DatabaseService).transaction(async (tx) => {
+    const user = await nest.get<UserRepository>(USER_REPOSITORY).create(tx, {
       name: 'Ana',
       provider: 'email',
       ...rest,
@@ -32,8 +32,10 @@ export async function createUser(
       email: rest.email ?? `${id}@nortly.dev`,
       passwordHash,
       passwordChangedAt: passwordHash ? passwordChangedAt : null,
-    }),
-  );
+    });
+    await tx.profile.create({ data: { userId: user.id, showRanking: true } });
+    return user;
+  });
 }
 
 export async function signIn(

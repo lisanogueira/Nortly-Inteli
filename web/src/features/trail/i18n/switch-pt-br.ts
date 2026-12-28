@@ -3,6 +3,7 @@ export const switchPtBr = {
   title: 'Trocar de trilha',
   backToTrail: 'Trilha',
   current: 'Trilha atual',
+  stages_zero: '{{count}} etapas',
   stages_one: '{{count}} etapa',
   stages_other: '{{count}} etapas',
   progressLabel: 'Etapas concluídas',

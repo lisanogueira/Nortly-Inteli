@@ -28,7 +28,7 @@ export class PrismaWeeklyXpRepository implements WeeklyXpRepository {
           userId: sum.userId,
           nickname: user.name,
           xp: sum._sum.xp ?? 0,
-          listed: user.profile?.showRanking ?? true,
+          listed: user.profile?.showRanking ?? false,
         },
       ];
     });

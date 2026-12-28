@@ -4,8 +4,10 @@ export const completedPtBr = {
   title: 'Fim da trilha',
   hero: {
     title: 'Trilha de {{career}} concluída.',
+    stages_zero: '{{count}} etapas',
     stages_one: '{{count}} etapa',
     stages_other: '{{count}} etapas',
+    tasks_zero: '{{count}} tarefas',
     tasks_one: '{{count}} tarefa',
     tasks_other: '{{count}} tarefas',
     body: 'Você fechou {{stages}} e {{tasks}}. Isso fica no seu álbum.',

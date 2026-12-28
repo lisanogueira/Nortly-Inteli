@@ -5,6 +5,9 @@ export const editalPtBr = {
   timeline: {
     title: 'Linha do tempo do edital',
     note: 'Datas do edital 2027, como referência. O edital do próximo ciclo ainda não saiu; confira sempre o site oficial do Inteli antes de se planejar.',
+    estimateTitle: 'Previsão para o próximo ciclo',
+    estimateNote:
+      'A seleção de 2027 já terminou. Estas datas repetem o calendário dele um ano depois, só como previsão. Quando o novo edital sair, confira as datas reais no site oficial do Inteli.',
     now: 'Agora',
     steps: {
       inscricoes: {

@@ -44,6 +44,7 @@ export const simuladoPtBr = {
     confirmTitle: 'Depois de enviar, você não volta a este bloco.',
     noDiscardWarning:
       'Você não descartou nenhuma questão. Se responder todas, uma resposta certa deste bloco será desconsiderada.',
+    blankWarning_zero: 'Ainda faltam {{count}} respostas em branco.',
     blankWarning_one: 'Ainda falta {{count}} resposta em branco.',
     blankWarning_other: 'Ainda faltam {{count}} respostas em branco.',
     keepEditing: 'Continuar revisando',

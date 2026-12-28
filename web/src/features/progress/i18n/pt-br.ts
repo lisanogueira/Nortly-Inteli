@@ -9,6 +9,7 @@ export const progressPtBr = {
   },
   streak: {
     label: 'Sequência',
+    value_zero: '{{count}} dias',
     value_one: '{{count}} dia',
     value_other: '{{count}} dias',
     hintCounted: 'hoje já conta',
@@ -113,6 +114,7 @@ export const progressPtBr = {
     doneTitle: '{{minutes}} minutos concluídos.',
     doneBody: 'O dia entrou no seu streak e no calendário.',
     doneBodyKept: 'Hoje já estava no seu streak. A sessão ficou no seu histórico.',
+    doneStreak_zero: 'Streak: {{count}} dias',
     doneStreak_one: 'Streak: {{count}} dia',
     doneStreak_other: 'Streak: {{count}} dias',
     doneStreakHint: 'Mais um dia aceso no histórico',

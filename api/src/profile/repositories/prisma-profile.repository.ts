@@ -54,7 +54,7 @@ function recordOf(
       showStickers: row?.showStickers ?? true,
       showLinkedin: row?.showLinkedin ?? true,
       showGithub: row?.showGithub ?? true,
-      showRanking: row?.showRanking ?? true,
+      showRanking: row?.showRanking ?? false,
     },
     situation: row?.situation ?? startingPoint ?? null,
     jobTitle: row?.jobTitle ?? '',

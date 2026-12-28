@@ -116,7 +116,7 @@ export const funcoesTasks: SeedTask[] = [
     xp: 55,
     reading: [
       'Crescimento exponencial multiplica pelo mesmo fator a cada período: N(t) = N₀ × fatorᵗ.',
-      'O logaritmo responde "quantas vezes eu multiplico?". Uma busca binária em n itens ordenados faz no máximo log₂ n comparações.',
+      'O logaritmo responde "quantas vezes eu multiplico?". Uma busca binária em n itens ordenados faz cerca de log₂ n comparações, porque cada passo corta a lista ao meio.',
     ],
     questions: [
       q(
@@ -132,10 +132,10 @@ export const funcoesTasks: SeedTask[] = [
         '3ᵗ = 729 = 3⁶, então t = 6.',
       ),
       q(
-        'Uma busca binária divide uma lista ordenada ao meio a cada passo. Em uma lista com 1.048.576 (2²⁰) nomes, qual é o número máximo de passos para achar um nome?',
+        'Uma busca binária divide uma lista ordenada ao meio a cada passo. Em uma lista com 1.048.576 (2²⁰) nomes, quantas vezes, aproximadamente, a lista é cortada ao meio até sobrar um nome?',
         ['10', '20', '32', '512', '1.024'],
         1,
-        'log₂ 2²⁰ = 20 passos.',
+        'Cada corte divide por 2. Depois de 20 cortes, 2²⁰ ÷ 2²⁰ = 1. Por isso log₂ 2²⁰ = 20.',
       ),
     ],
   }),

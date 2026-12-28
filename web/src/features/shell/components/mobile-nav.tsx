@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { IndependenceNote } from '@/features/legal';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/lib/cn';
@@ -59,6 +60,7 @@ export function MobileNav({ pathname, onLogout }: MobileNavProps) {
             <Icon name="logout" size={20} />
             {t('nav.logout')}
           </button>
+          <IndependenceNote className="px-4 pt-2" />
         </div>
       ) : null}
       <div className="flex items-stretch gap-1">

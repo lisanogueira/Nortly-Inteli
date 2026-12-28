@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { IndependenceNote } from '@/features/legal';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/lib/cn';
 import { Icon } from '@/shared/ui/icon';
@@ -57,6 +58,7 @@ export function AppSidebar({ pathname, user, account }: AppSidebarProps) {
           })}
         </nav>
         <div className="flex-1" />
+        <IndependenceNote className="hidden px-2 pb-3 lg:block" />
         {user ? (
           <UserMenu
             user={user}

@@ -4,6 +4,7 @@ export const stageDetailsPtBr = {
   backToTrail: 'Trilha',
   hero: {
     kicker: '{{career}} · Etapa {{index}}',
+    remaining_zero: 'Faltam {{count}} tarefas para fechar a etapa.',
     remaining_one: 'Falta {{count}} tarefa para fechar a etapa.',
     remaining_other: 'Faltam {{count}} tarefas para fechar a etapa.',
     finished: 'Etapa concluída. Bom trabalho.',
@@ -45,6 +46,7 @@ export const stageDetailsPtBr = {
     helped: 'Ajudou',
     report: 'Denunciar',
     reported: 'Denúncia enviada',
+    helpedCount_zero: '{{count}} marcaram “ajudou”',
     helpedCount_one: '{{count}} pessoa marcou “ajudou”',
     helpedCount_other: '{{count}} marcaram “ajudou”',
     helpedError: 'Não deu para salvar sua marcação. Tente de novo.',

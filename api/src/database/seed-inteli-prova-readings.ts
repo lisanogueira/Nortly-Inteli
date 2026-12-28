@@ -43,7 +43,7 @@ export const provaReadings: Record<string, string[]> = {
     'O logaritmo responde "quantas vezes eu multiplico a base para chegar a esse número?".',
     '$$\\log_b a = x \\iff b^{x} = a$$',
     '- $\\log_b (m \\cdot n) = \\log_b m + \\log_b n$\n- $\\log_b m^{k} = k \\cdot \\log_b m$',
-    'Dica: uma busca binária em $n$ itens ordenados faz no máximo cerca de $\\log_2 n$ comparações. Com 1.024 itens, são 10, porque $2^{10} = 1024$.',
+    'Dica: uma busca binária em $n$ itens ordenados faz cerca de $\\log_2 n$ comparações, porque cada uma corta a lista ao meio. Com 1.024 itens, são uns 10 cortes, porque $2^{10} = 1024$.',
   ],
   contagem: [
     '## Princípio multiplicativo',

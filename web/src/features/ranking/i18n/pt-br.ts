@@ -25,6 +25,7 @@ export const rankingPtBr = {
     leader: 'Você lidera a semana',
     leaderHint: 'Continue concluindo tarefas para manter o 1º lugar',
     body: 'O ranking é por XP e reinicia toda segunda às 00:00. Seu perfil começa público, e você escolhe o que mostrar em Privacidade.',
+    resetsIn_zero: 'Reinicia em {{count}} dias. Todo mundo começa a semana do zero.',
     resetsIn_one: 'Reinicia em {{count}} dia. Todo mundo começa a semana do zero.',
     resetsIn_other: 'Reinicia em {{count}} dias. Todo mundo começa a semana do zero.',
     close: 'Entendi',

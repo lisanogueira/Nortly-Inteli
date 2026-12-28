@@ -5,6 +5,7 @@ export const writingLabPtBr = {
   list: {
     mine: 'Suas redações',
     empty: 'Você ainda não começou nenhuma redação. Escolha uma proposta abaixo.',
+    versions_zero: '{{count}} versões',
     versions_one: '{{count}} versão',
     versions_other: '{{count}} versões',
     words: '{{count}} palavras',

@@ -18,6 +18,7 @@ import { Route as EsqueciSenhaRouteImport } from './../routes/esqueci-senha'
 import { Route as OnboardingRouteImport } from './../routes/onboarding'
 import { Route as RedefinirSenhaRouteImport } from './../routes/redefinir-senha'
 import { Route as SessaoExpiradaRouteImport } from './../routes/sessao-expirada'
+import { Route as TermosRouteImport } from './../routes/termos'
 import { Route as AppIndexRouteImport } from './../routes/_app/index'
 import { Route as AppSplatRouteImport } from './../routes/_app/$'
 import { Route as AppAlbumRouteImport } from './../routes/_app/album'
@@ -94,6 +95,11 @@ const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
 const SessaoExpiradaRoute = SessaoExpiradaRouteImport.update({
   id: '/sessao-expirada',
   path: '/sessao-expirada',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -272,6 +278,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sessao-expirada': typeof SessaoExpiradaRoute
+  '/termos': typeof TermosRoute
   '/$': typeof AppSplatRoute
   '/album': typeof AppAlbumRoute
   '/edital': typeof AppEditalRoute
@@ -314,6 +321,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sessao-expirada': typeof SessaoExpiradaRoute
+  '/termos': typeof TermosRoute
   '/$': typeof AppSplatRoute
   '/album': typeof AppAlbumRoute
   '/edital': typeof AppEditalRoute
@@ -359,6 +367,7 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sessao-expirada': typeof SessaoExpiradaRoute
+  '/termos': typeof TermosRoute
   '/_app/$': typeof AppSplatRoute
   '/_app/album': typeof AppAlbumRoute
   '/_app/edital': typeof AppEditalRoute
@@ -405,6 +414,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/redefinir-senha'
     | '/sessao-expirada'
+    | '/termos'
     | '/$'
     | '/album'
     | '/edital'
@@ -447,6 +457,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/redefinir-senha'
     | '/sessao-expirada'
+    | '/termos'
     | '/$'
     | '/album'
     | '/edital'
@@ -491,6 +502,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/redefinir-senha'
     | '/sessao-expirada'
+    | '/termos'
     | '/_app/$'
     | '/_app/album'
     | '/_app/edital'
@@ -536,6 +548,7 @@ export interface RootRouteChildren {
   OnboardingRoute: typeof OnboardingRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SessaoExpiradaRoute: typeof SessaoExpiradaRoute
+  TermosRoute: typeof TermosRoute
   TarefasTaskIdRoute: typeof TarefasTaskIdRoute
 }
 
@@ -602,6 +615,13 @@ declare module '@tanstack/react-router' {
       path: '/sessao-expirada'
       fullPath: '/sessao-expirada'
       preLoaderRoute: typeof SessaoExpiradaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/': {
@@ -920,6 +940,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnboardingRoute: OnboardingRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
   SessaoExpiradaRoute: SessaoExpiradaRoute,
+  TermosRoute: TermosRoute,
   TarefasTaskIdRoute: TarefasTaskIdRoute,
 }
 export const routeTree = rootRouteImport

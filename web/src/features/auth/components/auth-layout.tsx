@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Logo } from '@/shared/ui/logo';
+import { TermsNotice } from '@/features/legal';
 import { AxisSticker } from '@/features/marketing';
 
 export interface AuthLayoutProps {
@@ -30,7 +31,7 @@ export function AuthLayout({ children, showTerms = false }: AuthLayoutProps) {
       <main className="box-border flex w-full flex-none flex-col justify-center gap-[18px] bg-surface px-6 py-16 sm:px-20 lg:w-[560px]">
         <Logo className="mb-6 lg:hidden" />
         {children}
-        {showTerms ? <span className="text-sm text-muted">{t('terms')}</span> : null}
+        {showTerms ? <TermsNotice /> : null}
       </main>
     </div>
   );

@@ -17,8 +17,8 @@ export function maskPhone(value: string): string {
 export const phoneSchema = z
   .string()
   .refine(
-    (value) => phonePattern.test(phoneDigits(value)),
-    'Informe um celular com DDD, como (11) 91234-5678.',
+    (value) => phoneDigits(value) === '' || phonePattern.test(phoneDigits(value)),
+    'Informe um celular com DDD, como (11) 91234-5678, ou deixe em branco.',
   );
 
 export const nicknameFormSchema = z.object({

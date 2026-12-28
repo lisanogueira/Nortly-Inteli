@@ -29,7 +29,7 @@ export function EditalPage() {
             {t('checklist.disclaimer')}
           </Callout>
         </section>
-        <TimelineCard rows={page.rows} />
+        <TimelineCard rows={page.rows} estimated={page.estimated} />
       </div>
     </AppPage>
   );
