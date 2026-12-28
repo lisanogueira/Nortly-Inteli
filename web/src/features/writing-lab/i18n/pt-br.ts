@@ -1,4 +1,9 @@
 export const writingLabPtBr = {
+  portfolio: {
+    title: 'Atividades extracurriculares',
+    body: 'A outra parte do Eixo Perfil, que vale até 20 pontos. Organize até 3 atividades com papel, resultado e comprovante.',
+    open: 'Organizar atividades',
+  },
   kicker: 'Eixo Perfil',
   title: 'Writing Lab',
   lead: 'Escreva, revise e acompanhe a evolução das suas redações. A IA aponta trechos e faz perguntas, mas nunca escreve por você.',

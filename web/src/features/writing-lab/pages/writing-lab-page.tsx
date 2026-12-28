@@ -1,5 +1,8 @@
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { AppPage } from '@/features/shell';
+import { buttonVariants } from '@/shared/ui/button-variants';
+import { Card } from '@/shared/ui/card';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { StatePanel } from '@/shared/ui/state-panel';
 import { EssayList } from '../components/essay-list';
@@ -57,6 +60,15 @@ export function WritingLabPage() {
           ))}
         </div>
       </section>
+      <Card padding="lg" className="mt-10 flex-row flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
+          <h2 className="m-0 text-t3 font-extrabold">{t('portfolio.title')}</h2>
+          <p className="m-0 text-body text-ink-2">{t('portfolio.body')}</p>
+        </div>
+        <Link to="/extracurriculares" className={buttonVariants({ variant: 'secondary' })}>
+          {t('portfolio.open')}
+        </Link>
+      </Card>
     </AppPage>
   );
 }

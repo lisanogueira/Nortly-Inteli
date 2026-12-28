@@ -1,7 +1,6 @@
-import { essayLimits, paragraphs, sentences, words } from '../domain/essay-stats';
+import { sentences, words } from '../domain/essay-stats';
 import type {
   CriterionKey,
-  CriterionLevel,
   CriterionReview,
   EssayReview,
   EssayReviewer,
@@ -9,319 +8,26 @@ import type {
   Observation,
   StructureReview,
 } from '../interfaces/essay-reviewer';
-
-const connectives = [
-  'porém',
-  'no entanto',
-  'além disso',
-  'por isso',
-  'portanto',
-  'assim',
-  'então',
-  'contudo',
-  'afinal',
-  'desde então',
-  'foi assim',
-  'por fim',
-  'mas',
-  'depois',
-  'quando',
-  'porque',
-  'pois',
-  'enquanto',
-  'embora',
-  'apesar',
-  'mesmo assim',
-  'ainda assim',
-  'já que',
-  'ou seja',
-  'por exemplo',
-  'em seguida',
-  'logo',
-  'também',
-  'primeiro',
-  'a partir daí',
-  'foi quando',
-  'até que',
-];
-
-const genericPhrases = [
-  'desde pequeno',
-  'desde pequena',
-  'sempre gostei',
-  'faculdade inovadora',
-  'mundo da tecnologia',
-  'sonho de infância',
-  'cada vez mais presente',
-];
-
-const stopwords = new Set([
-  'aqui',
-  'como',
-  'para',
-  'pela',
-  'pelo',
-  'sobre',
-  'entre',
-  'quando',
-  'sua',
-  'seu',
-  'suas',
-  'seus',
-  'você',
-  'vocês',
-  'nós',
-  'nossa',
-  'nosso',
-  'isso',
-  'esse',
-  'essa',
-  'este',
-  'esta',
-  'qual',
-  'quais',
-  'conte',
-  'conta',
-  'experiência',
-  'acreditamos',
-  'inteli',
-  'texto',
-  'redação',
-  'palavras',
-  'pessoa',
-  'pessoas',
-  'alguma',
-  'algum',
-  'momento',
-  'muito',
-  'mais',
-  'também',
-  'outra',
-  'outro',
-  'onde',
-  'porque',
-  'depois',
-  'ainda',
-  'mesmo',
-  'fazer',
-  'teve',
-  'tinha',
-]);
-
-const emptyAdjectives = ['incrível', 'muito legal', 'inovador', 'inovadora', 'extraordinário'];
-const actionMarkers = [
-  'criei',
-  'decidi',
-  'comecei',
-  'juntei',
-  'organizei',
-  'construí',
-  'fiz',
-  'montei',
-  'propus',
-  'procurei',
-  'resolvi',
-  'tentei',
-  'aprendi a',
-  'passei a',
-];
-const turnMarkers = ['aprendi', 'percebi', 'entendi', 'hoje', 'descobri', 'mudou', 'virou'];
-const conflictMarkers = [
-  'não',
-  'fracass',
-  'reprov',
-  'medo',
-  'difícil',
-  'problema',
-  'perdi',
-  'errei',
-  'falhei',
-  'dúvida',
-];
-const perspectiveMarkers = [
-  'por outro lado',
-  'ponto de vista',
-  'outro lado',
-  'discord',
-  'faria diferente',
-  'se fosse hoje',
-  'hoje eu faria',
-  'achava que',
-  'pensava que',
-  'mudei de ideia',
-  'eu estava errad',
-  'ouvi',
-  'entendi o lado',
-  'na visão de',
-];
-const numberWords =
-  /\b(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|quarenta|cinquenta|cem|mil|primeir[ao]|segund[ao]|terceir[ao]|metade|dobro)\b/iu;
-const timeUnits = /\b(minutos?|horas?|dias?|semanas?|meses|mês|anos?|reais)\b/iu;
-const referenceMarkers =
-  /\b(filme|livro|série|documentário|música|canção|peça|assisti|li o|li a|personagem)\b/iu;
-const firstPerson = /\b(eu|me|meu|minha|meus|minhas|mim|comigo)\b/iu;
-
-function levelOf(problems: number): CriterionLevel {
-  return problems === 0 ? 'forte' : problems <= 2 ? 'em_desenvolvimento' : 'atencao';
-}
-
-function snippet(sentence: string): string {
-  return words(sentence).slice(0, 12).join(' ');
-}
-
-function criterion(key: CriterionKey, observations: Observation[]): CriterionReview {
-  return { key, level: levelOf(observations.length), observations: observations.slice(0, 3) };
-}
-
-function hasTerm(text: string, term: string): boolean {
-  const escaped = term.replaceAll(/[.*+?^${}()|[\]\\]/gu, '\\$&');
-  return new RegExp(`(^|[^\\p{L}])${escaped}($|[^\\p{L}])`, 'iu').test(text);
-}
-
-function findSentence(all: string[], terms: string[]): string | undefined {
-  return all.find((sentence) => terms.some((term) => sentence.toLowerCase().includes(term)));
-}
-
-function normalized(value: string): string {
-  return value
-    .toLowerCase()
-    .replaceAll(/[^\p{L}\p{N}\s]/gu, '')
-    .replaceAll(/\s+/gu, ' ')
-    .trim();
-}
-
-function stem(word: string): string {
-  return normalized(word).slice(0, 5);
-}
-
-function grammar(all: string[]): CriterionReview {
-  const observations: Observation[] = [];
-  for (const sentence of all) {
-    if (words(sentence).length > essayLimits.longSentence) {
-      observations.push({
-        quote: snippet(sentence),
-        comment: 'Esta frase passa de 40 palavras e fica difícil de acompanhar.',
-        question: 'Onde você poderia dividir esta frase em duas?',
-      });
-    }
-    if (/^[a-zà-ú]/u.test(sentence)) {
-      observations.push({
-        quote: snippet(sentence),
-        comment: 'A frase começa com letra minúscula.',
-        question: 'O início desta frase segue as regras de pontuação?',
-      });
-    }
-  }
-  return criterion('gramatica', observations);
-}
-
-function cohesion(text: string, all: string[]): CriterionReview {
-  const used = connectives.filter((connective) => hasTerm(text, connective));
-  const observations: Observation[] = [];
-  const needed = Math.max(2, Math.round(words(text).length / 120));
-  if (used.length < needed && all.length > 2) {
-    const loose = all.slice(1).find((sentence) => !connectives.some((c) => hasTerm(sentence, c)));
-    if (loose) {
-      observations.push({
-        quote: snippet(loose),
-        comment: `O texto usa poucos conectivos diferentes (${String(used.length)}) para o tamanho dele, e algumas ideias ficam soltas.`,
-        question: 'Que palavra mostraria a relação entre esta ideia e a anterior?',
-      });
-    }
-  }
-  return criterion('coesao', observations);
-}
-
-function repeated(all: string[], text: string): Observation[] {
-  const seen = new Set<string>();
-  const observations: Observation[] = [];
-  for (const paragraph of paragraphs(text)) {
-    const key = normalized(paragraph);
-    if (words(paragraph).length >= 8 && seen.has(key)) {
-      observations.push({
-        quote: snippet(paragraph),
-        comment: 'Este parágrafo aparece mais de uma vez no texto.',
-        question: 'O que este trecho acrescenta na segunda vez? Dá para trocá-lo por um fato novo?',
-      });
-      return observations;
-    }
-    seen.add(key);
-  }
-  const sentenceSeen = new Set<string>();
-  for (const sentence of all) {
-    const key = normalized(sentence);
-    if (words(sentence).length >= 6 && sentenceSeen.has(key)) {
-      observations.push({
-        quote: snippet(sentence),
-        comment: 'Esta frase se repete no texto.',
-        question: 'Você precisa dela duas vezes ou pode avançar a história?',
-      });
-      break;
-    }
-    sentenceSeen.add(key);
-  }
-  return observations;
-}
-
-function promptKeywords(input: EssayReviewInput): string[] {
-  const all = words(`${input.promptTitle} ${input.promptText}`)
-    .map((word) => normalized(word))
-    .filter((word) => word.length >= 6 && !stopwords.has(word));
-  return [...new Set(all.map(stem))];
-}
-
-function coherence(input: EssayReviewInput, all: string[]): CriterionReview {
-  const observations = repeated(all, input.text);
-  const keywords = promptKeywords(input);
-  if (keywords.length >= 4 && all[0]) {
-    const essayStems = new Set(words(input.text).map(stem));
-    const hits = keywords.filter((keyword) => essayStems.has(keyword)).length;
-    if (hits < 2) {
-      observations.push({
-        quote: snippet(all[0]),
-        comment:
-          'O texto quase não retoma as ideias do enunciado. A banca pode entender que ele foge do tema.',
-        question: 'Que pergunta do enunciado este texto responde, e onde isso aparece?',
-      });
-    }
-  }
-  return criterion('coerencia', observations);
-}
-
-function genericObservations(all: string[]): Observation[] {
-  const observations: Observation[] = [];
-  for (const phrase of genericPhrases) {
-    const sentence = findSentence(all, [phrase]);
-    if (!sentence) continue;
-    observations.push({
-      quote: phrase,
-      comment: 'Esta expressão aparece em muitas redações e diz pouco sobre você.',
-      question: 'Que fato da sua vida mostraria isso sem precisar dizer?',
-    });
-  }
-  return observations;
-}
-
-function thesis(text: string, all: string[]): CriterionReview {
-  const closing = paragraphs(text).slice(-2).join(' ');
-  const observations = genericObservations(all);
-  const count = words(text).length;
-  if (count < essayLimits.minWords && all[0]) {
-    observations.push({
-      quote: snippet(all[0]),
-      comment: `O texto tem ${String(count)} palavras, e o edital pede de ${String(essayLimits.minWords)} a ${String(essayLimits.maxWords)}. Com pouco espaço, a ideia central fica sem desenvolvimento.`,
-      question: 'Que parte da história merece mais um parágrafo?',
-    });
-  }
-  if (!/inteli/iu.test(closing) && all.at(-1)) {
-    observations.push({
-      quote: snippet(all.at(-1) ?? ''),
-      comment: 'Os parágrafos finais não deixam claro como a sua história se conecta ao Inteli.',
-      question: 'Qual é a ideia central que você quer que a banca lembre?',
-    });
-  }
-  return criterion('tese', observations);
-}
+import {
+  snippet,
+  criterion,
+  findSentence,
+  grammar,
+  cohesion,
+  coherence,
+  thesis,
+} from './heuristic-criteria';
+import {
+  emptyAdjectives,
+  actionMarkers,
+  turnMarkers,
+  conflictMarkers,
+  perspectiveMarkers,
+  numberWords,
+  timeUnits,
+  referenceMarkers,
+  firstPerson,
+} from './heuristic-vocabulary';
 
 function isConcrete(sentence: string): boolean {
   const properName = words(sentence)
@@ -384,7 +90,8 @@ function perspectives(all: string[]): CriterionReview {
       quote: snippet(closing),
       comment:
         'A história mostra só o seu ponto de vista. A banca valoriza quando você considera outro lado ou reconhece o que faria diferente.',
-      question: 'Quem pensava diferente de você nessa história, e o que você aprendeu com essa pessoa?',
+      question:
+        'Quem pensava diferente de você nessa história, e o que você aprendeu com essa pessoa?',
     },
   ]);
 }

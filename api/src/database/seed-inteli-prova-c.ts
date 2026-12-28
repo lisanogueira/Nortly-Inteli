@@ -114,7 +114,13 @@ export const trigonometriaTasks: SeedTask[] = [
       ),
       q(
         'A matriz A = $\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}$ multiplica o vetor coluna B = $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$. Qual é o resultado A × B?',
-        ['$\\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix}$', '$\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$', '$\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix}$', '$\\begin{pmatrix} 5 \\\\ 7 \\end{pmatrix}$', '$\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}$'],
+        [
+          '$\\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix}$',
+          '$\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$',
+          '$\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix}$',
+          '$\\begin{pmatrix} 5 \\\\ 7 \\end{pmatrix}$',
+          '$\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}$',
+        ],
         0,
         'Linha 1: 2 × 1 + 1 × 2 = 4. Linha 2: 0 × 1 + 3 × 2 = 6.',
       ),
