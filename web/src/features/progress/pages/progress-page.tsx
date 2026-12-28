@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { SimuladoProgressCard } from '@/features/simulado';
 import { useTranslation } from 'react-i18next';
 import { AppPage } from '@/features/shell';
 import { buttonVariants } from '@/shared/ui/button-variants';
@@ -54,6 +55,7 @@ export function ProgressPage() {
       <div data-tour="progress-activity">
         <StreakExtras overview={page.overview} />
       </div>
+      <SimuladoProgressCard />
       <div className="flex flex-none flex-wrap items-start gap-5">
         <HistoryCard days={page.days} timerMinutes={page.overview.timerMinutes} />
         {page.ranking ? (

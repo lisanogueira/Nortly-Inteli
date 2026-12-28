@@ -74,6 +74,16 @@ export const simuladoPtBr = {
       discarded: 'Descartada',
     },
   },
+  progress: {
+    title: 'Suas notas no simulado',
+    empty:
+      'Você ainda não terminou nenhum simulado. Faça um para ver sua nota estimada e os assuntos para reforçar.',
+    start: 'Fazer o primeiro',
+    again: 'Fazer outro',
+    delta: '({{sign}}{{value}})',
+    weakTitle: 'Para reforçar, pelo último simulado',
+    areaRate: '{{area}}: {{rate}}% de acerto',
+  },
   areas: {
     aritmetica: 'Aritmética',
     algebra: 'Álgebra básica',

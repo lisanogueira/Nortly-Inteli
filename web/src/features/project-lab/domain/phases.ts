@@ -14,6 +14,7 @@ export const groupRoles: readonly GroupRole[] = [
   'guardiao-do-tempo',
   'relator',
   'questionador',
+  'solo',
 ];
 
 export const ratingScale = [0, 1, 2, 3] as const;

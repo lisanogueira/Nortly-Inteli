@@ -63,6 +63,7 @@ export function ChallengePage({ challengeId }: { challengeId: string }) {
                 started={state.timer.started}
                 onToggle={state.timer.toggle}
                 onNext={state.nextPhase}
+                solo={state.role === 'solo'}
               />
             </>
           ) : null}

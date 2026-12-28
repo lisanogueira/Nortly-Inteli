@@ -1,6 +1,6 @@
 export type Competency = 'colaboracao' | 'comunicacao' | 'pensamento-critico';
 
-export type GroupRole = 'facilitador' | 'guardiao-do-tempo' | 'relator' | 'questionador';
+export type GroupRole = 'facilitador' | 'guardiao-do-tempo' | 'relator' | 'questionador' | 'solo';
 
 export interface Challenge {
   id: string;
@@ -16,6 +16,7 @@ export interface Indicator {
   id: string;
   competency: Competency;
   text: string;
+  soloText: string;
 }
 
 export interface Catalog {

@@ -31,7 +31,7 @@ export const projectLabPtBr = {
   },
   roles: {
     title: 'Escolha o seu papel',
-    lead: 'Combinem os papéis antes de começar. Troque de papel a cada treino.',
+    lead: 'Combinem os papéis antes de começar. Troque de papel a cada treino. Sem grupo, escolha treinar sozinho(a).',
     items: {
       facilitador: {
         name: 'Facilitador',
@@ -49,6 +49,10 @@ export const projectLabPtBr = {
         name: 'Questionador',
         body: 'Testa as ideias com perguntas, aponta riscos e pede critérios para cada escolha.',
       },
+      solo: {
+        name: 'Vou treinar sozinho(a)',
+        body: 'Sem grupo agora? Siga as fases em voz alta, grave no celular e passe por todos os papéis.',
+      },
     },
   },
   phases: {
@@ -61,6 +65,8 @@ export const projectLabPtBr = {
     next: 'Próxima fase',
     finish: 'Encerrar e me avaliar',
     timeUp: 'Tempo esgotado. Fechem a fase e sigam para a próxima.',
+    soloTip:
+      'Treino sozinho(a): fale em voz alta como se o grupo estivesse ouvindo e grave o áudio. No fim, ouça a gravação antes de se avaliar.',
     items: {
       entender: {
         name: 'Entender o problema',

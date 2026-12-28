@@ -16,7 +16,9 @@ export const catalogSchema = z.object({
       deliverable: z.string(),
     }),
   ),
-  indicators: z.array(z.object({ id: z.string(), competency, text: z.string() })),
+  indicators: z.array(
+    z.object({ id: z.string(), competency, text: z.string(), soloText: z.string() }),
+  ),
 }) satisfies z.ZodType<Catalog>;
 
 export const sessionSchema = z.object({
