@@ -34,8 +34,54 @@ it('recognizes a complete story arc with concrete evidence', async () => {
     storytelling: 'forte',
     coesao: 'forte',
     evidencias: 'forte',
-    tese: 'forte',
   });
+  const thesis = review.criteria.find((item) => item.key === 'tese');
+  expect(thesis?.observations.map((item) => item.comment)).toEqual([
+    expect.stringContaining('palavras, e o edital pede de 450 a 600'),
+  ]);
+});
+
+const prompt = {
+  promptTitle: 'Colaboração e diversidade',
+  promptText:
+    'Aqui no Inteli, acreditamos que equipes diversas criam soluções melhores. Conte uma experiência em que você colaborou com pessoas muito diferentes de você.',
+};
+
+it('flags an essay that ignores the prompt and repeats a paragraph', async () => {
+  const paragraph =
+    'Eu sempre estudei matemática sozinho no meu quarto e gosto de resolver exercícios difíceis.';
+  const text = [paragraph, 'Minha cidade é pequena e tranquila.', paragraph].join('\n\n');
+  const review = await reviewer.review({ ...prompt, text });
+  const coherence = review.criteria.find((item) => item.key === 'coerencia');
+  expect(coherence?.observations.map((item) => item.comment)).toEqual([
+    'Este parágrafo aparece mais de uma vez no texto.',
+    expect.stringContaining('foge do tema'),
+  ]);
+  expect(review.nextSteps[0]).toBe(coherence?.observations[0]?.question);
+});
+
+it('counts common connectives and number words as cohesion and evidence', async () => {
+  const text = [
+    'Trabalhei vinte meses numa loja do shopping.',
+    'Depois disso, mas sem largar o emprego, voltei a estudar à noite.',
+    'Quando a gerente pediu ajuda, montei uma planilha para a equipe.',
+    'Hoje percebi que colaborar com pessoas diferentes me ensinou a ouvir.',
+  ].join(' ');
+  const review = await reviewer.review({ ...prompt, text });
+  const levels = Object.fromEntries(review.criteria.map((item) => [item.key, item.level]));
+  expect(levels).toMatchObject({ coesao: 'forte', evidencias: 'forte', coerencia: 'forte' });
+});
+
+it('asks how a cultural reference connects to the story', async () => {
+  const text = [
+    'O filme "À Procura da Felicidade" mostra um pai que não desiste.',
+    'A história se passa em São Francisco nos anos oitenta.',
+  ].join(' ');
+  const review = await reviewer.review({ ...input, text });
+  const evidence = review.criteria.find((item) => item.key === 'evidencias');
+  expect(evidence?.observations.map((item) => item.question)).toContain(
+    'O que essa referência fez você pensar ou fazer de diferente?',
+  );
 });
 
 it('points out very long sentences and lowercase starts', async () => {

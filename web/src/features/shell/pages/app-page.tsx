@@ -18,7 +18,7 @@ export function AppPage({ kicker, title, lead, back, children }: AppPageProps) {
   const state = useShellSummary();
   const summary = state.status === 'success' ? state.summary : null;
   return (
-    <main className="box-border flex min-w-0 flex-1 flex-col gap-6 px-6 pt-9 pb-12 lg:px-12">
+    <main className="box-border flex min-w-0 flex-1 flex-col gap-6 px-4 pt-7 pb-12 sm:px-6 sm:pt-9 lg:px-12">
       {back ? <div className="-mb-3 flex">{back}</div> : null}
       <PageHeader kicker={kicker} title={title} summary={summary} />
       {lead ? <p className="-mt-2 text-lead text-ink-2">{lead}</p> : null}

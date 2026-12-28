@@ -51,6 +51,8 @@ export const writingLabPtBr = {
     structure: 'Estrutura da história',
     nextSteps: 'Próximos passos',
     noObservations: 'Nenhum ponto de atenção encontrado neste critério.',
+    noQuote:
+      'Este critério pede atenção, mas a revisão não achou um trecho exato para citar. Releia pensando nele.',
     quote: 'Trecho do seu texto',
     question: 'Pergunta para você',
     missing: 'Não encontrado',

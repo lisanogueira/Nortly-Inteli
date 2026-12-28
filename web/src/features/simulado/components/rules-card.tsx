@@ -23,8 +23,11 @@ export function RulesCard({ resumeLabel, loading, onStart }: RulesCardProps) {
     <Card padding="lg" className="gap-6">
       <div className="grid grid-cols-2 gap-3">
         {factKeys.map((key) => (
-          <div key={key} className="flex flex-col gap-0.5 rounded-22 bg-teal-tint px-4 py-3">
-            <span className="font-display text-t3 font-extrabold text-teal-deep">
+          <div
+            key={key}
+            className="flex min-w-0 flex-col gap-0.5 rounded-22 bg-teal-tint px-3 py-3 sm:px-4"
+          >
+            <span className="font-display text-[20px] leading-tight font-extrabold break-words text-teal-deep sm:text-t3">
               {t(`rules.facts.${key}.value`)}
             </span>
             <span className="text-sm text-ink-2">{t(`rules.facts.${key}.label`)}</span>
@@ -45,7 +48,7 @@ export function RulesCard({ resumeLabel, loading, onStart }: RulesCardProps) {
         </ul>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Button loading={loading} onClick={onStart}>
+        <Button loading={loading} onClick={onStart} className="w-full sm:w-auto">
           {t(resumeLabel ? 'rules.resume' : 'rules.start')}
         </Button>
         <span className="text-sm text-muted">{t('rules.estimate')}</span>

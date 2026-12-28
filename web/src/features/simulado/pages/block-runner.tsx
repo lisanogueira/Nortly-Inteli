@@ -12,7 +12,7 @@ import type { RunningAttempt } from '../interfaces/simulado.interface';
 function ConfirmCard({ runner, last }: { runner: Runner; last: boolean }) {
   const { t } = useTranslation('simulado');
   return (
-    <Card padding="md" tone="brasaTint">
+    <Card id="simulado-confirm" padding="md" tone="brasaTint">
       <p className="m-0 text-body font-bold">{t('runner.confirmTitle')}</p>
       {runner.discardedId === null ? (
         <Callout icon="warning" tone="erro">
@@ -25,10 +25,10 @@ function ConfirmCard({ runner, last }: { runner: Runner; last: boolean }) {
         </p>
       ) : null}
       <div className="flex flex-wrap gap-3">
-        <Button loading={runner.submitting} onClick={runner.submit}>
+        <Button loading={runner.submitting} onClick={runner.submit} className="w-full sm:w-auto">
           {t(last ? 'runner.finish' : 'runner.confirm')}
         </Button>
-        <Button variant="secondary" onClick={runner.cancelConfirm}>
+        <Button variant="secondary" onClick={runner.cancelConfirm} className="w-full sm:w-auto">
           {t('runner.keepEditing')}
         </Button>
       </div>

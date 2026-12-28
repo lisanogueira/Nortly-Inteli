@@ -12,11 +12,13 @@ export function CriterionCard({ criterion }: { criterion: CriterionReview }) {
         <LevelChip level={criterion.level} />
       </div>
       {criterion.observations.length === 0 ? (
-        <p className="m-0 text-sm text-ink-2">{t('review.noObservations')}</p>
+        <p className="m-0 text-sm text-ink-2">
+          {t(criterion.level === 'forte' ? 'review.noObservations' : 'review.noQuote')}
+        </p>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
-          {criterion.observations.map((observation) => (
-            <li key={observation.quote} className="flex flex-col gap-1.5">
+          {criterion.observations.map((observation, index) => (
+            <li key={`${observation.quote}-${String(index)}`} className="flex flex-col gap-1.5">
               <blockquote
                 aria-label={t('review.quote')}
                 className="m-0 rounded-16 bg-surface px-3 py-2 text-sm text-ink italic"

@@ -43,7 +43,7 @@ export interface HistoryCardProps {
 export function HistoryCard({ days, timerMinutes }: HistoryCardProps) {
   const { t } = useTranslation('progress');
   return (
-    <Card className="gap-4">
+    <Card className="min-w-0 flex-[2_1_420px] gap-4">
       <div className="flex flex-col">
         <h2 className="text-t2 font-extrabold">{t('history.title')}</h2>
         <span className="text-sm text-muted">{t('history.subtitle')}</span>

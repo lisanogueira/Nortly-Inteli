@@ -102,19 +102,19 @@ export const trigonometriaTasks: SeedTask[] = [
     topic: 'Matrizes e vetores',
     xp: 55,
     reading: [
-      'Determinante 2 × 2: det [[a, b], [c, d]] = ad − bc.',
+      'Determinante 2 × 2: det $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ = ad − bc.',
       'No produto de matrizes, cada elemento é a soma dos produtos da linha da primeira pela coluna da segunda. Vetores se somam coordenada a coordenada.',
     ],
     questions: [
       q(
-        'Qual é o determinante da matriz [[2, 3], [1, 4]]?',
+        'Qual é o determinante da matriz $\\begin{pmatrix} 2 & 3 \\\\ 1 & 4 \\end{pmatrix}$?',
         ['−5', '5', '8', '11', '14'],
         1,
         '2 × 4 − 3 × 1 = 8 − 3 = 5.',
       ),
       q(
-        'A matriz A = [[2, 1], [0, 3]] multiplica o vetor coluna B = [[1], [2]]. Qual é o resultado A × B?',
-        ['[[4], [6]]', '[[3], [3]]', '[[2], [6]]', '[[5], [7]]', '[[4], [3]]'],
+        'A matriz A = $\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}$ multiplica o vetor coluna B = $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$. Qual é o resultado A × B?',
+        ['$\\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix}$', '$\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$', '$\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix}$', '$\\begin{pmatrix} 5 \\\\ 7 \\end{pmatrix}$', '$\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}$'],
         0,
         'Linha 1: 2 × 1 + 1 × 2 = 4. Linha 2: 0 × 1 + 3 × 2 = 6.',
       ),

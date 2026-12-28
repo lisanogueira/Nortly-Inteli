@@ -38,7 +38,7 @@ export function ReportSummary({ report }: { report: SimuladoReport }) {
               <tr key={block.number}>
                 <td className="py-1 font-bold">{block.number}</td>
                 <td className="py-1">{t(difficultyKey(block.difficulty))}</td>
-                <td className="py-1">{`${String(block.correct)}/${String(block.total)}`}</td>
+                <td className="py-1">{`${String(block.correct)}/${String(block.discarded ? block.total - 1 : block.total)}`}</td>
                 <td className="py-1">
                   {block.counted}
                   {block.penalty ? ` · ${t('report.penalty')}` : ''}
@@ -65,6 +65,14 @@ export function ReportSummary({ report }: { report: SimuladoReport }) {
         {report.recommendedStages.length > 0 ? (
           <div className="flex flex-col gap-2">
             <span className="text-lab font-bold">{t('report.recommended')}</span>
+            <span className="text-sm text-ink-2">
+              {t('report.weakAreas', {
+                areas: report.areas
+                  .filter((area) => area.correct / area.total < 0.6)
+                  .map((area) => t(`areas.${area.area}`))
+                  .join(', '),
+              })}
+            </span>
             <div className="flex flex-wrap gap-2">
               {report.recommendedStages.map((stageId) => (
                 <Link

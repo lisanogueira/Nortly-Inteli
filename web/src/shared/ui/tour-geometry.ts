@@ -35,7 +35,13 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 export function resolveTarget(target: string): Element | null {
-  return document.querySelector(target);
+  const matches = [...document.querySelectorAll(target)];
+  return (
+    matches.find((element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    }) ?? null
+  );
 }
 
 export function bringIntoView(element: Element) {

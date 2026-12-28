@@ -28,7 +28,7 @@ export function AppSidebar({ pathname, user, account }: AppSidebarProps) {
   return (
     <aside
       aria-label={t('nav.label')}
-      className="box-border w-[88px] flex-none border-r border-solid border-line bg-surface lg:w-[264px]"
+      className="box-border hidden w-[88px] flex-none border-r border-solid border-line bg-surface md:block lg:w-[264px]"
     >
       <div className="sticky top-0 box-border flex h-screen flex-col gap-1.5 px-3 py-7 lg:px-[18px]">
         <Link to="/" aria-label={t('nav.home')} className="flex px-3 pb-6 no-underline lg:px-3">

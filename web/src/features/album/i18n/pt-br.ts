@@ -114,6 +114,8 @@ export const albumPtBr = {
     body: 'Você conquistou "{{title}}". Ela já está no seu álbum.',
     album: 'Ver no álbum',
     continue: 'Continuar',
+    manyTitle_one: 'Você ganhou {{count}} figurinha!',
+    manyTitle_other: 'Você ganhou {{count}} figurinhas!',
     next_one: 'Próxima (mais {{count}})',
     next_other: 'Próxima (mais {{count}})',
   },

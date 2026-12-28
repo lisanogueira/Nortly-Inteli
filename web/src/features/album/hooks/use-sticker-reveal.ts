@@ -36,6 +36,7 @@ export function useStickerReveal() {
     query.data?.stickers.filter((sticker) => sticker.isNew && !dismissed.includes(sticker.id)) ??
     [];
   const current = pending[0] ?? null;
+  const pendingIds = pending.map((sticker) => sticker.id).join(',');
 
   const dismiss = () => {
     if (!current) return;
@@ -43,21 +44,31 @@ export function useStickerReveal() {
     markSeen.mutate(current.id);
   };
 
+  const dismissAll = () => {
+    const ids = pending.map((sticker) => sticker.id);
+    setDismissed((list) => [...list, ...ids]);
+    for (const id of ids) void albumService.markSeen(id);
+    void queryClient.invalidateQueries({ queryKey: albumKeys.all });
+  };
+
   useEffect(() => {
     if (!current) return;
+    const ids = pendingIds.split(',') as StickerId[];
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      setDismissed((list) => [...list, current.id]);
-      markSeen.mutate(current.id);
+      setDismissed((list) => [...list, ...ids]);
+      for (const id of ids) void albumService.markSeen(id);
     };
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
     };
-  }, [current, markSeen]);
+  }, [current, pendingIds]);
 
   return {
     current,
+    pending,
+    dismissAll,
     loading: query.isPending || query.isFetching,
     remaining: Math.max(0, pending.length - 1),
     dismiss,

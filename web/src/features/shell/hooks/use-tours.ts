@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TourLabels, TourStep } from '@/shared/ui/tour';
+import { resolveTarget } from '@/shared/ui/tour-geometry';
 import { useToast } from '@/shared/ui/toast-context';
 import {
   isTourScreen,
@@ -45,7 +46,7 @@ export function resetTours() {
 
 function availableSteps(screen: TourScreen): TourStepKey[] {
   return tourSteps[screen]
-    .filter((definition) => document.querySelector(definition.target))
+    .filter((definition) => resolveTarget(definition.target))
     .map((definition) => definition.key);
 }
 
@@ -72,7 +73,7 @@ export function useTours(pathname: string) {
         startedAt = Date.now();
         return;
       }
-      const ready = document.querySelector(firstTarget);
+      const ready = resolveTarget(firstTarget);
       if (!ready && Date.now() - startedAt < maxWaitMs) return;
       clearInterval(poll);
       if (!ready) return;

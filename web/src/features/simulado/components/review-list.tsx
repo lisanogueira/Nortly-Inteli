@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { MathText } from '@/shared/ui/math-text';
 import { cn } from '@/shared/lib/cn';
 import { Card } from '@/shared/ui/card';
 import { Chip } from '@/shared/ui/chip';
@@ -35,7 +36,9 @@ export function ReviewList({ items }: { items: ReviewItem[] }) {
               <Chip tone="violet">{t(`areas.${item.area}`)}</Chip>
               <Chip tone={toneByStatus[status]}>{t(`report.status.${status}`)}</Chip>
             </div>
-            <p className="m-0 text-body">{item.prompt}</p>
+            <p className="m-0 text-body">
+              <MathText text={item.prompt} />
+            </p>
             <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
               {item.options.map((option, optionIndex) => (
                 <li
@@ -48,11 +51,14 @@ export function ReviewList({ items }: { items: ReviewItem[] }) {
                       : '',
                   )}
                 >
-                  {`${letters[optionIndex] ?? ''}) ${option}`}
+                  {`${letters[optionIndex] ?? ''}) `}
+                  <MathText text={option} />
                 </li>
               ))}
             </ul>
-            <p className="m-0 text-sm text-ink-2">{item.explanation}</p>
+            <p className="m-0 text-sm text-ink-2">
+              <MathText text={item.explanation} />
+            </p>
           </Card>
         );
       })}

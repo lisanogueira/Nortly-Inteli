@@ -15,7 +15,7 @@ function ActivityCard({ overview }: { overview: ProgressOverview }) {
   const { t } = useTranslation('progress');
   const activeDays = overview.activity.filter((level) => level > 0).length;
   return (
-    <Card className="min-w-0 flex-[1.2] gap-4">
+    <Card className="min-w-0 flex-[1.2_1_340px] gap-4">
       <div className="flex items-baseline justify-between">
         <h2 className="text-t2 font-extrabold">{t('streak.title')}</h2>
         <span className="font-mono text-sm text-muted">
@@ -26,7 +26,7 @@ function ActivityCard({ overview }: { overview: ProgressOverview }) {
         <ActivityGrid
           levels={overview.activity}
           label={t('streak.gridLabel')}
-          className="w-[300px] flex-none"
+          className="w-full max-w-[300px] flex-none"
         />
         <div className="flex flex-col gap-3">
           <span className="text-lead text-ink-2">
@@ -82,16 +82,14 @@ function EarnCard({ overview }: { overview: ProgressOverview }) {
     },
   ];
   return (
-    <Card className="min-w-0 flex-1 gap-1">
+    <Card className="min-w-0 flex-[1_1_300px] gap-1">
       <h2 className="mb-1.5 text-t2 font-extrabold">{t('earn.title')}</h2>
       <ul className="m-0 flex list-none flex-col p-0">
         {rows.map((row) => {
           const content = (
             <>
               <IconTile icon={row.icon} tone={row.tone} iconSize={24} />
-              <span className="min-w-0 flex-1 text-lab font-bold whitespace-nowrap">
-                {row.title}
-              </span>
+              <span className="min-w-0 flex-1 text-lab font-bold">{row.title}</span>
               <span className="font-mono text-btn-sm">{row.value}</span>
             </>
           );

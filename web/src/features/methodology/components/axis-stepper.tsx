@@ -26,13 +26,13 @@ export function AxisStepper({ axes, index, onSelect }: AxisStepperProps) {
               onSelect(position);
             }}
             className={cn(
-              'flex min-h-14 cursor-pointer items-center gap-2 rounded-20 border-0 px-2.5 text-left transition-colors sm:gap-3 sm:px-4',
+              'flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-20 border-0 px-2 text-center transition-colors sm:justify-start sm:gap-3 sm:px-4 sm:text-left',
               active ? 'bg-ink text-surface' : 'bg-surface text-ink hover:bg-sunken',
             )}
           >
             <span
               className={cn(
-                'flex size-8 flex-none items-center justify-center rounded-full text-chip font-extrabold',
+                'hidden size-8 flex-none items-center justify-center rounded-full text-chip font-extrabold sm:flex',
                 active && 'bg-surface text-ink',
                 done && 'bg-teal text-ink',
                 !active && !done && 'bg-sunken text-ink-2',

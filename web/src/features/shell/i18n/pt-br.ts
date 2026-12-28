@@ -12,6 +12,8 @@ export const shellPtBr = {
     simulado: 'Simulado',
     profile: 'Perfil',
     home: 'Nortly, início',
+    more: 'Mais',
+    logout: 'Sair',
   },
   sidebar: {
     level: 'Nível {{level}}',
