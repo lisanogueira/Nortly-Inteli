@@ -82,8 +82,7 @@ export const onboardingPtBr = {
   },
   account: {
     methodTitle: 'Como você quer entrar?',
-    methodLead:
-      'Escolha uma forma de acessar sua conta. Seu celular já está salvo para os lembretes.',
+    methodLead: 'Escolha uma forma de acessar sua conta.',
     emailOption: 'Criar com e-mail e senha',
     emailTitle: 'Crie com e-mail e senha',
     google: 'Continuar com Google',

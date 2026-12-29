@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { Catalog, Session } from '../interfaces/project-lab.interface';
 
 const competency = z.enum(['colaboracao', 'comunicacao', 'pensamento-critico']);
-const role = z.enum(['facilitador', 'guardiao-do-tempo', 'relator', 'questionador']);
+const role = z.enum(['facilitador', 'guardiao-do-tempo', 'relator', 'questionador', 'solo']);
 
 export const catalogSchema = z.object({
   challenges: z.array(
