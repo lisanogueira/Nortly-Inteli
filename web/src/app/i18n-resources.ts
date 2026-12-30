@@ -4,6 +4,7 @@ import { editalPtBr } from '@/features/edital/i18n/pt-br';
 import { communityPtBr } from '@/features/community/i18n/pt-br';
 import { statesPtBr } from '@/features/general-states/i18n/pt-br';
 import { marketingPtBr } from '@/features/marketing/i18n/pt-br';
+import { installPtBr } from '@/features/install/i18n/pt-br';
 import { mentorshipPtBr } from '@/features/mentorship/i18n/pt-br';
 import { methodologyPtBr } from '@/features/methodology/i18n/pt-br';
 import { onboardingPtBr } from '@/features/onboarding/i18n/pt-br';
@@ -32,6 +33,7 @@ export const appResources = {
     community: communityPtBr,
     onboarding: onboardingPtBr,
     mentorship: mentorshipPtBr,
+    install: installPtBr,
     marketing: marketingPtBr,
     states: statesPtBr,
     writingLab: writingLabPtBr,

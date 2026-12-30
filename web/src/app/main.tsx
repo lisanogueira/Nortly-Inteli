@@ -3,6 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'katex/dist/katex.min.css';
 import './styles.css';
+import { watchInstallPrompt } from '@/features/install';
 import { createI18n } from '@/shared/i18n/i18n';
 import { createAppContext } from './create-app-context';
 import { appResources } from './i18n-resources';
@@ -31,5 +32,6 @@ async function bootstrap(): Promise<void> {
   );
 }
 
+watchInstallPrompt();
 registerServiceWorker();
 void bootstrap();

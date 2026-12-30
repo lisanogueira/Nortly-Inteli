@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { InstallAppButton } from '@/features/install';
 import { buttonVariants } from '@/shared/ui/button-variants';
 import { Icon } from '@/shared/ui/icon';
 import { AxisSticker } from './axis-sticker';
@@ -65,6 +66,7 @@ export function LandingHero() {
             >
               {t('hero.login')}
             </Link>
+            <InstallAppButton />
           </div>
           <span className="text-sm text-muted">{t('hero.note')}</span>
         </div>

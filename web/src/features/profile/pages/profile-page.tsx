@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { InstallAppCard } from '@/features/install';
 import { AppPage } from '@/features/shell';
 import { AboutCard } from '../components/about-card';
 import { AccountLinksCard } from '../components/account-links-card';
@@ -47,6 +48,7 @@ function ProfileView({ profile, stickers }: ProfileViewProps) {
         />
         <ConnectionsCard connections={profile.connections} controller={connections} />
       </div>
+      <InstallAppCard />
       <CandidacyLinksCard />
       <div data-tour="profile-settings">
         <AccountLinksCard maxNotificationsPerDay={profile.maxNotificationsPerDay} />
