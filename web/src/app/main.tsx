@@ -7,6 +7,7 @@ import { createI18n } from '@/shared/i18n/i18n';
 import { createAppContext } from './create-app-context';
 import { appResources } from './i18n-resources';
 import { AppProviders } from './providers';
+import { registerServiceWorker } from './register-service-worker';
 
 async function bootstrap(): Promise<void> {
   if (window.location.hostname === 'app.nortly.com.br') {
@@ -30,4 +31,5 @@ async function bootstrap(): Promise<void> {
   );
 }
 
+registerServiceWorker();
 void bootstrap();

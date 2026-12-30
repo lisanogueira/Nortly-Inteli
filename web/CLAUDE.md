@@ -74,3 +74,7 @@ Fonte: `design-source/docs/cobertura-mvp.txt` e as regras v2 do produto. Login s
 ## Cabeçalhos de segurança
 
 `amplify.yml` define `frontend.customHeaders` (HSTS, nosniff, Referrer-Policy, X-Frame-Options, CSP); o admin usa o mesmo conjunto, documentado em `docs/admin-deploy.md`. O CSP não aceita script inline (o tema inicial vem de `public/theme-init.js`). Revalide o CSP no navegador após o deploy e ao adicionar origem externa (fonte, imagem, API).
+
+## App instalável (PWA)
+
+`public/manifest.json`, `public/icons/`, `public/offline.html` e `public/sw.js`, registrado só no build de produção por `src/app/register-service-worker.ts`. O service worker guarda apenas `/assets/` (nomes com hash) e a tela sem conexão. Páginas vêm sempre da rede e `/api` nunca passa por ele, para não quebrar o login com Google nem mostrar dado antigo. Ao mudar `offline.html` ou o ícone dela, suba a versão de `OFFLINE_CACHE`.
