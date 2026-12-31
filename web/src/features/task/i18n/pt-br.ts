@@ -12,6 +12,7 @@ export const taskPtBr = {
     time: 'Leia em {{count}} minutos',
     quizInfo:
       'Depois da leitura: mini quiz de {{total}} perguntas. Você precisa de {{passing}} acertos.',
+    goal: 'acerte {{passing}} de {{total}} no quiz',
     start: 'Ir para o quiz',
     reviewInfo: 'Tarefa já concluída. Refazer o quiz é só revisão: não dá XP de novo.',
   },

@@ -47,8 +47,8 @@ export function ComposerCard({
         {...field}
       />
       <div className="flex items-center justify-between gap-4">
-        <span className="text-sm text-muted">{hint}</span>
-        <Button type="submit" loading={submitting}>
+        <span className="hidden text-sm text-muted md:block">{hint}</span>
+        <Button type="submit" size="sm" className="ml-auto" loading={submitting}>
           {submitLabel}
         </Button>
       </div>

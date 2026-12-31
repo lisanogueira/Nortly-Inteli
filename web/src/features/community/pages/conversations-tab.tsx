@@ -49,14 +49,14 @@ export function ConversationsTab() {
     <div className="flex flex-col items-start gap-6 xl:flex-row">
       <section
         aria-label={t('feed.today')}
-        className="flex min-w-0 flex-1 flex-col gap-4 self-stretch"
+        className="flex min-w-0 flex-1 flex-col gap-3 self-stretch md:gap-4"
       >
         <ComposerCard
           label={t('feed.composerLabel')}
           placeholder={t('feed.composerPlaceholder')}
           hint={t('feed.composerHint')}
           submitLabel={t('feed.publish')}
-          rows={3}
+          rows={2}
           field={feed.composer.field}
           error={feed.composer.error}
           submitting={feed.composer.submitting}

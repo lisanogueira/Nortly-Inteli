@@ -4,6 +4,7 @@ import { Skeleton } from '@/shared/ui/skeleton';
 import { StatePanel } from '@/shared/ui/state-panel';
 import { ChallengeList } from '../components/challenge-list';
 import { RubricCard } from '../components/rubric-card';
+import { RubricDisclosure } from '../components/rubric-disclosure';
 import { SessionHistory } from '../components/session-history';
 import { useProjectLabHome } from '../hooks/use-project-lab-home';
 
@@ -34,8 +35,11 @@ export function ProjectLabPage() {
   }
   return (
     <AppPage {...shell}>
+      <RubricDisclosure />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <RubricCard />
+        <div className="hidden md:block">
+          <RubricCard />
+        </div>
         <SessionHistory sessions={state.sessions} />
       </div>
       <ChallengeList challenges={state.challenges} />

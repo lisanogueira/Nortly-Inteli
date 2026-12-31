@@ -5,6 +5,7 @@ export const projectLabPtBr = {
   back: 'Voltar ao Project Lab',
   rubric: {
     title: 'O que a banca observa',
+    short: 'Como funciona a dinâmica',
     body: 'No Eixo Projeto, a dinâmica vale 100 pontos: colaboração 40, comunicação 30 e pensamento crítico 30. Ninguém é avaliado pela ideia vencedora, e sim por como contribui para o grupo chegar lá.',
     howTo:
       'Junte de 3 a 6 pessoas (colegas, amigos ou a família), escolham um desafio e sigam o roteiro de 30 minutos. Cada pessoa assume um papel. Se treinar sozinho, faça as quatro fases em voz alta e grave o áudio.',
@@ -16,7 +17,6 @@ export const projectLabPtBr = {
   },
   challenges: {
     title: 'Escolha um desafio',
-    open: 'Abrir desafio',
   },
   history: {
     title: 'Suas dinâmicas',

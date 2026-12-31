@@ -12,13 +12,15 @@ export function StageHero({ stage }: StageHeroProps) {
   const remaining = stage.tasksTotal - stage.tasksDone;
   const percent = stage.tasksTotal === 0 ? 0 : (stage.tasksDone / stage.tasksTotal) * 100;
   return (
-    <section className="relative flex flex-none flex-col items-stretch gap-6 rounded-28 bg-teal px-6 py-6 text-ink pop-ink sm:px-9 sm:py-[30px] lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+    <section className="relative flex flex-none flex-col items-stretch gap-4 rounded-28 bg-teal px-5 py-5 text-ink pop-ink md:gap-6 md:px-9 md:py-[30px] lg:flex-row lg:items-center lg:justify-between lg:gap-8">
       <div className="relative flex min-w-0 flex-col gap-1">
         <span className="text-kick font-bold">
           {t('stageDetails.hero.kicker', { career: stage.careerName, index: stage.index })}
         </span>
-        <h2 className="font-display text-t1 font-black tracking-[-0.02em]">{stage.title}</h2>
-        <p className="text-lead">
+        <h2 className="font-display text-[26px] leading-tight font-black tracking-[-0.02em] md:text-t1">
+          {stage.title}
+        </h2>
+        <p className="hidden text-lead md:block">
           {remaining > 0
             ? t('stageDetails.hero.remaining', { count: remaining })
             : t('stageDetails.hero.finished')}

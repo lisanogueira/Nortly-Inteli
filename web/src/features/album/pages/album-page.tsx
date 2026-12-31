@@ -50,7 +50,7 @@ export function AlbumPage() {
       <div data-tour="album-progress">
         <AlbumProgressCard unlocked={page.album.unlockedCount} total={page.album.total} />
       </div>
-      <div data-tour="album-stickers" className="flex flex-col gap-10">
+      <div data-tour="album-stickers" className="flex flex-col gap-7 md:gap-10">
         {page.sections.map((section) => (
           <StickerSection
             key={section.group}

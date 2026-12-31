@@ -90,7 +90,7 @@ export function StickerCard({
     >
       <div
         className={cn(
-          'relative box-border flex aspect-[63/88] w-full tcg-tilt flex-col overflow-hidden shadow-sheet',
+          'relative box-border flex aspect-[63/88] w-full tcg-tilt flex-col overflow-hidden md:shadow-sheet',
           look.frame,
           locked ? 'bg-line' : tone.frame,
         )}

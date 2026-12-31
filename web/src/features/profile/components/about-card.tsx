@@ -39,10 +39,10 @@ export function AboutCard({ about, situationId, jobTitle, targetCourse }: AboutC
   const { form, situation } = about;
   return (
     <Card className="gap-3.5">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 md:items-start">
         <div>
           <h2 className="text-t3 font-extrabold">{t('about.title')}</h2>
-          <p className="text-sm text-muted">
+          <p className="hidden text-sm text-muted md:block">
             {t('about.intro')}{' '}
             <Link to="/perfil/privacidade" className="font-bold text-teal-deep underline">
               {t('about.introLink')}

@@ -3,6 +3,8 @@ import { AppPage } from '@/features/shell';
 import { StatePanel } from '@/shared/ui/state-panel';
 import { PathCard } from '../components/path-card';
 import { StageBanner } from '../components/stage-banner';
+import { TrailList } from '../components/trail-list';
+import { TrailShortcuts } from '../components/trail-shortcuts';
 import { TrailSkeleton } from '../components/trail-skeleton';
 import { useTrailPage } from '../hooks/use-trail-page';
 import { useTrailScroll } from '../hooks/use-trail-scroll';
@@ -14,14 +16,14 @@ export function TrailPage() {
 
   if (page.status === 'loading') {
     return (
-      <AppPage kicker={page.kicker} title={t('title')}>
+      <AppPage kicker={page.kicker} title={t('title')} fullStatsOnPhone>
         <TrailSkeleton />
       </AppPage>
     );
   }
   if (page.status === 'error') {
     return (
-      <AppPage kicker={page.kicker} title={t('title')}>
+      <AppPage kicker={page.kicker} title={t('title')} fullStatsOnPhone>
         <StatePanel
           icon="offline"
           tone="erroTint"
@@ -35,7 +37,7 @@ export function TrailPage() {
   }
   if (page.status === 'empty') {
     return (
-      <AppPage kicker={page.kicker} title={t('title')}>
+      <AppPage kicker={page.kicker} title={t('title')} fullStatsOnPhone>
         <StatePanel
           icon="shield"
           tone="violetTint"
@@ -46,15 +48,20 @@ export function TrailPage() {
     );
   }
   return (
-    <AppPage kicker={page.kicker} title={t('title')}>
+    <AppPage kicker={page.kicker} title={t('title')} fullStatsOnPhone>
       <div data-tour="stage">
         <StageBanner
           careerId={page.trail.career.id}
           careerName={page.trail.career.name}
           stage={page.stage}
+          currentTask={page.trail.tasks.find((task) => task.status === 'current') ?? null}
         />
       </div>
-      <div data-tour="path" data-ink-cards="">
+      <TrailShortcuts />
+      <div data-tour="path" className="md:hidden">
+        <TrailList trail={page.trail} />
+      </div>
+      <div data-tour="path" data-ink-cards="" className="hidden md:block">
         <PathCard
           trail={page.trail}
           regionRef={scroll.regionRef}

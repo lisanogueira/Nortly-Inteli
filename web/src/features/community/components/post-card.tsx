@@ -21,9 +21,9 @@ export function PostCard({ post }: PostCardProps) {
         </div>
         {post.author.isMentor ? <MentorBadge className="sm:ml-auto" /> : null}
       </div>
-      <p className="text-lead whitespace-pre-line">{post.text}</p>
+      <p className="text-body whitespace-pre-line md:text-lead">{post.text}</p>
       {post.sticker ? (
-        <StickerCard sticker={unlockedSticker(post.sticker)} className="w-[150px]" />
+        <StickerCard sticker={unlockedSticker(post.sticker)} className="w-[130px] md:w-[150px]" />
       ) : null}
       <div className="flex items-center gap-3 text-sm font-bold text-ink-2">
         <Link

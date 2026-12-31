@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/shared/lib/cn';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { Icon } from '@/shared/ui/icon';
@@ -20,22 +21,25 @@ const ruleIcons: { key: 'penalty' | 'noBack' | 'tools'; icon: IconName }[] = [
 export function RulesCard({ resumeLabel, loading, onStart }: RulesCardProps) {
   const { t } = useTranslation('simulado');
   return (
-    <Card padding="lg" className="gap-6">
-      <div className="grid grid-cols-2 gap-3">
+    <Card className="gap-4 md:gap-6 md:p-8">
+      <div className="grid grid-cols-3 gap-2 md:grid-cols-2 md:gap-3">
         {factKeys.map((key) => (
           <div
             key={key}
-            className="flex min-w-0 flex-col gap-0.5 rounded-22 bg-teal-tint px-3 py-3 sm:px-4"
+            className={cn(
+              'min-w-0 flex-col gap-0.5 rounded-16 bg-teal-tint px-2.5 py-2.5 md:flex md:rounded-22 md:px-4 md:py-3',
+              key === 'adaptive' ? 'hidden' : 'flex',
+            )}
           >
             <span className="font-display text-[20px] leading-tight font-extrabold break-words text-teal-deep sm:text-t3">
               {t(`rules.facts.${key}.value`)}
             </span>
-            <span className="text-sm text-ink-2">{t(`rules.facts.${key}.label`)}</span>
+            <span className="text-xs text-ink-2 md:text-sm">{t(`rules.facts.${key}.label`)}</span>
           </div>
         ))}
       </div>
       <div className="flex flex-col gap-3">
-        <h2 className="m-0 text-lab font-extrabold">{t('rules.title')}</h2>
+        <h2 className="m-0 hidden text-lab font-extrabold md:block">{t('rules.title')}</h2>
         <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
           {ruleIcons.map(({ key, icon }) => (
             <li key={key} className="flex items-center gap-3 text-body">

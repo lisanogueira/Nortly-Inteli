@@ -95,6 +95,12 @@
   --color-muted: #2b3040;
 }
 
+:root[data-theme='dark']
+  :is(.bg-teal, .bg-brasa, .bg-violet, .bg-azul, .bg-rosa, .bg-erro, .bg-ouro)
+  .bg-ink {
+  --color-surface: #ffffff;
+}
+
 :root[data-theme='dark'] :is(.bg-surface, .bg-sunken) {
   --color-ink: #f2f4f8;
   --color-ink-2: #c3c8d6;
@@ -195,6 +201,11 @@
 @utility pop-ink {
   border: 2.5px solid var(--color-ink);
   box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+@utility pop-ink-sm {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-ink);
 }
 
 [data-ink-cards] [data-card] {

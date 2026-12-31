@@ -26,7 +26,7 @@ export function AccountLinksCard({ maxNotificationsPerDay }: AccountLinksCardPro
     privacy: t('links.privacy.body'),
   };
   return (
-    <Card padding="none" className="gap-0 px-7 py-3">
+    <Card padding="none" className="gap-0 px-5 py-2 md:px-7 md:py-3">
       <h2 className="pt-3.5 pb-1.5 text-t3 font-extrabold">{t('links.title')}</h2>
       {links.map((link) => (
         <Link key={link.key} to={link.to} className={listRowClass}>

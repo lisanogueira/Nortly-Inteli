@@ -87,7 +87,7 @@ export const profilePtBr = {
     ideas: {
       title: 'O que conta',
       body: 'Projetos próprios, voluntariado, olimpíadas, competições, cursos e trabalho. Descreva seu papel, o que entregou e um resultado.',
-      cta: 'Ver no checklist',
+      cta: 'Organizar atividades',
     },
     linkedin: {
       title: 'LinkedIn',
@@ -117,6 +117,7 @@ export const profilePtBr = {
     simulado: { title: 'Simulado da prova', body: '4 blocos no formato do edital' },
     project: { title: 'Dinâmica do Eixo Projeto', body: 'Treine colaboração e comunicação' },
   },
+  phone: { darkTheme: 'Usar tema escuro', lightTheme: 'Usar tema claro', logout: 'Sair da conta' },
   links: {
     title: 'Configurações',
     notifications: { title: 'Notificações', body: 'No máximo {{count}} por dia' },

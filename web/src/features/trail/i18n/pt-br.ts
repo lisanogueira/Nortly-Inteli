@@ -12,8 +12,18 @@ export const trailPtBr = {
     tasks: '{{done}} de {{total}} tarefas',
     progressLabel: 'Progresso na etapa',
     details: 'Ver detalhes da etapa',
+    start: 'Estudar agora',
+    detailsShort: 'Ver detalhes',
+    switchShort: 'Trocar trilha',
     switchTrail: 'Trocar de trilha',
     label: 'Etapa atual',
+  },
+  shortcuts: {
+    label: 'Mais do Nortly',
+    documents: 'Documentos',
+    progress: 'Progresso',
+    album: 'Álbum',
+    community: 'Comunidade',
   },
   path: {
     label: 'Trilha',

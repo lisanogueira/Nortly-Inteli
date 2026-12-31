@@ -26,6 +26,11 @@ nortly.com.br, www.nortly.com.br {
 		Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self' https://api.nortly.com.br; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 	}
 	root * /srv/web
-	try_files {path} /index.html
-	file_server
+	handle /assets/* {
+		file_server
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
 }

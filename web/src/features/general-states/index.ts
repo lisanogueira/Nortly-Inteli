@@ -1,3 +1,4 @@
+export { UnexpectedErrorPage } from './pages/unexpected-error-page';
 export { NotFoundPage } from './pages/not-found-page';
 export { StandaloneNotFoundPage } from './pages/standalone-not-found-page';
 export { SessionExpiredPage } from './pages/session-expired-page';

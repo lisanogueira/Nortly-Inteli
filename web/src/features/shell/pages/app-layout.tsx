@@ -47,7 +47,7 @@ export function AppLayout({ overlay }: AppLayoutProps) {
         }}
       />
       <Outlet />
-      <MobileNav pathname={pathname} theme={theme} onLogout={session.logout} />
+      <MobileNav pathname={pathname} />
       {tours.open ? null : overlay}
       <Tour
         open={tours.open}

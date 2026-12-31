@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { InstallAppButton } from '@/features/install';
 import { buttonVariants } from '@/shared/ui/button-variants';
 import { Icon } from '@/shared/ui/icon';
 import { AxisSticker } from './axis-sticker';
@@ -10,7 +9,7 @@ function StickerCluster() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto h-[420px] w-full max-w-[460px] sm:h-[480px]"
+      className="relative mx-auto hidden h-[480px] w-full max-w-[460px] sm:block"
     >
       <AxisSticker kind="prova" className="absolute top-2 left-0 -rotate-6 sm:left-4" />
       <AxisSticker kind="perfil" className="absolute top-24 right-0 rotate-[5deg] sm:right-2" />
@@ -37,9 +36,9 @@ export function LandingHero() {
   const { t } = useTranslation('marketing');
   return (
     <section id="topo" className="overflow-hidden">
-      <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 px-5 pt-10 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-16 lg:pb-24">
-        <div className="flex flex-col items-start gap-6">
-          <h1 className="m-0 font-display text-[44px] leading-[0.98] font-black tracking-[-0.03em] text-balance text-ink sm:text-[64px] lg:text-[76px]">
+      <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 px-5 pt-8 pb-12 sm:px-8 sm:pt-10 sm:pb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-16 lg:pb-24">
+        <div className="flex min-w-0 flex-col items-start gap-6">
+          <h1 className="m-0 font-display text-[42px] leading-[0.98] font-black tracking-[-0.03em] text-balance text-ink sm:text-[64px] lg:text-[76px]">
             {t('hero.title')}
           </h1>
           <p className="m-0 max-w-[520px] text-lead text-pretty text-ink-2 sm:text-t4 sm:leading-[30px]">
@@ -66,9 +65,22 @@ export function LandingHero() {
             >
               {t('hero.login')}
             </Link>
-            <InstallAppButton />
           </div>
           <span className="text-sm text-muted">{t('hero.note')}</span>
+        </div>
+        <div aria-hidden="true" className="flex justify-center sm:hidden">
+          <AxisSticker
+            kind="prova"
+            className="-mr-3 w-[31vw] max-w-[124px] -rotate-6 max-sm:[&_span]:text-t4 max-sm:[&_svg]:w-16"
+          />
+          <AxisSticker
+            kind="perfil"
+            className="z-10 w-[31vw] max-w-[124px] max-sm:[&_span]:text-t4 max-sm:[&_svg]:w-16"
+          />
+          <AxisSticker
+            kind="projeto"
+            className="-ml-3 w-[31vw] max-w-[124px] rotate-6 max-sm:[&_span]:text-t4 max-sm:[&_svg]:w-16"
+          />
         </div>
         <StickerCluster />
       </div>

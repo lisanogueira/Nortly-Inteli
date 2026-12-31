@@ -8,7 +8,7 @@ import type { AttemptSummary } from '../interfaces/simulado.interface';
 export function HistoryList({ attempts }: { attempts: AttemptSummary[] }) {
   const { t } = useTranslation('simulado');
   return (
-    <Card padding="lg">
+    <Card padding="lg" className={attempts.length === 0 ? 'hidden md:flex' : ''}>
       <h2 className="m-0 text-t3 font-extrabold">{t('history.title')}</h2>
       {attempts.length === 0 ? (
         <p className="m-0 text-body text-ink-2">{t('history.empty')}</p>

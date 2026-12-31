@@ -11,7 +11,7 @@ const timeline = [
 
 function SimuladoMock() {
   return (
-    <div aria-hidden="true" className="mt-auto flex flex-wrap gap-2.5">
+    <div aria-hidden="true" className="mt-auto hidden flex-wrap gap-2.5 sm:flex">
       {blockSizes.map((size, block) => (
         <div key={block} className="flex gap-1.5 rounded-16 bg-surface p-2 outline-ink">
           {Array.from({ length: size }, (_, index) => (
@@ -35,7 +35,10 @@ function SimuladoMock() {
 function WritingMock() {
   const { t } = useTranslation('marketing');
   return (
-    <div aria-hidden="true" className="flex flex-col gap-2 rounded-20 bg-surface p-4 outline-ink">
+    <div
+      aria-hidden="true"
+      className="hidden flex-col gap-2 rounded-20 bg-surface p-4 outline-ink sm:flex"
+    >
       <span className="h-2.5 w-full rounded-full bg-sunken" />
       <span className="h-2.5 w-11/12 rounded-full bg-sunken" />
       <span className="h-2.5 w-4/5 rounded-full bg-violet-tint" />
@@ -52,7 +55,7 @@ function WritingMock() {
 function BadgeRow() {
   const { t } = useTranslation('marketing');
   return (
-    <div aria-hidden="true" className="flex flex-wrap gap-2">
+    <div aria-hidden="true" className="hidden flex-wrap gap-2 sm:flex">
       <span className="flex -rotate-3 items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-chip font-bold outline-ink">
         <Icon name="flame" size={16} />
         {t('inside.rewards.streak')}
@@ -72,41 +75,41 @@ function BadgeRow() {
 export function LandingInside() {
   const { t } = useTranslation('marketing');
   return (
-    <section id="recursos" className="py-16 sm:py-24">
+    <section id="recursos" className="py-10 sm:py-24">
       <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
-        <h2 className="m-0 font-display text-[34px] leading-[1.02] font-black tracking-[-0.025em] text-ink sm:text-[48px]">
+        <h2 className="m-0 font-display text-[30px] leading-[1.02] font-black tracking-[-0.025em] text-ink sm:text-[48px]">
           {t('inside.title')}
         </h2>
-        <div className="mt-10 grid gap-6 lg:grid-cols-6">
-          <article className="flex flex-col gap-4 rounded-[28px] bg-ouro p-6 pop-ink sm:p-8 lg:col-span-4">
-            <h3 className="m-0 font-display text-t1 font-black tracking-[-0.02em]">
+        <div className="mt-6 grid gap-4 sm:mt-10 sm:gap-6 lg:grid-cols-6">
+          <article className="flex flex-col gap-2 rounded-[28px] bg-ouro p-5 pop-ink sm:gap-4 sm:p-8 lg:col-span-4">
+            <h3 className="m-0 font-display text-t2 font-black tracking-[-0.02em] sm:text-t1">
               {t('inside.simulado.title')}
             </h3>
             <p className="m-0 max-w-[520px] text-body text-ink">{t('inside.simulado.text')}</p>
             <SimuladoMock />
           </article>
-          <article className="flex flex-col gap-4 rounded-[28px] bg-violet-tint p-6 pop-ink sm:p-8 lg:col-span-2">
+          <article className="flex flex-col gap-2 rounded-[28px] bg-violet-tint p-5 pop-ink sm:gap-4 sm:p-8 lg:col-span-2">
             <h3 className="m-0 font-display text-t2 font-black tracking-[-0.02em]">
               {t('inside.writing.title')}
             </h3>
             <p className="m-0 text-body text-ink">{t('inside.writing.text')}</p>
             <WritingMock />
           </article>
-          <article className="flex flex-col gap-4 rounded-[28px] bg-rosa-tint p-6 pop-ink sm:p-8 lg:col-span-3">
+          <article className="flex flex-col gap-2 rounded-[28px] bg-rosa-tint p-5 pop-ink sm:gap-4 sm:p-8 lg:col-span-3">
             <h3 className="m-0 font-display text-t2 font-black tracking-[-0.02em]">
               {t('inside.rewards.title')}
             </h3>
             <p className="m-0 text-body text-ink">{t('inside.rewards.text')}</p>
             <BadgeRow />
           </article>
-          <article className="flex flex-col gap-4 rounded-[28px] bg-azul-tint p-6 pop-ink sm:p-8 lg:col-span-3">
+          <article className="flex flex-col gap-2 rounded-[28px] bg-azul-tint p-5 pop-ink sm:gap-4 sm:p-8 lg:col-span-3">
             <h3 className="m-0 font-display text-t2 font-black tracking-[-0.02em]">
               {t('inside.docs.title')}
             </h3>
             <p className="m-0 text-body text-ink">{t('inside.docs.text')}</p>
             <ol
               aria-hidden="true"
-              className="m-0 mt-auto flex list-none flex-wrap items-center gap-2 p-0"
+              className="m-0 mt-auto hidden list-none flex-wrap items-center gap-2 p-0 sm:flex"
             >
               {timeline.map((step) => (
                 <li
