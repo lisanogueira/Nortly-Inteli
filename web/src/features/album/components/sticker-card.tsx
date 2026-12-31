@@ -13,7 +13,7 @@ import {
   toneFor,
 } from './sticker-visuals';
 
-export type StickerCardSize = 'sm' | 'lg';
+export type StickerCardSize = 'xs' | 'sm' | 'lg';
 
 export interface StickerCardProps {
   sticker: Sticker;
@@ -23,13 +23,24 @@ export interface StickerCardProps {
 }
 
 const sizes = {
+  xs: {
+    frame: 'rounded-14 p-1',
+    inner: 'rounded-8 gap-1 p-1',
+    title: 'sr-only',
+    type: 'hidden',
+    typeIcon: 13,
+    art: 'min-h-0 flex-1 rounded-8',
+    medal: 'size-9',
+    medalIcon: 20,
+    star: 10,
+  },
   sm: {
     frame: 'rounded-18 p-1.5',
     inner: 'rounded-12 gap-1.5 p-2',
-    title: 'text-sm leading-[18px]',
+    title: 'line-clamp-2 text-left text-sm leading-[18px]',
     type: 'size-6',
     typeIcon: 13,
-    art: 'rounded-8 aspect-[4/3]',
+    art: 'min-h-0 flex-1 rounded-8',
     medal: 'size-14',
     medalIcon: 28,
     star: 11,
@@ -37,10 +48,10 @@ const sizes = {
   lg: {
     frame: 'rounded-28 p-3',
     inner: 'rounded-20 gap-2 p-4',
-    title: 'font-display text-t3',
+    title: 'truncate font-display text-t3',
     type: 'size-9',
     typeIcon: 18,
-    art: 'rounded-14 aspect-[16/10]',
+    art: 'flex-none rounded-14 aspect-[16/10]',
     medal: 'size-24',
     medalIcon: 46,
     star: 15,
@@ -91,13 +102,7 @@ export function StickerCard({
           )}
         >
           <div className="flex items-center justify-between gap-2">
-            <span
-              className={cn(
-                'min-w-0 truncate font-extrabold',
-                look.title,
-                locked ? 'text-ink-2' : '',
-              )}
-            >
+            <span className={cn('min-w-0 font-extrabold', look.title, locked ? 'text-ink-2' : '')}>
               {t(`stickers.${sticker.id}.title`)}
             </span>
             <span
@@ -113,7 +118,7 @@ export function StickerCard({
           </div>
           <div
             className={cn(
-              'relative flex flex-none items-center justify-center overflow-hidden',
+              'relative flex items-center justify-center overflow-hidden',
               look.art,
               locked ? 'bg-sunken' : tone.tint,
             )}
@@ -146,7 +151,12 @@ export function StickerCard({
               />
             </span>
           </div>
-          <div className="flex items-center justify-between gap-2">
+          <div
+            className={cn(
+              'flex items-center gap-2',
+              size === 'xs' ? 'justify-center' : 'justify-between',
+            )}
+          >
             <span
               role="img"
               aria-label={t(`card.rarity.${rarity}`)}
@@ -159,7 +169,7 @@ export function StickerCard({
                 <span className="ml-1.5 text-xs font-bold">{t(`card.rarity.${rarity}`)}</span>
               ) : null}
             </span>
-            <span className="font-mono text-xs text-muted">{number}</span>
+            {size === 'xs' ? null : <span className="font-mono text-xs text-muted">{number}</span>}
           </div>
           {size === 'lg' ? (
             <>

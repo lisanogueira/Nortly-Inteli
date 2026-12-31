@@ -14,6 +14,8 @@ export const shellPtBr = {
     home: 'Nortly, início',
     more: 'Mais',
     logout: 'Sair',
+    darkTheme: 'Tema escuro',
+    lightTheme: 'Tema claro',
   },
   sidebar: {
     level: 'Nível {{level}}',
@@ -30,6 +32,9 @@ export const shellPtBr = {
     streak_zero: '{{count}} dias seguidos',
     streak_one: '{{count}} dia seguido',
     streak_other: '{{count}} dias seguidos',
+    streakShort_zero: '{{count}} dias',
+    streakShort_one: '{{count}} dia',
+    streakShort_other: '{{count}} dias',
     streakAtRisk: 'Streak em risco',
     profile: 'Abrir perfil de {{name}}',
     notifications: 'Notificações',

@@ -19,8 +19,8 @@ export function StickerStrip({ shelf }: StickerStripProps) {
       </div>
       <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
         {shelf.unlocked.map((sticker) => (
-          <li key={sticker.id} className="w-[88px]">
-            <StickerCard sticker={unlockedSticker(sticker.id)} interactive />
+          <li key={sticker.id} className="w-[72px]">
+            <StickerCard sticker={unlockedSticker(sticker.id)} size="xs" interactive />
           </li>
         ))}
       </ul>

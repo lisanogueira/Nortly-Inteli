@@ -10,7 +10,7 @@ export interface StageTaskRowProps {
 }
 
 const rowClass =
-  'flex min-h-[68px] items-center gap-4 border-t border-solid border-line text-ink no-underline first:border-t-0';
+  'flex min-h-[68px] items-center gap-4 border-t border-solid border-line py-2 text-ink no-underline first:border-t-0';
 
 function TaskIcon({ status }: { status: StageTask['status'] }) {
   if (status === 'done') {

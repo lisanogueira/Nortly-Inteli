@@ -4,13 +4,17 @@ import { Icon } from '@/shared/ui/icon';
 import { InstallGuideDialog } from '../components/install-guide-dialog';
 import { useInstallApp } from '../hooks/use-install-app';
 
-export function InstallAppButton() {
+export interface InstallAppButtonProps {
+  variant?: 'ghost' | 'ink';
+}
+
+export function InstallAppButton({ variant = 'ghost' }: InstallAppButtonProps) {
   const { t } = useTranslation('install');
   const app = useInstallApp();
   if (!app.available) return null;
   return (
     <>
-      <Button variant="ghost" block className="sm:w-auto" onClick={app.install}>
+      <Button variant={variant} block className="sm:w-auto" onClick={app.install}>
         <Icon name="download" size={20} />
         {t('button')}
       </Button>

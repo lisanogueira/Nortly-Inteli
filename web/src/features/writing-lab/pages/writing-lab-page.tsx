@@ -46,7 +46,7 @@ export function WritingLabPage() {
         <h2 className="m-0 text-t2 font-extrabold">{t('prompts.title')}</h2>
         <p className="m-0 text-lead text-ink-2">{t('prompts.lead')}</p>
         <PromptGeneratorCard loading={state.generating} onGenerate={state.generate} />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2">
           {state.prompts.map((prompt) => (
             <PromptCard
               key={prompt.id}

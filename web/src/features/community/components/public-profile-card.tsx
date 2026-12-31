@@ -18,7 +18,7 @@ export function PublicProfileCard({ mentor, onBlock, onReport }: PublicProfileCa
   const { t } = useTranslation('community');
   const { nameOf } = useCareerNames();
   return (
-    <Card className="min-w-0 flex-[1.4] gap-4">
+    <Card className="w-full min-w-0 flex-[1.4] gap-4">
       <PersonHeader
         id={mentor.id}
         name={mentor.name}

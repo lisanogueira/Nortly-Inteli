@@ -23,7 +23,7 @@ export function StageBanner({ careerId, careerName, stage }: StageBannerProps) {
   return (
     <section
       aria-label={t('stage.label')}
-      className="relative flex flex-none flex-col items-stretch gap-6 rounded-28 bg-teal px-6 py-6 text-ink pop-ink sm:px-9 sm:py-[30px] md:flex-row md:items-center md:justify-between md:gap-8"
+      className="relative flex flex-none flex-col items-stretch gap-6 rounded-28 bg-teal px-6 py-6 text-ink pop-ink sm:px-9 sm:py-[30px] lg:flex-row lg:items-center lg:justify-between lg:gap-8"
     >
       <div className="flex min-w-0 items-center gap-6">
         <div
@@ -42,7 +42,7 @@ export function StageBanner({ careerId, careerName, stage }: StageBannerProps) {
           <p className="text-lead">{stage.description}</p>
         </div>
       </div>
-      <div className="relative flex w-full flex-none flex-col gap-2.5 md:w-[300px]">
+      <div className="relative flex w-full flex-none flex-col gap-2.5 lg:w-[300px]">
         <span className="text-right font-mono text-mono">
           {t('stage.tasks', { done: stage.tasksDone, total: stage.tasksTotal })}
         </span>

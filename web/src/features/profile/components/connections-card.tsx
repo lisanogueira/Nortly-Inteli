@@ -25,9 +25,9 @@ export function ConnectionsCard({ connections, controller }: ConnectionsCardProp
     <Card padding="none" className="gap-0 px-7 py-4">
       <h2 className="pt-2 pb-0.5 text-t3 font-extrabold">{t('connections.title')}</h2>
       <p className="pb-1.5 text-sm text-muted">{t('connections.intro')}</p>
-      <div className="flex items-start gap-3.5 py-3.5">
+      <div className="flex flex-wrap items-start gap-3.5 py-3.5">
         <IconTile icon="trophy" tone="brasaTint" />
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex min-w-0 flex-[1_1_180px] flex-col gap-0.5">
           <span className="text-lab font-bold">{t('connections.ideas.title')}</span>
           <span className="text-sm text-muted">{t('connections.ideas.body')}</span>
         </span>
@@ -54,10 +54,10 @@ export function ConnectionsCard({ connections, controller }: ConnectionsCardProp
         return (
           <div
             key={provider.id}
-            className="flex items-start gap-3.5 border-t border-solid border-line py-3.5"
+            className="flex flex-wrap items-start gap-3.5 border-t border-solid border-line py-3.5"
           >
             <IconTile icon={provider.icon} tone={provider.tone} />
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="flex min-w-0 flex-[1_1_180px] flex-col gap-0.5">
               <span className="text-lab font-bold">{t(`connections.${provider.id}.title`)}</span>
               <span className="text-sm text-muted">{t(`connections.${provider.id}.body`)}</span>
               {handle ? (

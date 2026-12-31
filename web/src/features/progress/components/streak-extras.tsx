@@ -7,7 +7,7 @@ import type { IconTileProps } from '@/shared/ui/icon-tile';
 import type { ProgressOverview } from '../interfaces/progress.interface';
 
 const earnRowClass =
-  'flex min-h-16 items-center gap-3.5 border-t border-solid border-line text-ink no-underline first:border-t-0';
+  'flex min-h-16 items-center gap-3.5 border-t py-2 border-solid border-line text-ink no-underline first:border-t-0';
 
 const legendClass = ['bg-sunken', 'bg-heat-1', 'bg-heat-2', 'bg-teal'] as const;
 
@@ -22,13 +22,13 @@ function ActivityCard({ overview }: { overview: ProgressOverview }) {
           {t('streak.daysOf', { active: activeDays, total: overview.activity.length })}
         </span>
       </div>
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+      <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
         <ActivityGrid
           levels={overview.activity}
           label={t('streak.gridLabel')}
-          className="w-full max-w-[300px] flex-none"
+          className="w-full max-w-[300px] flex-none sm:w-60"
         />
-        <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-3 sm:flex-[1_1_170px]">
           <span className="text-lead text-ink-2">
             {t('streak.rule', { minutes: overview.timerMinutes })}
           </span>
@@ -90,7 +90,7 @@ function EarnCard({ overview }: { overview: ProgressOverview }) {
             <>
               <IconTile icon={row.icon} tone={row.tone} iconSize={24} />
               <span className="min-w-0 flex-1 text-lab font-bold">{row.title}</span>
-              <span className="font-mono text-btn-sm">{row.value}</span>
+              <span className="max-w-1/2 text-right font-mono text-btn-sm">{row.value}</span>
             </>
           );
           return (

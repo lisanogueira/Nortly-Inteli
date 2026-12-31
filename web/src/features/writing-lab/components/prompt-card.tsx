@@ -19,7 +19,9 @@ export function PromptCard({ prompt, loading, disabled, onStart }: PromptCardPro
         <Chip tone={prompt.kind === 'gerado' ? 'azul' : 'neutral'}>
           {t(prompt.kind === 'gerado' ? 'prompts.generated' : 'prompts.authored')}
         </Chip>
-        <Chip tone="violet">{prompt.focus}</Chip>
+        <Chip tone="violet" className="max-w-full whitespace-normal">
+          {prompt.focus}
+        </Chip>
       </div>
       <h3 className="text-t3 font-extrabold">{prompt.title}</h3>
       {prompt.text.split('\n\n').map((paragraph) => (

@@ -18,8 +18,14 @@ export function RoomFilters({ career, slot, onCareer, onSlot }: RoomFiltersProps
   const careers = [{ id: 'all', name: t('rooms.all') }, ...options];
   return (
     <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-      <div role="group" aria-label={t('rooms.trailFilter')} className="flex items-center gap-2">
-        <span className="text-kick font-semibold text-muted">{t('rooms.trailFilter')}</span>
+      <div
+        role="group"
+        aria-label={t('rooms.trailFilter')}
+        className="flex flex-wrap items-center gap-2"
+      >
+        <span className="w-full text-kick font-semibold text-muted sm:w-auto">
+          {t('rooms.trailFilter')}
+        </span>
         {careers.map((item) => (
           <Pill
             key={item.id}
@@ -32,8 +38,14 @@ export function RoomFilters({ career, slot, onCareer, onSlot }: RoomFiltersProps
           </Pill>
         ))}
       </div>
-      <div role="group" aria-label={t('rooms.timeFilter')} className="flex items-center gap-2">
-        <span className="text-kick font-semibold text-muted">{t('rooms.timeFilter')}</span>
+      <div
+        role="group"
+        aria-label={t('rooms.timeFilter')}
+        className="flex flex-wrap items-center gap-2"
+      >
+        <span className="w-full text-kick font-semibold text-muted sm:w-auto">
+          {t('rooms.timeFilter')}
+        </span>
         {slotOptions.map((item) => (
           <Pill
             key={item}

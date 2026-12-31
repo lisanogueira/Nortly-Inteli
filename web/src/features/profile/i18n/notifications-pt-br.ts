@@ -2,7 +2,7 @@ export const notificationsPtBr = {
   kicker: 'Avisos do Nortly',
   title: 'Notificações',
   tabsLabel: 'Notificações',
-  tabs: { center: 'Central', preferences: 'Preferências', reminder: 'Horário do lembrete' },
+  tabs: { center: 'Central', preferences: 'Preferências', reminder: 'Lembrete' },
   banner: {
     title: 'Seu streak de {{count}} dias acaba hoje.',
     body: 'Faça uma tarefa ou 15 minutos de timer até a meia-noite.',

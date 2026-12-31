@@ -66,7 +66,7 @@ export function RoomOverview({ room, actions, onReport }: RoomOverviewProps) {
           {t('room.menuReport')}
         </Button>
       </div>
-      <Card className="min-w-0 flex-1 gap-1">
+      <Card className="w-full min-w-0 flex-1 gap-1">
         <h2 className="mb-1.5 text-t2 font-extrabold">
           {live ? t('room.studyingNow') : t('room.whoGoes')}
         </h2>

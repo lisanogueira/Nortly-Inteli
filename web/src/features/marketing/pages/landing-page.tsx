@@ -1,3 +1,4 @@
+import { LandingApp } from '../components/landing-app';
 import { LandingAxes } from '../components/landing-axes';
 import { LandingCta } from '../components/landing-cta';
 import { LandingFaq } from '../components/landing-faq';
@@ -13,6 +14,7 @@ export function LandingPage() {
       <LandingNav />
       <main>
         <LandingHero />
+        <LandingApp />
         <LandingAxes />
         <LandingInside />
         <LandingRoadmap />

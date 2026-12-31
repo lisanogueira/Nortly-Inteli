@@ -24,7 +24,10 @@ export function Segmented<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className={cn('inline-flex flex-none gap-1 self-start rounded-22 bg-surface p-1', className)}
+      className={cn(
+        'inline-flex max-w-full flex-none gap-1 self-start rounded-22 bg-surface p-1',
+        className,
+      )}
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -38,7 +41,7 @@ export function Segmented<T extends string>({
               onChange(option.value);
             }}
             className={cn(
-              'flex min-h-11 cursor-pointer items-center justify-center rounded-18 border-0 px-[22px] text-center text-btn-sm font-bold',
+              'flex min-h-11 min-w-0 cursor-pointer items-center justify-center rounded-18 border-0 px-3.5 text-center text-btn-sm font-bold sm:px-[22px]',
               active ? 'bg-ink text-surface' : 'bg-transparent text-ink-2',
             )}
           >
