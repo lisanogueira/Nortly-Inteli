@@ -7,7 +7,7 @@ import { RoleName } from './role-name';
 export function SessionHistory({ sessions }: { sessions: Session[] }) {
   const { t } = useTranslation('projectLab');
   return (
-    <Card padding="lg">
+    <Card padding="lg" className={sessions.length === 0 ? 'hidden md:flex' : ''}>
       <h2 className="m-0 text-t3 font-extrabold">{t('history.title')}</h2>
       {sessions.length === 0 ? (
         <p className="m-0 text-body text-ink-2">{t('history.empty')}</p>

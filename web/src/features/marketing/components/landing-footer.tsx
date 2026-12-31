@@ -13,13 +13,13 @@ export function LandingFooter() {
   const { t } = useTranslation('marketing');
   return (
     <footer className="border-t-[2.5px] border-ink bg-surface">
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8 px-5 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-8">
+      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8 px-5 py-8 sm:flex-row sm:items-start sm:justify-between sm:px-8 sm:py-12">
         <div className="flex max-w-[320px] flex-col gap-3">
           <Logo />
           <p className="text-body text-ink-2">{t('footer.tagline')}</p>
           <p className="text-sm text-muted">{t('footer.disclaimer')}</p>
         </div>
-        <nav className="flex flex-col gap-3" aria-label={t('footer.sectionLabel')}>
+        <nav className="hidden flex-col gap-3 sm:flex" aria-label={t('footer.sectionLabel')}>
           <span className="text-kick font-bold text-muted">{t('footer.sectionLabel')}</span>
           {links.map((link) => (
             <a

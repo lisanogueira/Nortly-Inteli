@@ -12,14 +12,14 @@ export function AlbumProgressCard({ unlocked, total }: AlbumProgressCardProps) {
   return (
     <section
       aria-label={t('progress.label')}
-      className="relative box-border flex flex-none items-center overflow-hidden rounded-28 bg-violet px-9 py-[30px] text-ink"
+      className="relative box-border flex flex-none items-center overflow-hidden rounded-28 bg-violet px-5 py-5 text-ink md:px-9 md:py-[30px]"
     >
       <div className="relative flex w-full max-w-[420px] flex-col gap-2.5">
         <span className="font-display text-t2 font-extrabold">
           {t('progress.count', { unlocked, total })}
         </span>
         <ProgressBar value={percent} tone="ink" track="tint" label={t('progress.label')} />
-        <p className="m-0 text-lead">{t('progress.note')}</p>
+        <p className="m-0 hidden text-lead md:block">{t('progress.note')}</p>
       </div>
       <svg
         viewBox="0 0 300 160"

@@ -45,6 +45,7 @@ export const editalPtBr = {
     },
   },
   checklist: {
+    count: '{{done}} de {{total}}',
     title: 'Checklist de documentos',
     progress: '{{done}} de {{total}} itens prontos',
     disclaimer:

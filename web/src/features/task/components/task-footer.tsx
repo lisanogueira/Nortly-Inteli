@@ -18,11 +18,15 @@ export function TaskFooter({ hint, tone = 'default', children }: TaskFooterProps
   return (
     <footer
       className={cn(
-        'flex flex-none items-center justify-between gap-6 px-6 py-4 lg:px-14',
+        'flex flex-none flex-col items-stretch gap-3 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:flex-row md:items-center md:justify-between md:gap-6 md:px-6 md:py-4 lg:px-14',
         toneClass[tone],
       )}
     >
-      {typeof hint === 'string' ? <span className="text-sm text-muted">{hint}</span> : hint}
+      {typeof hint === 'string' ? (
+        <span className="hidden text-sm text-muted md:block">{hint}</span>
+      ) : (
+        hint
+      )}
       {children}
     </footer>
   );

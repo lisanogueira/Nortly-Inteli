@@ -14,8 +14,8 @@ export function LandingPage() {
       <LandingNav />
       <main>
         <LandingHero />
-        <LandingApp />
         <LandingAxes />
+        <LandingApp />
         <LandingInside />
         <LandingRoadmap />
         <LandingFaq />

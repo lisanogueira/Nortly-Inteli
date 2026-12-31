@@ -52,7 +52,13 @@ export function EssayPage({ essayId }: { essayId: string }) {
   }
   const { essay } = state;
   return (
-    <AppPage kicker={kicker} title={essay.title} lead={essay.prompt.text} back={<BackLink />}>
+    <AppPage
+      kicker={kicker}
+      title={essay.title}
+      lead={essay.prompt.text}
+      leadOnPhone
+      back={<BackLink />}
+    >
       <EssayWorkspace key={essay.id} essay={essay} />
     </AppPage>
   );

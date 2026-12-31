@@ -17,7 +17,7 @@ export function TimelineCard({ rows, estimated }: { rows: TimelineRow[]; estimat
       <Callout icon="calendar" tone="violet">
         {estimated ? t('timeline.estimateNote') : t('timeline.note')}
       </Callout>
-      <ol className="m-0 flex list-none flex-col gap-4 p-0">
+      <ol className="m-0 flex list-none flex-col gap-3 p-0 md:gap-4">
         {rows.map((row) => (
           <li key={row.id} className="flex items-start gap-3">
             <span className={cn('mt-1.5 size-3 flex-none rounded-full', dotClass[row.status])} />
@@ -29,7 +29,9 @@ export function TimelineCard({ rows, estimated }: { rows: TimelineRow[]; estimat
                 {row.status === 'current' ? <Chip tone="teal">{t('timeline.now')}</Chip> : null}
               </div>
               <span className="text-sm font-bold text-ink-2">{row.range}</span>
-              <span className="text-sm text-ink-2">{t(`timeline.steps.${row.id}.body`)}</span>
+              <span className="hidden text-sm text-ink-2 md:block">
+                {t(`timeline.steps.${row.id}.body`)}
+              </span>
             </div>
           </li>
         ))}

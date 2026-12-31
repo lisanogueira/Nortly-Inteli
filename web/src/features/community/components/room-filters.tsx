@@ -21,7 +21,7 @@ export function RoomFilters({ career, slot, onCareer, onSlot }: RoomFiltersProps
       <div
         role="group"
         aria-label={t('rooms.trailFilter')}
-        className="flex flex-wrap items-center gap-2"
+        className="hidden flex-wrap items-center gap-2 md:flex"
       >
         <span className="w-full text-kick font-semibold text-muted sm:w-auto">
           {t('rooms.trailFilter')}
@@ -43,7 +43,7 @@ export function RoomFilters({ career, slot, onCareer, onSlot }: RoomFiltersProps
         aria-label={t('rooms.timeFilter')}
         className="flex flex-wrap items-center gap-2"
       >
-        <span className="w-full text-kick font-semibold text-muted sm:w-auto">
+        <span className="hidden text-kick font-semibold text-muted md:block">
           {t('rooms.timeFilter')}
         </span>
         {slotOptions.map((item) => (

@@ -8,7 +8,7 @@ import { Skeleton } from '@/shared/ui/skeleton';
 import { useMethodologySeen } from '../hooks/use-methodology-seen';
 import type { ShellSummary } from '../interfaces/summary.interface';
 
-function MethodologyLink() {
+function MethodologyLink({ onPhone }: { onPhone: boolean }) {
   const { t } = useTranslation('shell');
   const seen = useMethodologySeen();
   return (
@@ -17,12 +17,13 @@ function MethodologyLink() {
       aria-label={t('header.methodology')}
       activeProps={{ 'aria-current': 'page' }}
       className={cn(
-        'relative flex h-11 flex-none items-center gap-2 rounded-full px-3 text-chip font-bold whitespace-nowrap no-underline sm:px-4',
+        'relative h-10 flex-none items-center gap-2 rounded-full px-2.5 text-chip font-bold whitespace-nowrap no-underline md:h-11 md:px-4',
+        onPhone ? 'flex' : 'hidden md:flex',
         seen ? 'bg-surface text-ink hover:bg-sunken' : 'bg-violet text-ink hover:brightness-95',
       )}
     >
       <Icon name="book" size={20} />
-      <span className="hidden sm:inline">{t('header.methodology')}</span>
+      <span className="hidden md:inline">{t('header.methodology')}</span>
       {seen ? null : (
         <span className="absolute -top-0.5 -right-0.5 size-3 rounded-full border-2 border-solid border-bg bg-brasa" />
       )}
@@ -34,23 +35,34 @@ export interface PageHeaderProps {
   kicker: string;
   title: string;
   summary: ShellSummary | null;
+  fullStatsOnPhone?: boolean;
 }
 
-export function PageHeader({ kicker, title, summary }: PageHeaderProps) {
+export function PageHeader({ kicker, title, summary, fullStatsOnPhone = false }: PageHeaderProps) {
   const { t } = useTranslation('shell');
   return (
-    <div className="flex flex-none flex-wrap items-end justify-between gap-4">
+    <div className="flex flex-none items-center justify-between gap-3 md:flex-wrap md:items-end md:gap-4">
       {title ? (
-        <div className="flex min-w-[14rem] flex-1 flex-col">
-          <span className="text-kick font-semibold text-muted">{kicker}</span>
-          <h1 className="text-page font-extrabold tracking-[-0.02em] text-balance">{title}</h1>
+        <div className="flex min-w-0 flex-1 flex-col md:min-w-[14rem]">
+          <span className="hidden text-kick font-semibold text-muted md:block">{kicker}</span>
+          <h1
+            className={cn(
+              'font-extrabold tracking-[-0.02em] md:text-page',
+              fullStatsOnPhone ? 'text-t3 whitespace-nowrap' : 'text-[26px] leading-8 text-balance',
+            )}
+          >
+            {title}
+          </h1>
         </div>
       ) : (
         <span />
       )}
       {summary ? (
-        <div data-tour="stats" className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
-          <MethodologyLink />
+        <div
+          data-tour="stats"
+          className="flex flex-none items-center gap-1 md:flex-wrap md:gap-2.5"
+        >
+          <MethodologyLink onPhone={fullStatsOnPhone} />
           <Link
             to="/perfil/notificacoes"
             aria-label={
@@ -58,7 +70,7 @@ export function PageHeader({ kicker, title, summary }: PageHeaderProps) {
                 ? t('header.notificationsUnread', { count: summary.unreadNotifications })
                 : t('header.notifications')
             }
-            className="relative flex size-11 items-center justify-center rounded-full bg-surface text-ink no-underline hover:bg-sunken"
+            className="relative flex size-10 items-center justify-center rounded-full bg-surface text-ink no-underline hover:bg-sunken md:size-11"
           >
             <Icon name="bell" size={22} />
             {summary.unreadNotifications > 0 ? (
@@ -66,11 +78,11 @@ export function PageHeader({ kicker, title, summary }: PageHeaderProps) {
             ) : null}
           </Link>
           <Link to="/progresso" className="no-underline">
-            <Chip tone="brasa" icon="flame">
-              <span aria-hidden="true" className="sm:hidden">
-                {t('header.streakShort', { count: summary.streak.current })}
+            <Chip tone="brasa" icon="flame" className="max-md:px-2">
+              <span aria-hidden="true" className="md:hidden">
+                {formatNumber(summary.streak.current)}
               </span>
-              <span className="sr-only sm:not-sr-only">
+              <span className="sr-only md:not-sr-only">
                 {t('header.streak', { count: summary.streak.current })}
               </span>
               {summary.streak.atRisk ? (
@@ -78,18 +90,22 @@ export function PageHeader({ kicker, title, summary }: PageHeaderProps) {
               ) : null}
             </Chip>
           </Link>
-          <Link to="/progresso" className="no-underline">
-            <Chip tone="brasa" icon="bolt">
-              {`${formatNumber(summary.xp.total)} XP`}
+          <Link
+            to="/progresso"
+            className={cn('no-underline md:block', fullStatsOnPhone ? '' : 'hidden')}
+          >
+            <Chip tone="brasa" icon="bolt" className="max-md:px-2">
+              {formatNumber(summary.xp.total)}
+              <span className="max-md:sr-only">{t('header.xpUnit')}</span>
             </Chip>
           </Link>
         </div>
       ) : (
         <div className="flex items-center gap-2.5">
-          <MethodologyLink />
+          <MethodologyLink onPhone={fullStatsOnPhone} />
           <Skeleton className="size-11 rounded-full" />
-          <Skeleton className="h-8 w-36 rounded-full" />
-          <Skeleton className="h-8 w-24 rounded-full" />
+          <Skeleton className="h-8 w-16 rounded-full md:w-36" />
+          <Skeleton className="hidden h-8 w-24 rounded-full md:block" />
         </div>
       )}
     </div>

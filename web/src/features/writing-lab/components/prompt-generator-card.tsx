@@ -12,12 +12,14 @@ export function PromptGeneratorCard({ loading, onGenerate }: PromptGeneratorCard
   const { t } = useTranslation('writingLab');
   return (
     <Card tone="azulTint" padding="md" className="md:flex-row md:items-center">
-      <IconTile icon="sparkle" tone="white" size="lg" iconSize={26} />
+      <span className="hidden md:block">
+        <IconTile icon="sparkle" tone="white" size="lg" iconSize={26} />
+      </span>
       <div className="flex flex-1 flex-col gap-1">
         <h3 className="m-0 text-body font-extrabold">{t('generator.title')}</h3>
-        <p className="m-0 text-sm text-ink-2">{t('generator.body')}</p>
+        <p className="m-0 hidden text-sm text-ink-2 md:block">{t('generator.body')}</p>
       </div>
-      <Button loading={loading} onClick={onGenerate} className="self-start md:self-auto">
+      <Button loading={loading} onClick={onGenerate} className="w-full md:w-auto">
         {t('generator.action')}
       </Button>
     </Card>

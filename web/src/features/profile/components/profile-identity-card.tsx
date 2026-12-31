@@ -30,8 +30,8 @@ export function ProfileIdentityCard({
   const { t } = useTranslation('profile');
   const pickLabel = avatarUrl ? t('avatar.change') : t('avatar.add');
   return (
-    <Card padding="lg" className="gap-6 pop-ink">
-      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+    <Card className="gap-4 pop-ink md:gap-6 md:p-8">
+      <div className="flex items-center gap-5">
         <div className="relative flex-none">
           <Avatar name={name} src={avatarUrl} size="xl" />
           <label
@@ -54,16 +54,16 @@ export function ProfileIdentityCard({
           </label>
         </div>
         <div className="flex min-w-0 flex-col gap-2">
-          <h2 className="font-display text-t1 font-black tracking-[-0.02em]">{name}</h2>
+          <h2 className="font-display text-t2 font-black tracking-[-0.02em] md:text-t1">{name}</h2>
           <div className="flex flex-wrap gap-2">
-            <Chip tone="neutral" icon="lock">
+            <Chip tone="neutral" icon="lock" className="hidden md:inline-flex">
               {visibleCount > 0 ? t('identity.partial') : t('identity.private')}
             </Chip>
             <Link to="/trilha/trocar" className="no-underline">
               <Chip tone="teal">{t('about.career', { career: careerName })}</Chip>
             </Link>
           </div>
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="hidden flex-wrap items-center gap-1 md:flex">
             <label
               htmlFor={avatar.inputId}
               aria-hidden="true"
@@ -83,7 +83,7 @@ export function ProfileIdentityCard({
               </button>
             ) : null}
           </div>
-          <span className="text-xs text-muted">{t('avatar.hint')}</span>
+          <span className="hidden text-xs text-muted md:block">{t('avatar.hint')}</span>
         </div>
       </div>
       {stickers ? <StickerStrip shelf={stickers} /> : null}

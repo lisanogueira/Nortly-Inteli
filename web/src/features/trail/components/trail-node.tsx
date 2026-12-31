@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/shared/lib/cn';
 import { Chip } from '@/shared/ui/chip';
 import { Icon } from '@/shared/ui/icon';
 import type { TrailTask } from '../interfaces/trail.interface';
@@ -13,23 +14,38 @@ export interface TrailNodeProps {
 const wrapperClass =
   'absolute flex w-[200px] flex-col items-center gap-2 text-center text-ink no-underline';
 
-function NodeBadge({ task }: { task: TrailTask }) {
+export function NodeBadge({ task, compact = false }: { task: TrailTask; compact?: boolean }) {
   if (task.status === 'current') {
     return (
-      <span className="flex size-[104px] flex-none animate-halo items-center justify-center rounded-36 bg-teal text-ink shadow-ledge-teal-lg">
-        <Icon name="play" size={44} className="fill-current" />
+      <span
+        className={cn(
+          'flex flex-none animate-halo items-center justify-center bg-teal text-ink shadow-ledge-teal-lg',
+          compact ? 'size-[84px] rounded-30' : 'size-[104px] rounded-36',
+        )}
+      >
+        <Icon name="play" size={compact ? 36 : 44} className="fill-current" />
       </span>
     );
   }
   if (task.status === 'done') {
     return (
-      <span className="box-border flex size-[84px] flex-none items-center justify-center rounded-30 border-[3px] border-solid border-teal bg-teal-tint text-teal-deep">
+      <span
+        className={cn(
+          'box-border flex flex-none items-center justify-center border-[3px] border-solid border-teal bg-teal-tint text-teal-deep',
+          compact ? 'size-[72px] rounded-26' : 'size-[84px] rounded-30',
+        )}
+      >
         <Icon name="check" size={38} strokeWidth={2.8} />
       </span>
     );
   }
   return (
-    <span className="box-border flex size-[84px] flex-none items-center justify-center rounded-30 border-[3px] border-dashed border-control bg-sunken text-muted">
+    <span
+      className={cn(
+        'box-border flex flex-none items-center justify-center border-[3px] border-dashed border-control bg-sunken text-muted',
+        compact ? 'size-[72px] rounded-26' : 'size-[84px] rounded-30',
+      )}
+    >
       <Icon name="lock" size={32} />
     </span>
   );

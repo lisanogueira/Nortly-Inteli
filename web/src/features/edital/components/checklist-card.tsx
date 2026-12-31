@@ -1,21 +1,33 @@
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/lib/cn';
-import { Card } from '@/shared/ui/card';
+import { cardVariants } from '@/shared/ui/card-variants';
 import { Icon } from '@/shared/ui/icon';
 import type { ChecklistGroup } from '../domain/edital-data';
 
 export interface ChecklistCardProps {
   group: ChecklistGroup;
+  defaultOpen: boolean;
   isChecked: (key: string) => boolean;
   onToggle: (key: string) => void;
 }
 
-export function ChecklistCard({ group, isChecked, onToggle }: ChecklistCardProps) {
+export function ChecklistCard({ group, defaultOpen, isChecked, onToggle }: ChecklistCardProps) {
   const { t } = useTranslation('edital');
+  const done = group.items.filter((item) => isChecked(item)).length;
   return (
-    <Card padding="md">
-      <h3 className="m-0 text-body font-extrabold">{t(group.id)}</h3>
-      <ul className="m-0 flex list-none flex-col gap-2 p-0">
+    <details open={defaultOpen} className={cn(cardVariants(), 'group block')} data-card="">
+      <summary className="flex cursor-pointer list-none items-center gap-3 text-body font-extrabold">
+        <span className="flex-1">{t(group.id)}</span>
+        <span className="text-sm font-bold text-muted">
+          {t('checklist.count', { done, total: group.items.length })}
+        </span>
+        <Icon
+          name="chevronRight"
+          size={20}
+          className="flex-none rotate-90 transition-transform group-open:-rotate-90"
+        />
+      </summary>
+      <ul className="m-0 mt-3 flex list-none flex-col gap-1 p-0 md:gap-2">
         {group.items.map((item) => {
           const key = item;
           const checked = isChecked(key);
@@ -33,7 +45,7 @@ export function ChecklistCard({ group, isChecked, onToggle }: ChecklistCardProps
                 <span
                   className={cn(
                     'mt-0.5 flex size-5 flex-none items-center justify-center rounded-6',
-                    checked ? 'bg-teal-deep text-surface' : 'bg-sunken',
+                    checked ? 'bg-teal-deep text-surface' : 'border-2 border-solid border-control',
                   )}
                 >
                   {checked ? <Icon name="check" size={14} strokeWidth={3} /> : null}
@@ -44,6 +56,6 @@ export function ChecklistCard({ group, isChecked, onToggle }: ChecklistCardProps
           );
         })}
       </ul>
-    </Card>
+    </details>
   );
 }

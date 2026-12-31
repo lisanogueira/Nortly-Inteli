@@ -13,14 +13,15 @@ export function EditalPage() {
   return (
     <AppPage kicker={t('kicker')} title={t('title')} lead={t('lead')}>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <section className="flex flex-col gap-4">
+        <section className="flex flex-col gap-3 md:gap-4">
           <h2 className="m-0 text-t3 font-extrabold">{t('checklist.title')}</h2>
           <span className="text-sm font-bold text-ink-2">{progressLabel}</span>
           <ProgressBar value={Math.round((page.done / page.total) * 100)} label={progressLabel} />
-          {page.groups.map((group) => (
+          {page.groups.map((group, index) => (
             <ChecklistCard
               key={group.id}
               group={group}
+              defaultOpen={index === 0}
               isChecked={page.isChecked}
               onToggle={page.toggle}
             />

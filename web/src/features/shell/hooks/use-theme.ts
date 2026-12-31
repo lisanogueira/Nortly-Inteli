@@ -1,11 +1,19 @@
-import { useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 export type Theme = 'light' | 'dark';
 
 const storageKey = 'nortly-theme';
+const changeEvent = 'nortly:tema';
 
 function readTheme(): Theme {
   return document.documentElement.dataset['theme'] === 'dark' ? 'dark' : 'light';
+}
+
+function subscribe(onChange: () => void): () => void {
+  window.addEventListener(changeEvent, onChange);
+  return () => {
+    window.removeEventListener(changeEvent, onChange);
+  };
 }
 
 function applyTheme(theme: Theme) {
@@ -14,6 +22,7 @@ function applyTheme(theme: Theme) {
   } else {
     delete document.documentElement.dataset['theme'];
   }
+  window.dispatchEvent(new Event(changeEvent));
   try {
     localStorage.setItem(storageKey, theme);
   } catch {
@@ -27,13 +36,11 @@ export interface ThemeController {
 }
 
 export function useTheme(): ThemeController {
-  const [theme, setTheme] = useState<Theme>(readTheme);
+  const theme = useSyncExternalStore(subscribe, readTheme);
   return {
     dark: theme === 'dark',
     setDark: (dark) => {
-      const next: Theme = dark ? 'dark' : 'light';
-      applyTheme(next);
-      setTheme(next);
+      applyTheme(dark ? 'dark' : 'light');
     },
   };
 }

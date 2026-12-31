@@ -8,7 +8,9 @@ function StatCard({ label, value, hint }: { label: string; value: string; hint: 
   return (
     <Card padding="none" className="min-w-0 flex-[1_1_140px] gap-0.5 px-5 py-5 sm:px-7 sm:py-6">
       <span className="text-kick font-semibold text-ink-2">{label}</span>
-      <span className="font-display text-score font-extrabold">{value}</span>
+      <span className="font-display text-[32px] leading-10 font-extrabold whitespace-nowrap sm:text-score sm:whitespace-normal">
+        {value}
+      </span>
       <span className="text-sm text-ink-2">{hint}</span>
     </Card>
   );

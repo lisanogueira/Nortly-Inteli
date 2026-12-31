@@ -29,7 +29,7 @@ function ActivityCard({ overview }: { overview: ProgressOverview }) {
           className="w-full max-w-[300px] flex-none sm:w-60"
         />
         <div className="flex min-w-0 flex-col gap-3 sm:flex-[1_1_170px]">
-          <span className="text-lead text-ink-2">
+          <span className="hidden text-lead text-ink-2 md:block">
             {t('streak.rule', { minutes: overview.timerMinutes })}
           </span>
           <div className="flex items-center gap-2">

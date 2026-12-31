@@ -34,6 +34,7 @@ export const progressPtBr = {
     timerValue: 'sem XP, conta o dia',
   },
   history: {
+    showAll: 'Ver histórico completo',
     title: 'Histórico de atividades',
     subtitle: 'Tarefas, timer e bônus por dia',
     today: 'Hoje',

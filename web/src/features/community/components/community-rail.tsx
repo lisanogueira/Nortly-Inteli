@@ -18,10 +18,10 @@ export function CommunityRail({ liveRoom }: CommunityRailProps) {
         <Card tone="violet" padding="lg" className="relative gap-2 overflow-hidden">
           <span
             aria-hidden="true"
-            className="absolute -top-[30px] -right-[30px] size-[140px] rounded-full bg-surface/45"
+            className="absolute -top-[30px] -right-[30px] hidden size-[140px] rounded-full bg-surface/45 md:block"
           />
           <span className="relative text-kick font-bold">{t('rail.live')}</span>
-          <h2 className="relative font-display text-[30px] leading-[34px] font-extrabold">
+          <h2 className="relative font-display text-t2 font-extrabold md:text-[30px] md:leading-[34px]">
             {t('room.title', { name: liveRoom.name, time: liveRoom.time })}
           </h2>
           <span className="relative">{t('rail.liveBody', { count: liveRoom.participants })}</span>
@@ -35,7 +35,7 @@ export function CommunityRail({ liveRoom }: CommunityRailProps) {
           </Button>
         </Card>
       ) : null}
-      <Card className="gap-1.5">
+      <Card className="hidden gap-1.5 md:flex">
         <h2 className="text-lab font-bold">{t('rail.howTitle')}</h2>
         <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-sm text-muted">
           <li>{t('rail.ruleRooms')}</li>

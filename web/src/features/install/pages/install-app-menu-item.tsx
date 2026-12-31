@@ -12,7 +12,7 @@ export function InstallAppMenuItem() {
       <button
         type="button"
         onClick={app.install}
-        className="flex min-h-12 cursor-pointer items-center gap-3 rounded-16 border-0 bg-teal-tint px-4 text-left text-body font-bold text-ink"
+        className="flex min-h-14 cursor-pointer items-center gap-3 rounded-16 border-0 bg-teal-tint px-3 text-left text-body font-bold text-ink"
       >
         <Icon name="download" size={20} />
         {t('button')}

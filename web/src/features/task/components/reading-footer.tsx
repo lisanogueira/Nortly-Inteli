@@ -16,7 +16,7 @@ export function ReadingFooter({ task, onStartQuiz }: ReadingFooterProps) {
       : t('reading.quizInfo', { total: task.questions.length, passing: task.passingScore });
   return (
     <TaskFooter hint={hint}>
-      <Button className="w-[300px] max-w-[50%]" onClick={onStartQuiz}>
+      <Button className="w-full md:w-[300px] md:max-w-[50%]" onClick={onStartQuiz}>
         {t('reading.start')}
       </Button>
     </TaskFooter>

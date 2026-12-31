@@ -7,7 +7,7 @@ const next = ['portfolio', 'tutor', 'recomendacoes', 'relatorios'] as const;
 export function LandingRoadmap() {
   const { t } = useTranslation('marketing');
   return (
-    <section id="roadmap" className="bg-surface py-16 sm:py-24">
+    <section id="roadmap" className="hidden bg-surface py-16 sm:block sm:py-24">
       <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div>
           <h2 className="m-0 font-display text-[34px] leading-[1.02] font-black tracking-[-0.025em] text-balance text-ink sm:text-[48px]">

@@ -25,7 +25,7 @@ export const marketingPtBr = {
   },
   app: {
     title: 'O Nortly também é app no celular.',
-    lead: 'Abra nortly.com.br no Android ou no iPhone e toque em "Instalar app". Ele vai para a tela inicial, abre em tela cheia e é grátis. Não precisa de loja de aplicativos.',
+    lead: 'Funciona no Android e no iPhone, abre em tela cheia e não precisa de loja de aplicativos.',
   },
   axes: {
     title: 'O vestibular do Inteli tem três partes. O Nortly treina todas.',

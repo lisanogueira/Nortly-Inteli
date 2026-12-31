@@ -1,9 +1,5 @@
 export const installPtBr = {
   button: 'Instalar app',
-  card: {
-    title: 'Nortly no seu celular',
-    body: 'Instale o app para abrir pela tela inicial, em tela cheia. É grátis e não passa pela loja de aplicativos.',
-  },
   guide: {
     title: 'Como instalar o Nortly',
     close: 'Entendi',

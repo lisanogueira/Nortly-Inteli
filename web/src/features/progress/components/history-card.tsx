@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/shared/lib/format';
+import { cn } from '@/shared/lib/cn';
+import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { Chip } from '@/shared/ui/chip';
 import { IconTile, type IconTileProps } from '@/shared/ui/icon-tile';
@@ -35,6 +38,8 @@ function HistoryRow({ entry }: { entry: HistoryEntry }) {
   );
 }
 
+const daysOnPhone = 3;
+
 export interface HistoryCardProps {
   days: HistoryDay[];
   timerMinutes: number;
@@ -42,6 +47,7 @@ export interface HistoryCardProps {
 
 export function HistoryCard({ days, timerMinutes }: HistoryCardProps) {
   const { t } = useTranslation('progress');
+  const [expanded, setExpanded] = useState(false);
   return (
     <Card className="min-w-0 flex-[2_1_420px] gap-4">
       <div className="flex flex-col">
@@ -51,8 +57,15 @@ export function HistoryCard({ days, timerMinutes }: HistoryCardProps) {
       {days.length === 0 ? (
         <p className="text-sm text-ink-2">{t('history.empty', { minutes: timerMinutes })}</p>
       ) : (
-        days.map((day) => (
-          <section key={day.date} aria-label={day.label} className="flex flex-col gap-1">
+        days.map((day, index) => (
+          <section
+            key={day.date}
+            aria-label={day.label}
+            className={cn(
+              'flex-col gap-1 md:flex',
+              expanded || index < daysOnPhone ? 'flex' : 'hidden',
+            )}
+          >
             <h3 className="font-mono text-sm font-medium tracking-[0.06em] text-muted uppercase">
               {day.label}
             </h3>
@@ -64,6 +77,18 @@ export function HistoryCard({ days, timerMinutes }: HistoryCardProps) {
           </section>
         ))
       )}
+      {!expanded && days.length > daysOnPhone ? (
+        <Button
+          variant="ghost"
+          block
+          className="md:hidden"
+          onClick={() => {
+            setExpanded(true);
+          }}
+        >
+          {t('history.showAll')}
+        </Button>
+      ) : null}
     </Card>
   );
 }

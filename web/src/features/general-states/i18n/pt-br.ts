@@ -6,6 +6,11 @@ export const statesPtBr = {
     description: 'O endereço não existe ou foi movido. Seu progresso está salvo.',
     action: 'Voltar à trilha',
   },
+  unexpected: {
+    title: 'Algo não abriu direito',
+    description: 'Recarregue a página para continuar. Seu progresso está salvo.',
+    action: 'Recarregar',
+  },
   offline: {
     title: 'Sem conexão',
     description:

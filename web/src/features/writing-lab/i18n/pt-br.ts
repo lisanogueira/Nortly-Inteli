@@ -20,7 +20,6 @@ export const writingLabPtBr = {
     title: 'Banco de propostas',
     lead: 'Enunciados autorais com a mesma estrutura dos enunciados do Eixo Perfil: uma reflexão do Inteli, uma experiência sua e perguntas que ligam a sua história à tecnologia e ao Inteli. Não são as propostas oficiais.',
     start: 'Começar esta redação',
-    authored: 'Autoral',
     generated: 'Gerado para você',
     tips: 'Dicas',
   },

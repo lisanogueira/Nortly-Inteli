@@ -34,12 +34,12 @@ export function QuizFooter(props: QuizFooterProps) {
   return (
     <TaskFooter hint={feedback} tone={tone}>
       {check ? (
-        <Button className="w-[300px] max-w-[50%]" onClick={props.onAdvance}>
+        <Button className="w-full md:w-[300px] md:max-w-[50%]" onClick={props.onAdvance}>
           {props.isLast ? t('quiz.finish') : t('quiz.next')}
         </Button>
       ) : (
         <Button
-          className="w-[300px] max-w-[50%]"
+          className="w-full md:w-[300px] md:max-w-[50%]"
           disabled={!props.hasSelection}
           loading={props.checking}
           onClick={props.onVerify}

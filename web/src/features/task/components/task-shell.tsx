@@ -19,10 +19,18 @@ export function TaskShell({ progressPercent, xp, exitLabel, footer, children }: 
     progressPercent === null ? null : Math.min(100, Math.max(0, Math.round(progressPercent)));
   return (
     <div className="flex min-h-dvh flex-col bg-bg">
-      <header className="flex flex-none items-center gap-8 px-6 pt-5 lg:px-14">
-        <Link to="/" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+      <header className="flex flex-none items-center gap-3 px-4 pt-3 md:gap-8 md:px-6 md:pt-5 lg:px-14">
+        <Link
+          to="/"
+          aria-label={exitLabel ?? t('shell.exit')}
+          className={buttonVariants({
+            variant: 'secondary',
+            size: 'sm',
+            className: 'max-md:w-11 max-md:px-0',
+          })}
+        >
           <Icon name="close" size={20} />
-          {exitLabel ?? t('shell.exit')}
+          <span className="hidden md:inline">{exitLabel ?? t('shell.exit')}</span>
         </Link>
         {clamped === null ? (
           <div className="flex-1" />
@@ -47,8 +55,8 @@ export function TaskShell({ progressPercent, xp, exitLabel, footer, children }: 
           </Chip>
         )}
       </header>
-      <main className="flex min-h-0 flex-1 flex-col items-center px-6 pt-7 pb-7">
-        <div className="flex w-[1040px] max-w-full flex-col gap-[22px]">{children}</div>
+      <main className="flex min-h-0 flex-1 flex-col items-center px-4 pt-4 pb-6 md:px-6 md:py-7">
+        <div className="flex w-[1040px] max-w-full flex-col gap-4 md:gap-[22px]">{children}</div>
       </main>
       {footer ? <div className="sticky bottom-0 z-10">{footer}</div> : null}
     </div>
