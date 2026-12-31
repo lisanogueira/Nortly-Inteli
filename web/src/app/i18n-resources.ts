@@ -16,6 +16,7 @@ import { shellPtBr } from '@/features/shell/i18n/pt-br';
 import { taskPtBr } from '@/features/task/i18n/pt-br';
 import { trailPtBr } from '@/features/trail/i18n/pt-br';
 import { writingLabPtBr } from '@/features/writing-lab/i18n/pt-br';
+import { installPtBr } from '@/features/install/i18n/pt-br';
 import { commonPtBr } from '@/shared/i18n/locales/pt-br';
 
 export const appResources = {
@@ -39,5 +40,6 @@ export const appResources = {
     projectLab: projectLabPtBr,
     simulado: simuladoPtBr,
     methodology: methodologyPtBr,
+    install: installPtBr,
   },
 } as const;
