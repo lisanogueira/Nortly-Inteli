@@ -12,7 +12,7 @@ export const simuladoPtBr = {
       adaptive: { value: 'Adaptativa', label: 'o bloco seguinte se ajusta' },
     },
     items: {
-      penalty: 'Sem descartar, uma resposta certa do bloco não conta',
+      penalty: 'Descarte 1 questão por bloco. Se não descartar, o app tira uma das suas certas',
       noBack: 'Bloco enviado não volta',
       tools: 'Só calculadora simples e rascunho',
     },
@@ -44,6 +44,7 @@ export const simuladoPtBr = {
     confirmTitle: 'Depois de enviar, você não volta a este bloco.',
     noDiscardWarning:
       'Você não descartou nenhuma questão. Se responder todas, uma resposta certa deste bloco será desconsiderada.',
+    blankWarning_zero: 'Ainda faltam {{count}} respostas em branco.',
     blankWarning_one: 'Ainda falta {{count}} resposta em branco.',
     blankWarning_other: 'Ainda faltam {{count}} respostas em branco.',
     keepEditing: 'Continuar revisando',
@@ -63,6 +64,7 @@ export const simuladoPtBr = {
     timeout: 'tempo esgotado',
     areas: 'Desempenho por assunto',
     recommended: 'Reforce nestas etapas da trilha',
+    weakAreas: 'Você acertou menos de 60% em: {{areas}}.',
     review: 'Correção comentada',
     reviewHeader: 'Questão {{number}} · bloco {{block}}',
     status: {
@@ -72,14 +74,24 @@ export const simuladoPtBr = {
       discarded: 'Descartada',
     },
   },
+  progress: {
+    title: 'Suas notas no simulado',
+    empty:
+      'Você ainda não terminou nenhum simulado. Faça um para ver sua nota estimada e os assuntos para reforçar.',
+    start: 'Fazer o primeiro',
+    again: 'Fazer outro',
+    delta: '({{sign}}{{value}})',
+    weakTitle: 'Para reforçar, pelo último simulado',
+    areaRate: '{{area}}: {{rate}}% de acerto',
+  },
   areas: {
     aritmetica: 'Aritmética',
     algebra: 'Álgebra básica',
     combinatoria: 'Análise combinatória',
     conjuntos: 'Conjuntos',
     estatistica: 'Estatística',
-    funcoes: 'Funções',
-    'funcoes-elementares': 'Funções elementares',
+    funcoes: 'Composição e inversa de funções',
+    'funcoes-elementares': 'Funções afim e quadrática',
     'geometria-analitica': 'Geometria analítica',
     'geometria-espacial': 'Geometria espacial',
     'geometria-plana': 'Geometria plana',

@@ -14,9 +14,9 @@ export const onboardingPtBr = {
     label: 'Nome ou apelido',
     hint: 'Seu perfil começa público. Dá para mudar depois.',
     placeholder: 'Como você quer ser chamado(a)',
-    phoneLabel: 'Celular com DDD',
+    phoneLabel: 'Celular com DDD (opcional)',
     phoneHint:
-      'Usamos só para lembretes de estudo e de streak, no máximo 2 por dia. Nunca aparece para outras pessoas.',
+      'Só se quiser lembretes de estudo, no máximo 2 por dia. Nunca aparece para outras pessoas.',
     phonePlaceholder: '(11) 91234-5678',
     phoneTaken: 'Esse celular já está em outra conta. Use outro número ou entre na sua conta.',
   },
@@ -82,8 +82,7 @@ export const onboardingPtBr = {
   },
   account: {
     methodTitle: 'Como você quer entrar?',
-    methodLead:
-      'Escolha uma forma de acessar sua conta. Seu celular já está salvo para os lembretes.',
+    methodLead: 'Escolha uma forma de acessar sua conta.',
     emailOption: 'Criar com e-mail e senha',
     emailTitle: 'Crie com e-mail e senha',
     google: 'Continuar com Google',
@@ -92,7 +91,6 @@ export const onboardingPtBr = {
     password: 'Senha',
     passwordHint: 'Pelo menos 8 caracteres. Use letras e números.',
     passwordPlaceholder: 'Crie uma senha',
-    terms: 'Ao continuar, você aceita os Termos de uso e a Política de privacidade.',
     submit: 'Criar conta e começar',
     emailTaken: 'Já existe uma conta com esse e-mail. Entre ou recupere a senha.',
     error: 'Não conseguimos salvar seu cadastro. Tente de novo.',
@@ -124,6 +122,7 @@ export const onboardingPtBr = {
     stageEmptyTitle: 'Sua trilha aparece aqui',
     stageEmptyBody: 'Todo mundo começa pela Prova, a primeira etapa do processo.',
     stageKicker: 'Etapa 1 de {{total}} · {{career}}',
+    stageTasks_zero: '{{count}} tarefas curtas',
     stageTasks_one: '{{count}} tarefa curta',
     stageTasks_other: '{{count}} tarefas curtas',
     pathLabel: 'Primeiras tarefas da trilha',

@@ -55,10 +55,12 @@ it('shows the provider again when it is reconnected after a disconnect', async (
   expect(record.privacy.showGithub).toBe(true);
 });
 
-it('starts public with no connections', async () => {
+it('starts with a public profile, out of the ranking and with no connections', async () => {
   const { profiles } = profileKit();
   const record = await fakeDatabase().transaction((tx) => profiles.find(tx, 'u1'));
-  expect(Object.values(record.privacy).every(Boolean)).toBe(true);
+  const { showRanking, ...shown } = record.privacy;
+  expect(showRanking).toBe(false);
+  expect(Object.values(shown).every(Boolean)).toBe(true);
   expect(record.connections).toEqual({ linkedin: null, github: null });
 });
 

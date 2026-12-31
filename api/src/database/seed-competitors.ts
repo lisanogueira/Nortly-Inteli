@@ -77,6 +77,7 @@ export async function seedCompetitors(
       passwordChangedAt: now,
     });
     competitors.push({ id: user.id, name: nickname });
+    await tx.profile.create({ data: { userId: user.id, showRanking: true } });
     await kit.writer.apply(
       tx,
       user,

@@ -34,12 +34,7 @@ export const tourSteps: Record<TourScreen, TourStepDefinition[]> = {
     { key: 'stage', target: '[data-tour="stage"]', placement: 'bottom' },
     { key: 'path', target: '[data-tour="path"]', placement: 'top' },
     { key: 'stats', target: '[data-tour="stats"]', placement: 'bottom' },
-    { key: 'progressNav', target: '[data-nav="progress"]', placement: 'right' },
-    { key: 'communityNav', target: '[data-nav="community"]', placement: 'right' },
-    { key: 'writingNav', target: '[data-nav="writing"]', placement: 'right' },
     { key: 'simuladoNav', target: '[data-nav="simulado"]', placement: 'right' },
-    { key: 'editalNav', target: '[data-nav="edital"]', placement: 'right' },
-    { key: 'account', target: '[data-tour="account"]', placement: 'right' },
   ],
   progress: [
     { key: 'overview', target: '[data-tour="progress-overview"]', placement: 'bottom' },

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { MathText } from '@/shared/ui/math-text';
 import { cn } from '@/shared/lib/cn';
 import { Card } from '@/shared/ui/card';
 import type { QuestionView } from '../interfaces/simulado.interface';
@@ -36,7 +37,7 @@ export function QuestionCard(props: QuestionCardProps) {
         </button>
       </div>
       <p className={cn('m-0 text-body', discarded ? 'text-muted' : 'text-ink')}>
-        {question.prompt}
+        <MathText text={question.prompt} />
       </p>
       <div role="radiogroup" aria-label={t('runner.options')} className="flex flex-col gap-2">
         {question.options.map((option, index) => {
@@ -57,7 +58,9 @@ export function QuestionCard(props: QuestionCardProps) {
               )}
             >
               <span className="font-extrabold">{letters[index]}</span>
-              <span>{option}</span>
+              <span>
+                <MathText text={option} />
+              </span>
             </button>
           );
         })}

@@ -7,13 +7,15 @@ import type { TimelineRow } from '../hooks/use-edital-page';
 
 const dotClass = { past: 'bg-control', current: 'bg-teal-deep', future: 'bg-violet-deep' } as const;
 
-export function TimelineCard({ rows }: { rows: TimelineRow[] }) {
+export function TimelineCard({ rows, estimated }: { rows: TimelineRow[]; estimated: boolean }) {
   const { t } = useTranslation('edital');
   return (
     <Card padding="lg">
-      <h2 className="m-0 text-t3 font-extrabold">{t('timeline.title')}</h2>
+      <h2 className="m-0 text-t3 font-extrabold">
+        {estimated ? t('timeline.estimateTitle') : t('timeline.title')}
+      </h2>
       <Callout icon="calendar" tone="violet">
-        {t('timeline.note')}
+        {estimated ? t('timeline.estimateNote') : t('timeline.note')}
       </Callout>
       <ol className="m-0 flex list-none flex-col gap-4 p-0">
         {rows.map((row) => (

@@ -46,7 +46,6 @@ export const authPtBr = {
     requestNew: 'Pedir link novo',
     back: 'Voltar para entrar',
   },
-  terms: 'Ao continuar, você aceita os Termos de uso e a Política de privacidade.',
   errors: {
     invalidCredentials: 'E-mail ou senha não conferem. Tente de novo ou recupere a senha.',
     oauth: 'Não deu para entrar agora. Tente de novo.',

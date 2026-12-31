@@ -4,11 +4,11 @@ export const provaReadings: Record<string, string[]> = {
     'Porcentagem é uma fração com denominador 100: $20\\% = \\frac{20}{100} = 0{,}2$. Na prova, quase toda questão de porcentagem fica mais rápida se você trocar a porcentagem por um **fator multiplicativo**.',
     '- Aumentar $p\\%$ é multiplicar por $(1 + \\frac{p}{100})$: aumentar 20% é multiplicar por $1{,}2$.\n- Descontar $p\\%$ é multiplicar por $(1 - \\frac{p}{100})$: descontar 12% é multiplicar por $0{,}88$.',
     '$$\\begin{gathered} \\text{valor final} = \\text{valor inicial} \\\\[2pt] \\times\\, \\text{fator}_1 \\times \\text{fator}_2 \\times \\cdots \\end{gathered}$$',
-    'Atenção: aumentos e descontos seguidos se multiplicam, não se somam. Subir 20% e depois cair 20% dá $1{,}2 \\times 0{,}8 = 0{,}96$, ou seja, 4% abaixo do valor original.',
+    'Atenção: aumentos e descontos seguidos se multiplicam, não se somam. Subir 30% e depois cair 30% dá $1{,}3 \\times 0{,}7 = 0{,}91$, ou seja, 9% abaixo do valor original.',
     '## Regra de três',
     'Antes de montar a conta, decida se as grandezas são **diretamente proporcionais** (mais peças, mais horas) ou **inversamente proporcionais** (mais máquinas, menos horas).',
     '$$\\begin{gathered} \\text{direta: } \\frac{a_1}{b_1} = \\frac{a_2}{b_2} \\\\[6pt] \\text{inversa: } a_1 \\cdot b_1 = a_2 \\cdot b_2 \\end{gathered}$$',
-    'Exemplo: 15 peças levam 6 horas. Para 40 peças: $\\frac{15}{6} = \\frac{40}{x}$, então $x = \\frac{6 \\times 40}{15} = 16$ horas.',
+    'Exemplo: 12 caixas são embaladas em 4 horas. Para 30 caixas: $\\frac{12}{4} = \\frac{30}{x}$, então $x = \\frac{4 \\times 30}{12} = 10$ horas.',
   ],
   'raciocinio-logico': [
     '## Negações que mais caem',
@@ -43,7 +43,7 @@ export const provaReadings: Record<string, string[]> = {
     'O logaritmo responde "quantas vezes eu multiplico a base para chegar a esse número?".',
     '$$\\log_b a = x \\iff b^{x} = a$$',
     '- $\\log_b (m \\cdot n) = \\log_b m + \\log_b n$\n- $\\log_b m^{k} = k \\cdot \\log_b m$',
-    'Dica: uma busca binária em $n$ itens ordenados faz no máximo cerca de $\\log_2 n$ comparações. Com 1.024 itens, são 10, porque $2^{10} = 1024$.',
+    'Dica: uma busca binária em $n$ itens ordenados faz cerca de $\\log_2 n$ comparações, porque cada uma corta a lista ao meio. Com 1.024 itens, são uns 10 cortes, porque $2^{10} = 1024$.',
   ],
   contagem: [
     '## Princípio multiplicativo',

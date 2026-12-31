@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { Catalog, Session } from '../interfaces/project-lab.interface';
 
 const competency = z.enum(['colaboracao', 'comunicacao', 'pensamento-critico']);
-const role = z.enum(['facilitador', 'guardiao-do-tempo', 'relator', 'questionador']);
+const role = z.enum(['facilitador', 'guardiao-do-tempo', 'relator', 'questionador', 'solo']);
 
 export const catalogSchema = z.object({
   challenges: z.array(
@@ -16,7 +16,9 @@ export const catalogSchema = z.object({
       deliverable: z.string(),
     }),
   ),
-  indicators: z.array(z.object({ id: z.string(), competency, text: z.string() })),
+  indicators: z.array(
+    z.object({ id: z.string(), competency, text: z.string(), soloText: z.string() }),
+  ),
 }) satisfies z.ZodType<Catalog>;
 
 export const sessionSchema = z.object({

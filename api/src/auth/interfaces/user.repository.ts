@@ -21,7 +21,7 @@ export type NewUser = Pick<UserRecord, 'id' | 'email' | 'name' | 'provider'> &
 
 export interface OnboardingChange {
   name: string;
-  phone: string;
+  phone: string | null;
   completedAt: Date;
 }
 

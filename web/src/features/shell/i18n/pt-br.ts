@@ -12,6 +12,8 @@ export const shellPtBr = {
     simulado: 'Simulado',
     profile: 'Perfil',
     home: 'Nortly, início',
+    more: 'Mais',
+    logout: 'Sair',
   },
   sidebar: {
     level: 'Nível {{level}}',
@@ -25,12 +27,14 @@ export const shellPtBr = {
     logout: 'Sair',
   },
   header: {
+    streak_zero: '{{count}} dias seguidos',
     streak_one: '{{count}} dia seguido',
     streak_other: '{{count}} dias seguidos',
     streakAtRisk: 'Streak em risco',
     profile: 'Abrir perfil de {{name}}',
     notifications: 'Notificações',
     methodology: 'Conheça a metodologia',
+    notificationsUnread_zero: 'Notificações, {{count}} novas',
     notificationsUnread_one: 'Notificações, {{count}} nova',
     notificationsUnread_other: 'Notificações, {{count}} novas',
   },

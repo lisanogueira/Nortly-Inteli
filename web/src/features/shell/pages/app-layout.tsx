@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Outlet, useRouterState } from '@tanstack/react-router';
 import { useLogout } from '@/features/auth';
 import { AppSidebar } from '../components/app-sidebar';
+import { MobileNav } from '../components/mobile-nav';
 import { Tour } from '@/shared/ui/tour';
 import { useTheme } from '../hooks/use-theme';
 import { useTours } from '../hooks/use-tours';
@@ -28,7 +29,7 @@ export function AppLayout({ overlay }: AppLayoutProps) {
         }
       : null;
   return (
-    <div className="flex min-h-screen bg-bg">
+    <div className="flex min-h-screen bg-bg pb-[76px] md:pb-0">
       <AppSidebar
         pathname={pathname}
         user={user}
@@ -46,6 +47,7 @@ export function AppLayout({ overlay }: AppLayoutProps) {
         }}
       />
       <Outlet />
+      <MobileNav pathname={pathname} onLogout={session.logout} />
       {tours.open ? null : overlay}
       <Tour
         open={tours.open}

@@ -73,7 +73,9 @@ export function useChallengeSession(challengeId: string): ChallengeSessionState 
   }
   const challenge = catalog.data.challenges.find((candidate) => candidate.id === challengeId);
   if (!challenge) return { status: 'not-found' };
-  const indicators = catalog.data.indicators;
+  const indicators = catalog.data.indicators.map((indicator) =>
+    role === 'solo' ? { ...indicator, text: indicator.soloText } : indicator,
+  );
   const complete = isComplete(
     ratings,
     indicators.map((indicator) => indicator.id),

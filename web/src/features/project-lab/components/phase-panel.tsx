@@ -13,6 +13,7 @@ export interface PhasePanelProps {
   started: boolean;
   onToggle: () => void;
   onNext: () => void;
+  solo: boolean;
 }
 
 export function PhasePanel(props: PhasePanelProps) {
@@ -32,7 +33,7 @@ export function PhasePanel(props: PhasePanelProps) {
             key={item.key}
             className={cn(
               'rounded-full px-3 py-1 text-sm font-bold',
-              index === props.phaseIndex ? 'bg-teal text-white' : 'bg-sunken text-ink-2',
+              index === props.phaseIndex ? 'bg-teal text-ink' : 'bg-sunken text-ink-2',
             )}
           >
             {`${t(`phases.items.${item.key}.name`)} · ${t('phases.minutes', { minutes: item.minutes })}`}
@@ -44,6 +45,11 @@ export function PhasePanel(props: PhasePanelProps) {
       </span>
       <h3 className="m-0 text-t4 font-extrabold">{t(`phases.items.${phase.key}.name`)}</h3>
       <p className="m-0 text-body">{t(`phases.items.${phase.key}.body`)}</p>
+      {props.solo ? (
+        <Callout icon="info" tone="neutral">
+          {t('phases.soloTip')}
+        </Callout>
+      ) : null}
       <Callout icon="eye" tone="violet">
         {t(`phases.items.${phase.key}.watch`)}
       </Callout>

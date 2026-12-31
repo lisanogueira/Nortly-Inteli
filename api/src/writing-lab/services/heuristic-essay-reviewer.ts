@@ -1,7 +1,6 @@
-import { paragraphs, sentences, words } from '../domain/essay-stats';
+import { sentences, words } from '../domain/essay-stats';
 import type {
   CriterionKey,
-  CriterionLevel,
   CriterionReview,
   EssayReview,
   EssayReviewer,
@@ -9,117 +8,56 @@ import type {
   Observation,
   StructureReview,
 } from '../interfaces/essay-reviewer';
+import {
+  snippet,
+  criterion,
+  findSentence,
+  grammar,
+  cohesion,
+  coherence,
+  thesis,
+} from './heuristic-criteria';
+import {
+  emptyAdjectives,
+  actionMarkers,
+  turnMarkers,
+  conflictMarkers,
+  perspectiveMarkers,
+  numberWords,
+  timeUnits,
+  referenceMarkers,
+  firstPerson,
+} from './heuristic-vocabulary';
 
-const connectives = [
-  'porém',
-  'no entanto',
-  'além disso',
-  'por isso',
-  'portanto',
-  'assim',
-  'então',
-  'contudo',
-  'afinal',
-  'desde então',
-  'foi assim',
-  'por fim',
-];
-
-const genericPhrases = [
-  'desde pequeno',
-  'desde pequena',
-  'sempre gostei',
-  'faculdade inovadora',
-  'mundo da tecnologia',
-  'sonho de infância',
-  'cada vez mais presente',
-];
-
-const emptyAdjectives = ['incrível', 'muito legal', 'inovador', 'inovadora', 'extraordinário'];
-const actionMarkers = ['criei', 'decidi', 'comecei', 'juntei', 'organizei', 'construí', 'fiz'];
-const turnMarkers = ['aprendi', 'percebi', 'entendi', 'hoje', 'descobri'];
-const conflictMarkers = ['não', 'fracass', 'reprov', 'medo', 'difícil', 'problema'];
-
-function levelOf(problems: number): CriterionLevel {
-  return problems === 0 ? 'forte' : problems <= 2 ? 'em_desenvolvimento' : 'atencao';
+function isConcrete(sentence: string): boolean {
+  const properName = words(sentence)
+    .slice(1)
+    .some((word) => /^[A-ZÀ-Ú][a-zà-ú]{2,}/u.test(word));
+  return (
+    /\d|["“”]/u.test(sentence) ||
+    numberWords.test(sentence) ||
+    timeUnits.test(sentence) ||
+    properName
+  );
 }
 
-function snippet(sentence: string): string {
-  return words(sentence).slice(0, 12).join(' ');
+function referenceObservation(all: string[]): Observation | null {
+  const index = all.findIndex((sentence) => referenceMarkers.test(sentence));
+  if (index === -1) return null;
+  const sentence = all[index] ?? '';
+  const nearby = [sentence, all[index + 1] ?? ''].join(' ');
+  const withoutTitle = nearby.replaceAll(/["“”][^"“”]*["“”]/gu, '');
+  if (firstPerson.test(withoutTitle)) return null;
+  return {
+    quote: snippet(sentence),
+    comment:
+      'Você trouxe uma referência cultural, mas o texto não mostra o que ela tem a ver com a sua experiência.',
+    question: 'O que essa referência fez você pensar ou fazer de diferente?',
+  };
 }
 
-function criterion(key: CriterionKey, observations: Observation[]): CriterionReview {
-  return { key, level: levelOf(observations.length), observations: observations.slice(0, 3) };
-}
-
-function findSentence(all: string[], terms: string[]): string | undefined {
-  return all.find((sentence) => terms.some((term) => sentence.toLowerCase().includes(term)));
-}
-
-function grammar(all: string[]): CriterionReview {
-  const observations: Observation[] = [];
-  for (const sentence of all) {
-    if (words(sentence).length > 40) {
-      observations.push({
-        quote: snippet(sentence),
-        comment: 'Esta frase passa de 40 palavras e fica difícil de acompanhar.',
-        question: 'Onde você poderia dividir esta frase em duas?',
-      });
-    }
-    if (/^[a-zà-ú]/u.test(sentence)) {
-      observations.push({
-        quote: snippet(sentence),
-        comment: 'A frase começa com letra minúscula.',
-        question: 'O início desta frase segue as regras de pontuação?',
-      });
-    }
-  }
-  return criterion('gramatica', observations);
-}
-
-function cohesion(text: string, all: string[]): CriterionReview {
-  const lower = text.toLowerCase();
-  const used = connectives.filter((connective) => lower.includes(connective));
-  const observations: Observation[] = [];
-  if (used.length < 2 && all[1]) {
-    observations.push({
-      quote: snippet(all[1]),
-      comment: 'Quase não há conectivos ligando as ideias, e os trechos parecem soltos.',
-      question: 'Que palavra mostraria a relação entre esta ideia e a anterior?',
-    });
-  }
-  return criterion('coesao', observations);
-}
-
-function genericObservations(all: string[]): Observation[] {
-  const observations: Observation[] = [];
-  for (const phrase of genericPhrases) {
-    const sentence = findSentence(all, [phrase]);
-    if (!sentence) continue;
-    observations.push({
-      quote: phrase,
-      comment: 'Esta expressão aparece em muitas redações e diz pouco sobre você.',
-      question: 'Que fato da sua vida mostraria isso sem precisar dizer?',
-    });
-  }
-  return observations;
-}
-
-function thesis(text: string, all: string[]): CriterionReview {
-  const closing = paragraphs(text).at(-1) ?? '';
-  const observations = genericObservations(all);
-  if (!/inteli/iu.test(closing) && all.at(-1)) {
-    observations.push({
-      quote: snippet(all.at(-1) ?? ''),
-      comment: 'O fechamento não deixa claro como a sua história se conecta ao Inteli.',
-      question: 'Qual é a ideia central que você quer que a banca lembre?',
-    });
-  }
-  return criterion('tese', observations);
-}
-
-function evidence(all: string[]): CriterionReview {
-  const concrete = all.filter((sentence) => /\d|["“]/u.test(sentence));
+function evidence(text: string, all: string[]): CriterionReview {
+  const concrete = all.filter(isConcrete);
   const observations: Observation[] = [];
   const adjective = findSentence(all, emptyAdjectives);
   if (adjective) {
@@ -129,14 +67,33 @@ function evidence(all: string[]): CriterionReview {
       question: 'Que resultado, número ou cena provaria isso?',
     });
   }
-  if (concrete.length === 0 && all[0]) {
+  const needed = words(text).length >= 300 ? 2 : 1;
+  const plain = all.find((sentence) => !isConcrete(sentence));
+  if (concrete.length < needed && plain) {
     observations.push({
-      quote: snippet(all[0]),
-      comment: 'O texto não traz números, nomes ou falas que sustentem a história.',
+      quote: snippet(plain),
+      comment: 'O texto traz poucos detalhes concretos, como números, nomes, lugares ou falas.',
       question: 'Que detalhe concreto deixaria esta parte mais verdadeira?',
     });
   }
+  const reference = referenceObservation(all);
+  if (reference) observations.push(reference);
   return criterion('evidencias', observations);
+}
+
+function perspectives(all: string[]): CriterionReview {
+  const found = findSentence(all, perspectiveMarkers);
+  const closing = all.at(-2) ?? all.at(-1);
+  if (found || !closing || all.length < 6) return criterion('perspectivas', []);
+  return criterion('perspectivas', [
+    {
+      quote: snippet(closing),
+      comment:
+        'A história mostra só o seu ponto de vista. A banca valoriza quando você considera outro lado ou reconhece o que faria diferente.',
+      question:
+        'Quem pensava diferente de você nessa história, e o que você aprendeu com essa pessoa?',
+    },
+  ]);
 }
 
 function structureOf(all: string[]): StructureReview[] {
@@ -154,13 +111,57 @@ function structureOf(all: string[]): StructureReview[] {
   ];
 }
 
-function storytelling(structure: StructureReview[]): CriterionReview {
-  const missing = structure.filter((move) => !move.present).length;
-  return { key: 'storytelling', level: levelOf(missing), observations: [] };
+const missingMove: Record<StructureReview['move'], { comment: string; question: string }> = {
+  gancho: {
+    comment: 'A primeira frase é longa e demora a prender a atenção.',
+    question: 'Qual cena ou fala da sua história poderia abrir o texto em uma frase curta?',
+  },
+  conflito: {
+    comment: 'Não aparece um momento de dificuldade ou dúvida na história.',
+    question: 'O que deu errado ou quase deu errado antes de dar certo?',
+  },
+  acao: {
+    comment: 'O texto conta o que aconteceu, mas não mostra uma decisão ou ação sua.',
+    question: 'O que exatamente você fez nesse momento?',
+  },
+  virada: {
+    comment: 'A segunda metade não mostra o que mudou em você depois da experiência.',
+    question: 'O que você entende hoje que não entendia antes?',
+  },
+};
+
+function storytelling(all: string[], structure: StructureReview[]): CriterionReview {
+  const anchor = all[0];
+  const observations: Observation[] = anchor
+    ? structure
+        .filter((move) => !move.present)
+        .map((move) => ({ quote: snippet(anchor), ...missingMove[move.move] }))
+    : [];
+  return criterion('storytelling', observations);
+}
+
+const stepOrder: CriterionKey[] = [
+  'coerencia',
+  'tese',
+  'storytelling',
+  'evidencias',
+  'perspectivas',
+  'coesao',
+  'gramatica',
+];
+
+function nextSteps(criteria: CriterionReview[]): string[] {
+  const questions = stepOrder
+    .map((key) => criteria.find((item) => item.key === key)?.observations[0]?.question)
+    .filter((question): question is string => question !== undefined);
+  const unique = [...new Set(questions)];
+  return unique.length > 0
+    ? unique.slice(0, 3)
+    : ['Peça para alguém ler e contar, com as próprias palavras, o que você quis dizer.'];
 }
 
 export class HeuristicEssayReviewer implements EssayReviewer {
-  readonly modelId = 'heuristic-v1';
+  readonly modelId = 'heuristic-v2';
 
   review(input: EssayReviewInput): Promise<EssayReview> {
     const all = sentences(input.text);
@@ -168,22 +169,18 @@ export class HeuristicEssayReviewer implements EssayReviewer {
     const criteria = [
       grammar(all),
       cohesion(input.text, all),
+      coherence(input, all),
       thesis(input.text, all),
-      evidence(all),
-      storytelling(structure),
+      evidence(input.text, all),
+      perspectives(all),
+      storytelling(all, structure),
     ];
-    const missing = structure.filter((move) => !move.present).map((move) => move.move);
     return Promise.resolve({
       summary:
-        'Revisão automática básica: ela aponta sinais no texto, mas não substitui a leitura de uma pessoa nem prevê a nota oficial.',
+        'Revisão automática por regras: ela procura sinais no texto (tamanho, repetição, ligação com o tema, detalhes concretos), mas não entende a história como uma pessoa. Use como checklist, não como avaliação.',
       criteria,
       structure,
-      nextSteps: [
-        ...missing.map(
-          (move) => `Onde está o momento de ${move.replace('acao', 'ação')} na sua história?`,
-        ),
-        'Releia o texto em voz alta e marque onde você perdeu o fôlego.',
-      ].slice(0, 3),
+      nextSteps: nextSteps(criteria),
     });
   }
 }

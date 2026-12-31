@@ -19,6 +19,7 @@ export const trailPtBr = {
     label: 'Trilha',
     title: 'Seu caminho',
     regionLabel: 'Caminho da etapa, role para o lado para ver mais',
+    done_zero: '{{count}} tarefas feitas',
     done_one: '{{count}} tarefa feita',
     done_other: '{{count}} tarefas feitas',
     left: '{{count}} pela frente',

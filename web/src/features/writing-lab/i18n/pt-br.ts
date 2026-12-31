@@ -1,10 +1,16 @@
 export const writingLabPtBr = {
+  portfolio: {
+    title: 'Atividades extracurriculares',
+    body: 'A outra parte do Eixo Perfil, que vale até 20 pontos. Organize até 3 atividades com papel, resultado e comprovante.',
+    open: 'Organizar atividades',
+  },
   kicker: 'Eixo Perfil',
   title: 'Writing Lab',
   lead: 'Escreva, revise e acompanhe a evolução das suas redações. A IA aponta trechos e faz perguntas, mas nunca escreve por você.',
   list: {
     mine: 'Suas redações',
     empty: 'Você ainda não começou nenhuma redação. Escolha uma proposta abaixo.',
+    versions_zero: '{{count}} versões',
     versions_one: '{{count}} versão',
     versions_other: '{{count}} versões',
     words: '{{count}} palavras',
@@ -51,6 +57,8 @@ export const writingLabPtBr = {
     structure: 'Estrutura da história',
     nextSteps: 'Próximos passos',
     noObservations: 'Nenhum ponto de atenção encontrado neste critério.',
+    noQuote:
+      'Este critério pede atenção, mas a revisão não achou um trecho exato para citar. Releia pensando nele.',
     quote: 'Trecho do seu texto',
     question: 'Pergunta para você',
     missing: 'Não encontrado',

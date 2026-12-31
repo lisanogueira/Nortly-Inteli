@@ -20,7 +20,7 @@ export const defaultPrivacy: PrivacySettings = {
   showStickers: true,
   showLinkedin: true,
   showGithub: true,
-  showRanking: true,
+  showRanking: false,
 };
 
 export interface IdentityFacts {

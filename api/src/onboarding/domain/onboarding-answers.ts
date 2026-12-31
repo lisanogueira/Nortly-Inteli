@@ -5,7 +5,7 @@ export type OnboardingStartingPoint = 'studying' | 'other-area' | 'restarting' |
 
 export interface OnboardingAnswers {
   nickname: string;
-  phone: string;
+  phone: string | null;
   level: OnboardingLevel;
   startingPoint: OnboardingStartingPoint;
   knowsGoal: boolean;

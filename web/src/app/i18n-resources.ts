@@ -3,7 +3,9 @@ import { authPtBr } from '@/features/auth/i18n/pt-br';
 import { editalPtBr } from '@/features/edital/i18n/pt-br';
 import { communityPtBr } from '@/features/community/i18n/pt-br';
 import { statesPtBr } from '@/features/general-states/i18n/pt-br';
+import { legalPtBr } from '@/features/legal/i18n/pt-br';
 import { marketingPtBr } from '@/features/marketing/i18n/pt-br';
+import { portfolioPtBr } from '@/features/portfolio/i18n/pt-br';
 import { mentorshipPtBr } from '@/features/mentorship/i18n/pt-br';
 import { methodologyPtBr } from '@/features/methodology/i18n/pt-br';
 import { onboardingPtBr } from '@/features/onboarding/i18n/pt-br';
@@ -33,7 +35,9 @@ export const appResources = {
     community: communityPtBr,
     onboarding: onboardingPtBr,
     mentorship: mentorshipPtBr,
+    legal: legalPtBr,
     marketing: marketingPtBr,
+    portfolio: portfolioPtBr,
     states: statesPtBr,
     writingLab: writingLabPtBr,
     edital: editalPtBr,

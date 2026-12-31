@@ -1,4 +1,5 @@
 export const roomPtBr = {
+  kicker_zero: '{{count}} pessoas estudando',
   kicker_one: '{{count}} pessoa estudando',
   kicker_other: '{{count}} pessoas estudando',
   title: '{{name}} · {{time}}',

@@ -19,9 +19,9 @@ export const cardVariants = cva(
         erroTint: 'bg-erro-tint',
       },
       padding: {
-        md: 'p-7',
-        sm: 'p-5',
-        lg: 'p-8',
+        md: 'p-5 sm:p-7',
+        sm: 'p-4 sm:p-5',
+        lg: 'p-6 sm:p-8',
         none: '',
       },
     },

@@ -31,7 +31,7 @@ export class PrismaPublicIdentityRepository implements PublicIdentityRepository 
         showStickers: user.profile?.showStickers ?? true,
         showLinkedin: user.profile?.showLinkedin ?? true,
         showGithub: user.profile?.showGithub ?? true,
-        showRanking: user.profile?.showRanking ?? true,
+        showRanking: user.profile?.showRanking ?? false,
       },
     }));
   }

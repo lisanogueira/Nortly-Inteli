@@ -35,7 +35,7 @@ export class OnboardingWriter {
     if (!career?.published || career.revisionId === null) {
       throw new UnprocessableError('career_unavailable', 'Career has no published trail');
     }
-    const owner = await this.users.findByPhone(tx, answers.phone);
+    const owner = answers.phone ? await this.users.findByPhone(tx, answers.phone) : null;
     if (owner && owner.id !== user.id) {
       throw new ConflictError('phone_taken', 'Phone number already in use');
     }

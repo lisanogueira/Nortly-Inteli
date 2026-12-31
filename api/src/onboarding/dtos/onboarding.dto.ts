@@ -17,6 +17,7 @@ const levelIds = [
 const startingPointIds = ['studying', 'other-area', 'restarting', 'first-contact'] as const;
 
 const phoneSchema = z.string().transform((value, context) => {
+  if (value.trim() === '') return null;
   const phone = normalizePhone(value);
   if (phone === null) {
     context.addIssue({ code: 'custom', message: 'Invalid phone number' });

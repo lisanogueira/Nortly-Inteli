@@ -1,6 +1,12 @@
 import { z } from 'zod';
 
-export const groupRoles = ['facilitador', 'guardiao-do-tempo', 'relator', 'questionador'] as const;
+export const groupRoles = [
+  'facilitador',
+  'guardiao-do-tempo',
+  'relator',
+  'questionador',
+  'solo',
+] as const;
 
 export const saveSessionSchema = z.object({
   challengeId: z.string().min(1).max(60),

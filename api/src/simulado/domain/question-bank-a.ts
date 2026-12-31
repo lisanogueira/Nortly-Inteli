@@ -80,7 +80,7 @@ export const bankA: BankQuestion[] = [
     'Qual é o valor de (x + 3)² − (x − 3)² para x = 5?',
     ['0', '18', '36', '60', '64'],
     3,
-    'A diferença vale 12x. Para x = 5: 64 − 4 = 60.',
+    'Para x = 5: (5 + 3)² − (5 − 3)² = 8² − 2² = 64 − 4 = 60. Em geral, a diferença vale 12x.',
   ),
   bq(
     'alg-02',

@@ -513,7 +513,7 @@ model Profile {
   showStickers    Boolean  @default(true) @map("show_stickers")
   showLinkedin    Boolean  @default(true) @map("show_linkedin")
   showGithub      Boolean  @default(true) @map("show_github")
-  showRanking     Boolean  @default(true) @map("show_ranking")
+  showRanking     Boolean  @default(false) @map("show_ranking")
   situation       String?
   jobTitle        String   @default("") @map("job_title")
   targetCourse    String?  @map("target_course")

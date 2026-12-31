@@ -1,4 +1,5 @@
 import type { BaseSyntheticEvent } from 'react';
+import { TermsNotice } from '@/features/legal';
 import { useTranslation } from 'react-i18next';
 import { OAuthButtons } from '@/features/auth';
 import { Button } from '@/shared/ui/button';
@@ -73,7 +74,7 @@ export function AccountStep({ account, onBack }: AccountStepProps) {
             onEmail={account.chooseEmail}
           />
         </div>
-        <span className="text-sm text-muted">{t('account.terms')}</span>
+        <TermsNotice />
         <div className="mt-auto flex pb-2">
           <Button variant="ghost" onClick={account.backStage}>
             <Icon name="back" size={18} />
@@ -87,7 +88,7 @@ export function AccountStep({ account, onBack }: AccountStepProps) {
     <form noValidate onSubmit={onSubmit} className="flex flex-1 flex-col gap-5">
       <QuestionHeading title={t('account.emailTitle')} />
       <EmailFields account={account} />
-      <span className="text-sm text-muted">{t('account.terms')}</span>
+      <TermsNotice />
       <ContinueFooter
         label={t('account.submit')}
         loading={account.pendingMethod === 'email'}
