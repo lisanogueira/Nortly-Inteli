@@ -14,7 +14,7 @@ export interface RoomPeopleCardProps {
 export function RoomPeopleCard({ participants, onReport, onBlock, onLeave }: RoomPeopleCardProps) {
   const { t } = useTranslation('community');
   return (
-    <Card className="min-w-0 flex-1 gap-1">
+    <Card className="w-full min-w-0 flex-1 gap-1">
       <h2 className="mb-1.5 text-t2 font-extrabold">{t('room.studyingWith')}</h2>
       <ParticipantList participants={participants} />
       <div

@@ -61,7 +61,7 @@ export function PathCard({
           <h2 className="text-t2 font-extrabold">{t('path.title')}</h2>
           <span className="text-sm text-muted">{summary}</span>
         </div>
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-2.5 sm:min-w-[260px]">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2.5 sm:min-w-[440px]">
           <div className="flex min-w-0 flex-1 justify-end">
             <PathAction trail={trail} />
           </div>

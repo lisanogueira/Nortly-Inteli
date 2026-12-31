@@ -80,11 +80,12 @@ export function RoomCard(props: RoomCardProps) {
   return (
     <article
       className={cardVariants({
-        className: 'relative flex-row items-center gap-[18px] px-7 py-[22px] hover:bg-sunken',
+        className:
+          'relative flex-row flex-wrap items-center gap-x-[18px] gap-y-3 px-5 py-[22px] hover:bg-sunken sm:px-7',
       })}
     >
       <IconTile icon="users" />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-[1_1_200px] flex-col">
         <h3 className="font-display text-[24px] leading-8 font-extrabold">
           <Link
             to="/salas/$roomId"

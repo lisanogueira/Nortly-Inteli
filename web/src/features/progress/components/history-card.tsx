@@ -16,7 +16,7 @@ function HistoryRow({ entry }: { entry: HistoryEntry }) {
   const { t } = useTranslation('progress');
   const tile = kindTile[entry.kind];
   return (
-    <li className="flex min-h-[68px] items-center gap-3 border-b border-solid border-line last:border-b-0">
+    <li className="flex min-h-[68px] items-center gap-3 border-b border-solid border-line py-2 last:border-b-0">
       <IconTile icon={tile.icon} tone={tile.tone} />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-lab font-bold">{entry.title}</span>

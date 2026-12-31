@@ -1,9 +1,11 @@
 import { Link } from '@tanstack/react-router';
+import { InstallAppMenuItem } from '@/features/install';
 import { IndependenceNote } from '@/features/legal';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/lib/cn';
 import { Icon } from '@/shared/ui/icon';
+import type { ThemeController } from '../hooks/use-theme';
 import { navItems, type NavKey } from '../navigation/nav-items';
 
 const primaryKeys: NavKey[] = ['trail', 'simulado', 'writing', 'projeto'];
@@ -13,10 +15,11 @@ const itemClass =
 
 export interface MobileNavProps {
   pathname: string;
+  theme: ThemeController;
   onLogout: () => void;
 }
 
-export function MobileNav({ pathname, onLogout }: MobileNavProps) {
+export function MobileNav({ pathname, theme, onLogout }: MobileNavProps) {
   const { t } = useTranslation('shell');
   const [moreOpen, setMoreOpen] = useState(false);
   const primary = navItems.filter((item) => primaryKeys.includes(item.key));
@@ -30,7 +33,7 @@ export function MobileNav({ pathname, onLogout }: MobileNavProps) {
       {moreOpen ? (
         <div
           id="mobile-nav-more"
-          className="absolute inset-x-3 bottom-[calc(100%+10px)] flex flex-col gap-1 rounded-24 bg-surface p-2 pop-ink"
+          className="absolute inset-x-3 bottom-[calc(100%+10px)] flex max-h-[calc(100dvh-104px)] flex-col gap-1 overflow-y-auto rounded-24 bg-surface p-2 pop-ink"
         >
           {more.map((item) => {
             const active = item.matches(pathname);
@@ -52,6 +55,17 @@ export function MobileNav({ pathname, onLogout }: MobileNavProps) {
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              theme.setDark(!theme.dark);
+            }}
+            className="flex min-h-12 cursor-pointer items-center gap-3 rounded-16 border-0 bg-transparent px-4 text-body font-bold text-ink hover:bg-sunken"
+          >
+            <Icon name={theme.dark ? 'sun' : 'moon'} size={20} />
+            {t(theme.dark ? 'nav.lightTheme' : 'nav.darkTheme')}
+          </button>
+          <InstallAppMenuItem />
           <button
             type="button"
             onClick={onLogout}

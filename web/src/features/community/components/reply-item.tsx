@@ -26,9 +26,9 @@ export function ReplyItem({ reply, onLike, onReport, onBlock }: ReplyItemProps) 
         author.isMentor && 'border-[3px] border-solid border-violet p-[25px]',
       )}
     >
-      <div className="flex items-center gap-3.5">
+      <div className="flex flex-wrap items-center gap-3.5">
         <AuthorLine author={author} meta={meta} />
-        <div className="ml-auto flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 sm:ml-auto">
           {author.isMentor ? <MentorBadge withIcon /> : null}
           {author.isMe ? null : (
             <>

@@ -24,7 +24,7 @@ export function ListRowContent({ icon, title, description, trailing }: ListRowCo
 }
 
 export const listRowClass =
-  'flex min-h-16 items-center gap-3.5 border-b border-solid border-line text-ink no-underline last:border-b-0';
+  'flex min-h-16 items-center gap-3.5 border-b border-solid border-line py-2 text-ink no-underline last:border-b-0';
 
 export interface ListRowProps extends ListRowContentProps {
   className?: string;

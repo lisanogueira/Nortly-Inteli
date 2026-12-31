@@ -15,11 +15,11 @@ export function PostCard({ post }: PostCardProps) {
   const { t } = useTranslation('community');
   return (
     <Card className="relative gap-2.5 hover:bg-sunken">
-      <div className="flex items-center gap-3.5">
+      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
         <div className="relative z-10 min-w-0">
           <AuthorLine author={post.author} meta={formatRelativeTime(post.createdAt)} />
         </div>
-        {post.author.isMentor ? <MentorBadge className="ml-auto" /> : null}
+        {post.author.isMentor ? <MentorBadge className="sm:ml-auto" /> : null}
       </div>
       <p className="text-lead whitespace-pre-line">{post.text}</p>
       {post.sticker ? (

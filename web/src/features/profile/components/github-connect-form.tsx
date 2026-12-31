@@ -26,7 +26,7 @@ export function GithubConnectForm({ controller, loading }: GithubConnectFormProp
   return (
     <form
       noValidate
-      className="mt-2 flex items-start gap-2.5"
+      className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:items-start"
       onSubmit={(event) => {
         void handleSubmit((values) => {
           controller.connectGithub({ handle: values.handle });
@@ -34,7 +34,7 @@ export function GithubConnectForm({ controller, loading }: GithubConnectFormProp
       }}
     >
       <TextField
-        className="min-w-0 flex-1"
+        className="min-w-0 sm:flex-1"
         label={t('connections.github.label')}
         placeholder={t('connections.github.placeholder')}
         autoComplete="off"
@@ -43,7 +43,7 @@ export function GithubConnectForm({ controller, loading }: GithubConnectFormProp
         error={error ?? undefined}
         {...register('handle')}
       />
-      <Button type="submit" size="sm" variant="secondary" loading={loading} className="mt-7">
+      <Button type="submit" size="sm" variant="secondary" loading={loading} className="sm:mt-7">
         {t('connections.connect')}
       </Button>
     </form>

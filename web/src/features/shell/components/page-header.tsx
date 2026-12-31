@@ -49,7 +49,7 @@ export function PageHeader({ kicker, title, summary }: PageHeaderProps) {
         <span />
       )}
       {summary ? (
-        <div data-tour="stats" className="flex flex-wrap items-center gap-2.5">
+        <div data-tour="stats" className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
           <MethodologyLink />
           <Link
             to="/perfil/notificacoes"
@@ -67,7 +67,12 @@ export function PageHeader({ kicker, title, summary }: PageHeaderProps) {
           </Link>
           <Link to="/progresso" className="no-underline">
             <Chip tone="brasa" icon="flame">
-              <span>{t('header.streak', { count: summary.streak.current })}</span>
+              <span aria-hidden="true" className="sm:hidden">
+                {t('header.streakShort', { count: summary.streak.current })}
+              </span>
+              <span className="sr-only sm:not-sr-only">
+                {t('header.streak', { count: summary.streak.current })}
+              </span>
               {summary.streak.atRisk ? (
                 <span className="sr-only">{t('header.streakAtRisk')}</span>
               ) : null}

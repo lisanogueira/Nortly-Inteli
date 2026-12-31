@@ -28,9 +28,9 @@ export function PostDetailCard({ post, onLike, onReport }: PostDetailCardProps) 
   const asTitle = post.text.length <= titleMaxLength;
   return (
     <Card className="gap-3">
-      <div className="flex items-center gap-3.5">
+      <div className="flex flex-wrap items-center gap-3.5">
         <AuthorLine author={post.author} meta={meta} />
-        <div className="ml-auto flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 sm:ml-auto">
           {post.author.isMentor ? <MentorBadge withIcon /> : null}
           {post.author.isMe ? null : (
             <Button variant="secondary" size="sm" onClick={onReport}>

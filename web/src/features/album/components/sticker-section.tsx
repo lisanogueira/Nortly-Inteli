@@ -31,7 +31,7 @@ export function StickerSection({ group, stickers, onOpen }: StickerSectionProps)
           {t('progress.groupCount', { unlocked, total: stickers.length })}
         </span>
       </div>
-      <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(176px,1fr))] gap-5 p-0">
+      <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-4 p-0 sm:grid-cols-[repeat(auto-fill,minmax(176px,1fr))] sm:gap-5">
         {stickers.map((sticker) => {
           const title = t(`stickers.${sticker.id}.title`);
           return (

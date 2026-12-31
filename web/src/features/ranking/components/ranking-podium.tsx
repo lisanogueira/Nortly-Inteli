@@ -18,15 +18,15 @@ function PodiumCard({ entry, name }: { entry: RankingEntry; name: string }) {
   return (
     <li
       className={cn(
-        'box-border flex min-w-0 flex-1 flex-col items-center justify-end gap-1.5 rounded-28 p-6 text-center text-ink',
+        'box-border flex min-w-0 flex-1 flex-col items-center justify-end gap-1.5 rounded-28 px-2 py-6 text-center text-ink sm:px-6',
         placeClass[entry.position],
       )}
     >
       <Avatar name={entry.nickname} tone="neutral" className={leader ? 'bg-surface' : ''} />
-      <span className="max-w-full truncate font-display text-[26px] leading-[30px] font-extrabold">
+      <span className="max-w-full truncate font-display text-[20px] leading-[30px] font-extrabold sm:text-[26px]">
         {name}
       </span>
-      <span className="font-mono text-body">{formatXp(entry.xp)}</span>
+      <span className="font-mono text-body whitespace-nowrap">{formatXp(entry.xp)}</span>
       <span className="text-sm font-bold">{t('podium.place', { position: entry.position })}</span>
     </li>
   );
@@ -42,7 +42,10 @@ export function RankingPodium({ entries }: RankingPodiumProps) {
     entries.filter((entry) => entry.position === position),
   );
   return (
-    <ol aria-label={t('podium.label')} className="m-0 flex flex-none list-none items-end gap-5 p-0">
+    <ol
+      aria-label={t('podium.label')}
+      className="m-0 flex flex-none list-none items-end gap-3 p-0 sm:gap-5"
+    >
       {ordered.map((entry) => (
         <PodiumCard
           key={entry.position}
